@@ -1,0 +1,362 @@
+[
+  {
+    "index": 0,
+    "name": "Sinta",
+    "urip": 7,
+    "dewa": "Sang Hyang Yamadipati",
+    "kayu": "Kayu putih, Kandayakan",
+    "burung": "Gagak, Bango-bango",
+    "watak": {
+      "id": "Tegas dan cekatan; berjiwa pelindung.",
+      "en": "Firm and resourceful, with a protective disposition."
+    }
+  },
+  {
+    "index": 1,
+    "name": "Landep",
+    "urip": 1,
+    "dewa": "Sang Hyang Mahadewa",
+    "kayu": "Kamedangan, Angsana",
+    "burung": "Atat, Merpati",
+    "watak": {
+      "id": "Tajam ingatan dan teliti.",
+      "en": "Sharp-minded and attentive to detail."
+    }
+  },
+  {
+    "index": 2,
+    "name": "Ukir",
+    "urip": 4,
+    "dewa": "Sang Hyang Mahayekti",
+    "kayu": "Nagasari, Beringin",
+    "burung": "Sudang-sudang, Weri",
+    "watak": {
+      "id": "Ambisius, santun, dan terampil.",
+      "en": "Ambitious, courteous, and skilful."
+    }
+  },
+  {
+    "index": 3,
+    "name": "Kulantir",
+    "urip": 6,
+    "dewa": "Sang Hyang Langsur",
+    "kayu": "Ingas, Randu",
+    "burung": "Perkutut, Serindit",
+    "watak": {
+      "id": "Murah hati dan mudah tersulut.",
+      "en": "Generous and quick-tempered."
+    }
+  },
+  {
+    "index": 4,
+    "name": "Tolu",
+    "urip": 5,
+    "dewa": "Sang Hyang Bayu",
+    "kayu": "Tengguh, Walikukun",
+    "burung": "Taling, Beranjangan",
+    "watak": {
+      "id": "Penuh perhatian, cermat, dan menjunjung adat.",
+      "en": "Considerate, careful, and devoted to custom."
+    }
+  },
+  {
+    "index": 5,
+    "name": "Gumbreg",
+    "urip": 8,
+    "dewa": "Sang Hyang Candra",
+    "kayu": "Tengguli, Beringin",
+    "burung": "Keker, Gagak",
+    "watak": {
+      "id": "Bertekad kuat dan menyayangi keluarga.",
+      "en": "Determined and caring toward family."
+    }
+  },
+  {
+    "index": 6,
+    "name": "Wariga",
+    "urip": 9,
+    "dewa": "Sang Hyang Semara",
+    "kayu": "Sulastri",
+    "burung": "Garuda",
+    "watak": {
+      "id": "Berkemauan kuat dan menyukai suasana tenang.",
+      "en": "Strong-willed and drawn to quiet settings."
+    }
+  },
+  {
+    "index": 7,
+    "name": "Warigadean",
+    "urip": 3,
+    "dewa": "Sang Hyang Mahareshi",
+    "kayu": "Ancak, Cemara",
+    "burung": "Derkuku kesturi",
+    "watak": {
+      "id": "Berpegang pada janji dan memikul tanggung jawab.",
+      "en": "Keeps promises and shoulders responsibility."
+    }
+  },
+  {
+    "index": 8,
+    "name": "Julungwangi",
+    "urip": 7,
+    "dewa": "Sang Hyang Sambhu",
+    "kayu": "Cempaka",
+    "burung": "Nilam",
+    "watak": {
+      "id": "Pandai berbicara dan dipercaya orang.",
+      "en": "Eloquent and regarded as trustworthy."
+    }
+  },
+  {
+    "index": 9,
+    "name": "Sungsang",
+    "urip": 1,
+    "dewa": "Sang Hyang Gana",
+    "kayu": "Langsat",
+    "burung": "Nuri",
+    "watak": {
+      "id": "Giat dan spontan dalam memberi.",
+      "en": "Energetic and spontaneous in giving."
+    }
+  },
+  {
+    "index": 10,
+    "name": "Dungulan",
+    "urip": 4,
+    "dewa": "Sang Hyang Kamajaya",
+    "kayu": "Lotanda, Tangan",
+    "burung": "Elang",
+    "watak": {
+      "id": "Teguh hati, dermawan, dan suka menolong.",
+      "en": "Steadfast, generous, and helpful."
+    }
+  },
+  {
+    "index": 11,
+    "name": "Kuningan",
+    "urip": 6,
+    "dewa": "Sang Hyang Indra",
+    "kayu": "Kepuh, Wijayakusuma",
+    "burung": "Kepodang, Puwuh",
+    "watak": {
+      "id": "Teliti dan sigap, tetapi cenderung menyendiri.",
+      "en": "Meticulous and quick to act, yet reserved."
+    }
+  },
+  {
+    "index": 12,
+    "name": "Langkir",
+    "urip": 5,
+    "dewa": "Sang Hyang Kala",
+    "kayu": "Ingas, Wengkel",
+    "burung": "Celilingan",
+    "watak": {
+      "id": "Keras pendirian dan mudah berang.",
+      "en": "Unyielding and quick to anger."
+    }
+  },
+  {
+    "index": 13,
+    "name": "Medangsia",
+    "urip": 8,
+    "dewa": "Sang Hyang Brahma",
+    "kayu": "Asem",
+    "burung": "Beletuk",
+    "watak": {
+      "id": "Sabar, hemat, dan melindungi yang kesusahan.",
+      "en": "Patient, frugal, and protective of those in need."
+    }
+  },
+  {
+    "index": 14,
+    "name": "Pujut",
+    "urip": 9,
+    "dewa": "Sang Hyang Guritna",
+    "kayu": "Pule",
+    "burung": "Jalak",
+    "watak": {
+      "id": "Ramah dalam pergaulan dan berkemauan kuat.",
+      "en": "Sociable and strong-willed."
+    }
+  },
+  {
+    "index": 15,
+    "name": "Pahang",
+    "urip": 3,
+    "dewa": "Sang Hyang Tantra",
+    "kayu": "Jalak, Kendayakan",
+    "burung": "Perkutut, Cakcak",
+    "watak": {
+      "id": "Waspada dan menepati janji, meski kurang sabar.",
+      "en": "Alert and true to promises, though impatient."
+    }
+  },
+  {
+    "index": 16,
+    "name": "Krulut",
+    "urip": 7,
+    "dewa": "Sang Hyang Wisnu",
+    "kayu": "Kwang, Parijata",
+    "burung": "Lasa, Sapahan",
+    "watak": {
+      "id": "Kreatif, jujur, dan berhati-hati.",
+      "en": "Creative, honest, and cautious."
+    }
+  },
+  {
+    "index": 17,
+    "name": "Merakih",
+    "urip": 1,
+    "dewa": "Sang Hyang Surangghana",
+    "kayu": "Kemiri, Tengguli",
+    "burung": "Merak",
+    "watak": {
+      "id": "Berdaya ingat kuat dan berani menghadapi kesulitan.",
+      "en": "Has a strong memory and meets hardship with courage."
+    }
+  },
+  {
+    "index": 18,
+    "name": "Tambir",
+    "urip": 4,
+    "dewa": "Sang Hyang Shiwa",
+    "kayu": "Upas, Kawih",
+    "burung": "Bintil, Perenjak",
+    "watak": {
+      "id": "Bertutur tajam dan kerap bertindak tak terduga.",
+      "en": "Sharp-spoken and often unpredictable."
+    }
+  },
+  {
+    "index": 19,
+    "name": "Medangkungan",
+    "urip": 6,
+    "dewa": "Sang Hyang Basuki",
+    "kayu": "Kroya, Pelasa",
+    "burung": "Kepodang, Pelung",
+    "watak": {
+      "id": "Teguh, hemat, dan pandai berbicara.",
+      "en": "Steadfast, frugal, and articulate."
+    }
+  },
+  {
+    "index": 20,
+    "name": "Matal",
+    "urip": 5,
+    "dewa": "Bhagawan Sakri",
+    "kayu": "Maja, Nagasari",
+    "burung": "Keker",
+    "watak": {
+      "id": "Terampil, lembut tutur katanya, dan berpandangan luas.",
+      "en": "Skilful, soft-spoken, and broad-minded."
+    }
+  },
+  {
+    "index": 21,
+    "name": "Uye",
+    "urip": 8,
+    "dewa": "Sang Hyang Kwera",
+    "kayu": "Lontar, Pisang",
+    "burung": "Gagak",
+    "watak": {
+      "id": "Terus terang dan teguh pendirian.",
+      "en": "Forthright and resolute."
+    }
+  },
+  {
+    "index": 22,
+    "name": "Menail",
+    "urip": 9,
+    "dewa": "Sang Hyang Citragotra",
+    "kayu": "Manis, Tigaron",
+    "burung": "Manyar, Sepahan",
+    "watak": {
+      "id": "Waspada, tajam menilai, dan ingin maju.",
+      "en": "Alert, perceptive, and eager to advance."
+    }
+  },
+  {
+    "index": 23,
+    "name": "Prangbakat",
+    "urip": 3,
+    "dewa": "Bhagawan Bisma",
+    "kayu": "Plasa, Lirisan",
+    "burung": "Pracuk, Urang-urang",
+    "watak": {
+      "id": "Berani, tangkas, dan berjiwa pemimpin.",
+      "en": "Brave, agile, and inclined to lead."
+    }
+  },
+  {
+    "index": 24,
+    "name": "Bala",
+    "urip": 7,
+    "dewa": "Sang Hyang Durga",
+    "kayu": "Cemara, Ambulu",
+    "burung": "Beluk, Keker",
+    "watak": {
+      "id": "Jahil dan berani, namun bertutur halus saat memimpin.",
+      "en": "Mischievous and bold, yet gentle in giving orders."
+    }
+  },
+  {
+    "index": 25,
+    "name": "Ugu",
+    "urip": 1,
+    "dewa": "Sang Hyang Singajalma",
+    "kayu": "Bunut, Rangda",
+    "burung": "Gagak, Kepodang",
+    "watak": {
+      "id": "Cepat belajar, hemat, dan pendiam.",
+      "en": "Quick to learn, frugal, and quiet."
+    }
+  },
+  {
+    "index": 26,
+    "name": "Wayang",
+    "urip": 4,
+    "dewa": "Dewi Sri",
+    "kayu": "Cempaka, Wedi",
+    "burung": "Keker, Siyung",
+    "watak": {
+      "id": "Cermat, berbakti, dan menyukai ketenangan.",
+      "en": "Careful, devoted, and fond of quiet."
+    }
+  },
+  {
+    "index": 27,
+    "name": "Kelawu",
+    "urip": 6,
+    "dewa": "Sang Hyang Sedana",
+    "kayu": "Lontar, Kwang",
+    "burung": "Nuri, Kalilingan",
+    "watak": {
+      "id": "Gigih, berjiwa sosial, dan berbakat menulis.",
+      "en": "Persistent and sociable, with a talent for writing."
+    }
+  },
+  {
+    "index": 28,
+    "name": "Dukut",
+    "urip": 5,
+    "dewa": "Sang Hyang Baruna",
+    "kayu": "Kapal, Pandanwangi",
+    "burung": "Keker",
+    "watak": {
+      "id": "Waspada, setia, dan suka bergurau.",
+      "en": "Alert, loyal, and fond of humour."
+    }
+  },
+  {
+    "index": 29,
+    "name": "Watugunung",
+    "urip": 8,
+    "dewa": "Sang Hyang Anantabhoga",
+    "kayu": "Ceroring, Wijayakusuma",
+    "burung": "Gagak, Jikutuk",
+    "watak": {
+      "id": "Teliti, ingin tahu, dan menyukai samadi.",
+      "en": "Meticulous, inquisitive, and drawn to meditation."
+    }
+  }
+]

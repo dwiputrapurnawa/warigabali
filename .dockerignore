@@ -1,0 +1,10 @@
+.git
+.next
+.playwright-mcp
+.env*
+node_modules
+coverage
+test-results
+playwright-report
+*.tsbuildinfo
+npm-debug.log*

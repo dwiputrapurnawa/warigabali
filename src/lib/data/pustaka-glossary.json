@@ -1,0 +1,263 @@
+[
+  {
+    "id": "wariga",
+    "term": "Wariga",
+    "category": "dasar",
+    "description": {
+      "id": "Tradisi Bali untuk memahami siklus waktu dan memilih saat kegiatan.",
+      "en": "The Balinese tradition of interpreting time cycles and choosing occasions."
+    }
+  },
+  {
+    "id": "pawukon",
+    "term": "Pawukon",
+    "category": "dasar",
+    "description": {
+      "id": "Siklus 210 hari yang tersusun atas 30 wuku.",
+      "en": "A 210-day cycle consisting of 30 wuku."
+    }
+  },
+  {
+    "id": "wuku",
+    "term": "Wuku",
+    "category": "wuku",
+    "description": {
+      "id": "Pekan tujuh hari dalam Pawukon.",
+      "en": "A seven-day week in the Pawukon cycle."
+    }
+  },
+  {
+    "id": "wewaran",
+    "term": "Wewaran",
+    "category": "wewaran",
+    "description": {
+      "id": "Sejumlah siklus penamaan hari yang berlaku bersamaan.",
+      "en": "Several overlapping cycles that name days."
+    }
+  },
+  {
+    "id": "ekawara",
+    "term": "Ekawara",
+    "category": "wewaran",
+    "description": {
+      "id": "Penanda Luang yang mengikuti ganjilnya jumlah urip Sapta dan Panca.",
+      "en": "The Luang marker associated with an odd Sapta and Panca urip sum."
+    }
+  },
+  {
+    "id": "dwiwara",
+    "term": "Dwiwara",
+    "category": "wewaran",
+    "description": {
+      "id": "Dua penanda hari, Menga dan Pepet.",
+      "en": "Two day markers, Menga and Pepet."
+    }
+  },
+  {
+    "id": "triwara",
+    "term": "Triwara",
+    "category": "wewaran",
+    "description": {
+      "id": "Siklus Pasah, Beteng, dan Kajeng.",
+      "en": "The cycle of Pasah, Beteng, and Kajeng."
+    }
+  },
+  {
+    "id": "caturwara",
+    "term": "Caturwara",
+    "category": "wewaran",
+    "description": {
+      "id": "Siklus empat nama hari yang memuat Jaya.",
+      "en": "A four-name day cycle that includes Jaya."
+    }
+  },
+  {
+    "id": "pancawara",
+    "term": "Pancawara",
+    "category": "wewaran",
+    "description": {
+      "id": "Siklus lima hari, termasuk Umanis dan Kliwon.",
+      "en": "A five-day cycle that includes Umanis and Kliwon."
+    }
+  },
+  {
+    "id": "sadwara",
+    "term": "Sadwara",
+    "category": "wewaran",
+    "description": {
+      "id": "Siklus enam hari, dari Tungleh sampai Maulu.",
+      "en": "A six-day cycle from Tungleh to Maulu."
+    }
+  },
+  {
+    "id": "saptawara",
+    "term": "Saptawara",
+    "category": "wewaran",
+    "description": {
+      "id": "Pekan dari Redite hingga Saniscara.",
+      "en": "The seven-day week from Redite to Saniscara."
+    }
+  },
+  {
+    "id": "astawara",
+    "term": "Astawara",
+    "category": "wewaran",
+    "description": {
+      "id": "Siklus delapan nama hari yang memuat Kala.",
+      "en": "An eight-name day cycle that includes Kala."
+    }
+  },
+  {
+    "id": "sangawara",
+    "term": "Sangawara",
+    "category": "wewaran",
+    "description": {
+      "id": "Siklus sembilan nama hari yang memuat Dangu.",
+      "en": "A nine-name day cycle that includes Dangu."
+    }
+  },
+  {
+    "id": "dasawara",
+    "term": "Dasawara",
+    "category": "wewaran",
+    "description": {
+      "id": "Sepuluh penanda hari berdasarkan jumlah urip Panca dan Sapta.",
+      "en": "Ten day markers derived from the Panca and Sapta urip sum."
+    }
+  },
+  {
+    "id": "urip",
+    "term": "Urip",
+    "category": "wewaran",
+    "description": {
+      "id": "Nilai bilangan tradisional, juga disebut neptu.",
+      "en": "A traditional numerical value, also known as neptu."
+    }
+  },
+  {
+    "id": "ingkel",
+    "term": "Ingkel",
+    "category": "wuku",
+    "description": {
+      "id": "Pengelompokan wuku menjadi enam penanda.",
+      "en": "A grouping of wuku into six recurring markers."
+    }
+  },
+  {
+    "id": "saka",
+    "term": "Saka",
+    "category": "sasih",
+    "description": {
+      "id": "Sistem penanggalan lunisolar Bali.",
+      "en": "The Balinese lunisolar calendar system."
+    }
+  },
+  {
+    "id": "sasih",
+    "term": "Sasih",
+    "category": "sasih",
+    "description": {
+      "id": "Bulan dalam penanggalan Saka Bali.",
+      "en": "A month in the Balinese Saka calendar."
+    }
+  },
+  {
+    "id": "penanggal",
+    "term": "Penanggal",
+    "category": "sasih",
+    "description": {
+      "id": "Paruh dari sesudah Tilem hingga Purnama.",
+      "en": "The fortnight from after Tilem through Purnama."
+    }
+  },
+  {
+    "id": "pangelong",
+    "term": "Pangelong",
+    "category": "sasih",
+    "description": {
+      "id": "Paruh dari sesudah Purnama hingga Tilem.",
+      "en": "The fortnight from after Purnama through Tilem."
+    }
+  },
+  {
+    "id": "ngunaratri",
+    "term": "Ngunaratri",
+    "category": "sasih",
+    "description": {
+      "id": "Hari ketika dua hitungan sasih ditampung dalam satu tanggal sipil.",
+      "en": "A day that contains two lunar counts on one civil date."
+    }
+  },
+  {
+    "id": "nampih-sasih",
+    "term": "Nampih Sasih",
+    "category": "sasih",
+    "description": {
+      "id": "Bulan sisipan untuk menyelaraskan siklus bulan dengan tahun matahari.",
+      "en": "An intercalary month used to align the lunar cycle with the solar year."
+    }
+  },
+  {
+    "id": "purnama",
+    "term": "Purnama",
+    "category": "sasih",
+    "description": {
+      "id": "Hari suci pada akhir penanggal.",
+      "en": "The holy day at the end of penanggal."
+    }
+  },
+  {
+    "id": "tilem",
+    "term": "Tilem",
+    "category": "sasih",
+    "description": {
+      "id": "Hari suci pada akhir pangelong.",
+      "en": "The holy day at the end of pangelong."
+    }
+  },
+  {
+    "id": "rainan",
+    "term": "Rainan",
+    "category": "rainan",
+    "description": {
+      "id": "Hari suci atau peringatan dalam kalender Bali.",
+      "en": "A holy day or observance in the Balinese calendar."
+    }
+  },
+  {
+    "id": "kajeng-kliwon",
+    "term": "Kajeng Kliwon",
+    "category": "rainan",
+    "description": {
+      "id": "Pertemuan Kajeng dan Kliwon setiap 15 hari.",
+      "en": "The conjunction of Kajeng and Kliwon every 15 days."
+    }
+  },
+  {
+    "id": "otonan",
+    "term": "Otonan",
+    "category": "rainan",
+    "description": {
+      "id": "Peringatan kelahiran yang berulang setiap 210 hari.",
+      "en": "A birth observance that recurs every 210 days."
+    }
+  },
+  {
+    "id": "dewasa-ayu",
+    "term": "Dewasa Ayu",
+    "category": "dewasa",
+    "description": {
+      "id": "Waktu yang dianggap sesuai untuk kegiatan tertentu menurut tradisi Wariga.",
+      "en": "A time considered suitable for a specific activity in the Wariga tradition."
+    }
+  },
+  {
+    "id": "ala",
+    "term": "Ala",
+    "category": "dewasa",
+    "description": {
+      "id": "Penanda bahwa kegiatan tertentu lazim dihindari pada saat itu.",
+      "en": "An indication that a particular activity is traditionally avoided at that time."
+    }
+  }
+]

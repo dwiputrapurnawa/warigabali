@@ -1,0 +1,59 @@
+/* Exported from wariga-system.pen. Import during app integration. */
+:root {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --display-xl: 48px;
+  --display-lg: 32px;
+  --heading-md: 20px;
+  --body-md: 15px;
+  --caption-sm: 12px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --shadow-y: 12px;
+  --shadow-blur: 32px;
+  --elevation-flat: none;
+  --elevation-overlay: 0 var(--shadow-y) var(--shadow-blur) var(--shadow-color);
+}
+
+:root,
+[data-theme="rahina"] {
+  --bg-canvas: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F3EDE2;
+  --text-primary: #1C1917;
+  --text-secondary: #57534E;
+  --border-subtle: #E7E0D3;
+  --accent-gold: #C59B27;
+  --accent-terracotta: #B84A39;
+  --accent-palm: #2D5A27;
+  --focus-ring: #795D12;
+  --scrim: #1C191766;
+  --shadow-color: #1C191726;
+}
+
+[data-theme="wengi"] {
+  --bg-canvas: #121110;
+  --bg-surface: #1C1A18;
+  --bg-elevated: #262320;
+  --text-primary: #F5F2EB;
+  --text-secondary: #A8A29E;
+  --border-subtle: #2E2A26;
+  --accent-gold: #D4AF37;
+  --accent-terracotta: #D96B59;
+  --accent-palm: #4E8C46;
+  --focus-ring: #D4AF37;
+  --scrim: #00000099;
+  --shadow-color: #00000080;
+}

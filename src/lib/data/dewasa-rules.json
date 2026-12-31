@@ -1,0 +1,318 @@
+[
+  {
+    "id": "amerta-akasa",
+    "name": "Amerta Akasa",
+    "type": "AYU",
+    "categories": [
+      "DEWA_YADNYA",
+      "PITRA_YADNYA"
+    ],
+    "description": {
+      "id": "Hari untuk persembahan kepada dewata dan penghormatan kepada leluhur.",
+      "en": "A day for offerings to deities and remembrance of ancestors."
+    },
+    "anyOf": [
+      {
+        "saptawara": "Anggara",
+        "phase": "PENANGGAL",
+        "day": 15
+      }
+    ]
+  },
+  {
+    "id": "amerta-bumi",
+    "name": "Amerta Bumi",
+    "type": "AYU",
+    "categories": [
+      "MANUSA_YADNYA"
+    ],
+    "description": {
+      "id": "Dewasa untuk upacara pernikahan.",
+      "en": "An auspicious time for a wedding ceremony."
+    },
+    "anyOf": [
+      {
+        "saptawara": "Soma",
+        "pancawara": "Wage",
+        "phase": "PENANGGAL",
+        "day": 1
+      },
+      {
+        "saptawara": "Buda",
+        "pancawara": "Pon",
+        "phase": "PENANGGAL",
+        "day": 10
+      }
+    ]
+  },
+  {
+    "id": "amerta-masa",
+    "name": "Amerta Masa",
+    "type": "AYU",
+    "categories": [
+      "DEWA_YADNYA",
+      "CONSTRUCTION",
+      "AGRICULTURE"
+    ],
+    "description": {
+      "id": "Dewasa untuk Dewa Yadnya, pekerjaan bangunan, dan bercocok tanam.",
+      "en": "An auspicious time for Dewa Yadnya, building, and cultivation."
+    },
+    "anyOf": [
+      {
+        "saptawara": "Sukra",
+        "phase": "PENANGGAL",
+        "day": 15
+      }
+    ]
+  },
+  {
+    "id": "amerta-gati",
+    "name": "Amerta Gati",
+    "type": "AYU",
+    "categories": [
+      "BUSINESS",
+      "AGRICULTURE"
+    ],
+    "description": {
+      "id": "Baik untuk merintis usaha atau mulai bercocok tanam.",
+      "en": "Traditionally favoured for starting an enterprise or planting."
+    },
+    "anyOf": [
+      {
+        "saptawara": "Redite",
+        "day": 3,
+        "phase": "PENANGGAL"
+      },
+      {
+        "saptawara": "Redite",
+        "day": 6,
+        "phase": "PENANGGAL"
+      },
+      {
+        "saptawara": "Soma",
+        "day": 7,
+        "phase": "PENANGGAL"
+      },
+      {
+        "saptawara": "Anggara",
+        "day": 3,
+        "phase": "PENANGGAL"
+      },
+      {
+        "saptawara": "Buda",
+        "day": 2,
+        "phase": "PENANGGAL"
+      },
+      {
+        "saptawara": "Buda",
+        "day": 3,
+        "phase": "PENANGGAL"
+      },
+      {
+        "saptawara": "Wraspati",
+        "day": 5,
+        "phase": "PENANGGAL"
+      },
+      {
+        "saptawara": "Sukra",
+        "day": 1,
+        "phase": "PENANGGAL"
+      },
+      {
+        "saptawara": "Sukra",
+        "day": 12,
+        "phase": "PENANGGAL"
+      },
+      {
+        "saptawara": "Saniscara",
+        "day": 4,
+        "phase": "PENANGGAL"
+      },
+      {
+        "saptawara": "Saniscara",
+        "day": 7,
+        "phase": "PENANGGAL"
+      }
+    ]
+  },
+  {
+    "id": "dewasa-mentas",
+    "name": "Dewasa Mentas",
+    "type": "AYU",
+    "categories": [
+      "DEWA_YADNYA",
+      "PITRA_YADNYA",
+      "MANUSA_YADNYA",
+      "RSI_YADNYA",
+      "BHUTA_YADNYA",
+      "CONSTRUCTION"
+    ],
+    "description": {
+      "id": "Dewasa untuk yadnya, penyucian, dan pekerjaan bangunan.",
+      "en": "An auspicious time for yadnya, purification, and building."
+    },
+    "anyOf": [
+      {
+        "saptawara": "Wraspati",
+        "phase": "PENANGGAL",
+        "day": 5
+      },
+      {
+        "saptawara": "Wraspati",
+        "phase": "PENANGGAL",
+        "day": 15
+      }
+    ]
+  },
+  {
+    "id": "kala-kutila-manik",
+    "name": "Kala Kutila Manik",
+    "type": "AYU",
+    "categories": [
+      "BHUTA_YADNYA"
+    ],
+    "description": {
+      "id": "Dalam tradisi dewasa, dapat dipilih untuk Bhuta Yadnya.",
+      "en": "Traditionally chosen for Bhuta Yadnya."
+    },
+    "anyOf": [
+      {
+        "triwara": "Kajeng",
+        "pancawara": "Kliwon"
+      }
+    ]
+  },
+  {
+    "id": "rarung-pagelangan",
+    "name": "Rarung Pagelangan",
+    "type": "ALA",
+    "categories": [
+      "PITRA_YADNYA",
+      "MANUSA_YADNYA"
+    ],
+    "description": {
+      "id": "Pitra Yadnya dan Manusa Yadnya dihindari pada hari ini.",
+      "en": "A day traditionally avoided for Pitra Yadnya and Manusa Yadnya."
+    },
+    "anyOf": [
+      {
+        "saptawara": "Wraspati",
+        "day": 6
+      }
+    ]
+  },
+  {
+    "id": "rangda-tiga",
+    "name": "Rangda Tiga",
+    "type": "ALA",
+    "categories": [
+      "MANUSA_YADNYA"
+    ],
+    "description": {
+      "id": "Wuku ini dihindari untuk upacara pawiwahan.",
+      "en": "This wuku is traditionally avoided for wedding ceremonies."
+    },
+    "anyOf": [
+      {
+        "wuku": "Wariga"
+      },
+      {
+        "wuku": "Warigadean"
+      },
+      {
+        "wuku": "Pujut"
+      },
+      {
+        "wuku": "Pahang"
+      },
+      {
+        "wuku": "Menail"
+      },
+      {
+        "wuku": "Prangbakat"
+      }
+    ]
+  },
+  {
+    "id": "kala-ngunya",
+    "name": "Kala Ngunya",
+    "type": "AYU",
+    "categories": ["BUSINESS"],
+    "description": {
+      "id": "Baik untuk melakukan kunjungan.",
+      "en": "Traditionally favoured for visits."
+    },
+    "anyOf": [{ "saptawara": "Redite", "wuku": "Ukir" }]
+  },
+  {
+    "id": "kala-pager",
+    "name": "Kala Pager",
+    "type": "ALA",
+    "categories": ["BUSINESS"],
+    "description": {
+      "id": "Hari yang dihindari untuk bepergian.",
+      "en": "A day traditionally avoided for travel."
+    },
+    "anyOf": [{ "saptawara": "Wraspati", "wuku": "Wariga" }]
+  },
+  {
+    "id": "kala-mangap",
+    "name": "Kala Mangap",
+    "type": "ALA",
+    "categories": [
+      "BUSINESS"
+    ],
+    "description": {
+      "id": "Tradisi menyarankan menunda kegiatan belanja.",
+      "en": "Tradition advises postponing purchases."
+    },
+    "anyOf": [
+      {
+        "saptawara": "Redite",
+        "pancawara": "Umanis"
+      }
+    ]
+  },
+  {
+    "id": "agni-agung-doyan-basmi",
+    "name": "Agni Agung Doyan Basmi",
+    "type": "ALA",
+    "categories": [
+      "CONSTRUCTION"
+    ],
+    "description": {
+      "id": "Hari yang dihindari untuk membangun atau mengatapi rumah.",
+      "en": "A day traditionally avoided for house construction or roofing."
+    },
+    "anyOf": [
+      {
+        "saptawara": "Anggara",
+        "phase": "PENANGGAL",
+        "day": 15
+      },
+      {
+        "saptawara": "Anggara",
+        "astawara": "Brahma"
+      }
+    ]
+  },
+  {
+    "id": "sampi-gumarang-munggah",
+    "name": "Sampi Gumarang Munggah",
+    "type": "ALA",
+    "categories": [
+      "AGRICULTURE"
+    ],
+    "description": {
+      "id": "Hindari memulai penanaman padi atau jagung.",
+      "en": "Traditionally avoided for planting rice or maize."
+    },
+    "anyOf": [
+      {
+        "pancawara": "Pon",
+        "sadwara": "Paniron"
+      }
+    ]
+  }
+]

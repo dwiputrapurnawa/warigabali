@@ -1,0 +1,177 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+
+const routes = ["/", "/calendar?date=2024-02-28", "/rainan", "/dewasa-ayu", "/otonan", "/pustaka"];
+const viewports = [
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1440, height: 900 },
+];
+
+function browserProblems(page: Page) {
+  const problems: string[] = [];
+  page.on("pageerror", (error) => problems.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error" || message.type() === "warning") problems.push(message.text());
+  });
+  return problems;
+}
+
+async function accessibilityProblems(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).withTags([
+    "wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa",
+  ]).analyze();
+  return violations.map(({ id, nodes }) => ({
+    id,
+    targets: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
+  }));
+}
+
+for (const viewport of viewports) {
+  for (const route of routes) {
+    test(`${viewport.width}px ${route} · Rahina/ID and Wengi/EN`, async ({ page }, testInfo) => {
+      const problems = browserProblems(page);
+      await page.setViewportSize(viewport);
+      expect((await page.goto(route))?.status()).toBe(200);
+      await page.keyboard.press("Tab");
+      await expect(page.getByRole("link", { name: "Lewati ke konten" })).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("main")).toBeFocused();
+
+      for (const [theme, lang] of [["rahina", "id"], ["wengi", "en"]] as const) {
+        if (lang === "en") {
+          await page.getByRole("button", { name: /Mode gelap/ }).click();
+          await page.getByRole("button", { name: /Ganti bahasa ke Inggris/ }).click();
+          await page.reload();
+          await expect(page.getByRole("button", { name: /Dark mode/ })).toHaveAttribute("aria-pressed", "true");
+        }
+        await expect(page.locator("html")).toHaveAttribute("lang", lang);
+        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+          window.scrollTo(0, 0);
+        });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+        await page.screenshot({ path: testInfo.outputPath(`${theme}.png`), animations: "disabled" });
+        expect.soft(await accessibilityProblems(page), theme).toEqual([]);
+        if (route.startsWith("/calendar")) {
+          await page.locator(".wariga-day[aria-pressed=true]").click();
+          await expect(page.getByRole("dialog")).toBeVisible();
+          expect.soft(await accessibilityProblems(page), `${theme} drawer`).toEqual([]);
+          await page.screenshot({ path: testInfo.outputPath(`${theme}-drawer.png`), animations: "disabled" });
+          await page.keyboard.press("Escape");
+          await expect(page.getByRole("dialog")).toBeHidden();
+        }
+        if (route === "/otonan") {
+          await page.getByLabel(lang === "id" ? "Tanggal lahir" : "Birth date").fill("2024-02-28");
+          await page.getByRole("button", { name: lang === "id" ? "Hitung" : "Calculate", exact: true }).click();
+          await expect(page.locator("ol time")).toHaveCount(5);
+          expect.soft(await accessibilityProblems(page), `${theme} birth profile`).toEqual([]);
+          await page.screenshot({ path: testInfo.outputPath(`${theme}-profile.png`), animations: "disabled" });
+        }
+      }
+      expect(problems).toEqual([]);
+    });
+  }
+}
+
+test("Calendar and Rainan agree on Galungan and the drawer restores keyboard focus", async ({ page }) => {
+  const problems = browserProblems(page);
+  await page.goto("/rainan");
+  await page.locator(".wariga-period-title").click();
+  await page.getByLabel("Bulan", { exact: true }).selectOption("1");
+  await page.getByLabel("Tahun", { exact: true }).fill("2024");
+  await page.getByRole("button", { name: "Tampilkan" }).click();
+  await page.getByRole("button", { name: "Hari raya", exact: true }).click();
+  await expect(page.getByRole("list", { name: "Daftar Rainan" }).getByRole("button", { name: /28 Feb 2024.*Galungan/ })).toBeVisible();
+  await page.getByRole("link", { name: "Buka di kalender" }).click();
+  const day = page.getByRole("button", { name: /28 Kliwon.*28 Februari 2024.*Dungulan.*Galungan/ });
+  await expect(day).toHaveAttribute("aria-pressed", "true");
+  await day.focus();
+  await page.keyboard.press("Enter");
+  const drawer = page.getByRole("dialog", { name: "Detail Hari" });
+  await expect(drawer).toBeVisible();
+  await drawer.getByRole("tab", { name: "Wewaran" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(drawer.getByRole("tab", { name: "Dewasa" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(day).toBeFocused();
+  expect(problems).toEqual([]);
+});
+
+test("Dewasa Ayu filters a reference range and links to the matching calendar day", async ({ page }) => {
+  const problems = browserProblems(page);
+  await page.goto("/dewasa-ayu");
+  await page.getByRole("button", { name: /Ganti bahasa ke Inggris/ }).click();
+  await page.getByRole("button", { name: "Business / Travel" }).click();
+  await page.getByRole("button", { name: "Change dates" }).click();
+  await page.getByLabel("Start date").fill("2024-02-24");
+  await page.getByLabel("End date").fill("2024-03-24");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  const result = page.getByRole("article").filter({ hasText: "Kala Mangap" }).first();
+  await expect(result.getByText("Tradition advises postponing purchases.")).toBeVisible();
+  const date = await result.locator("time").getAttribute("datetime");
+  await result.getByRole("link", { name: /Open in calendar/ }).click();
+  await expect(page).toHaveURL(`/calendar?date=${date}`);
+  await expect(page.locator(".wariga-day[aria-pressed=true]")).toHaveAccessibleName(/Umanis/);
+  expect(problems).toEqual([]);
+});
+
+test("Otonan calculates five WITA dates, exports them and restores a saved profile", async ({ page }) => {
+  const problems = browserProblems(page);
+  await page.clock.setFixedTime(new Date("2024-02-28T16:01:00Z"));
+  await page.goto("/otonan");
+  await page.getByRole("button", { name: /Ganti bahasa ke Inggris/ }).click();
+  await page.getByLabel("Birth date").fill("2024-02-29");
+  await page.getByRole("button", { name: "Calculate" }).click();
+  const dates = page.locator("ol time");
+  await expect(dates).toHaveCount(5);
+  expect(await dates.evaluateAll((items) => items.map((item) => item.getAttribute("datetime")))).toEqual([
+    "2024-09-26", "2025-04-24", "2025-11-20", "2026-06-18", "2027-01-14",
+  ]);
+  await page.getByLabel("Name", { exact: true }).fill("Ayu");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export all" }).click();
+  const download = await downloadPromise;
+  const content = await readFile(await download.path(), "utf8");
+  expect(content.match(/BEGIN:VEVENT/g)).toHaveLength(5);
+  expect(content).toContain("DTSTART;VALUE=DATE:20240926");
+  await page.reload();
+  await page.getByRole("button", { name: "Ayu · 29/02/2024" }).click();
+  await expect(page.getByLabel("Birth date")).toHaveValue("2024-02-29");
+  expect(problems).toEqual([]);
+});
+
+test("Pustaka supports keyboard tabs and search", async ({ page }) => {
+  const problems = browserProblems(page);
+  await page.goto("/pustaka");
+  await page.getByRole("tab", { name: "Wuku" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Sasih" })).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("searchbox").fill("Sasih");
+  await expect(page.getByRole("heading", { name: "Sasih", exact: true })).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test("production serves page metadata, social artwork and the favicon", async ({ page, request }) => {
+  await page.goto("/calendar");
+  await expect(page).toHaveTitle("Kalender Bali | Wariga Bali");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /kalender bulanan Bali/);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Wariga Bali");
+  const socialImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(socialImage).toBeTruthy();
+  const socialURL = new URL(socialImage!, page.url());
+  const image = await request.get(socialURL.pathname + socialURL.search);
+  expect(image.ok()).toBe(true);
+  expect(image.headers()["content-type"]).toContain("image/png");
+  const icon = await page.locator('link[rel="icon"]').getAttribute("href");
+  expect(icon).toBeTruthy();
+  const favicon = await request.get(icon!);
+  expect(favicon.ok()).toBe(true);
+  expect(favicon.headers()["content-type"]).toContain("image/svg+xml");
+});
