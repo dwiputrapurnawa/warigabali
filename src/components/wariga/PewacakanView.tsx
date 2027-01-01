@@ -83,7 +83,7 @@ export function PewacakanView() {
           if (window.innerWidth < 960) event.currentTarget.scrollIntoView?.({ inline: "center", block: "nearest" });
         }} key={value} value={value} ref={value === "life" ? lifeTab : undefined}>{label}</Tab>)}
       </TabList>
-      <TabPanel value="summary" className="pewacakan-stack">
+      <TabPanel value="summary" className="pewacakan-stack summary-layout">
         {reading ? <>
           <WukuLintangCards reading={reading} lang={lang} />
           <PengiderIderCard entry={reading.baseElements.pengiderIder} lang={lang} />
@@ -94,16 +94,16 @@ export function PewacakanView() {
           }} />
         </> : empty}
       </TabPanel>
-      <TabPanel value="symbols" className="pewacakan-stack">
+      <TabPanel value="symbols" className="pewacakan-stack symbols-layout">
         {reading ? <>
           <PewacakanSymbols reading={reading} lang={lang} />
           <KalpaCard reading={reading} />
         </> : empty}
       </TabPanel>
-      <TabPanel value="life" className="pewacakan-stack">
+      <TabPanel value="life" className="pewacakan-stack life-layout">
         {reading ? <PalSriSedanaChart key={birth} reading={reading} lang={lang} /> : empty}
       </TabPanel>
-      <TabPanel value="traditions" className="pewacakan-stack">
+      <TabPanel value="traditions" className="pewacakan-stack traditions-layout">
         {reading ? <PewacakanTraditions reading={reading} lang={lang}
           onContextChange={(key, checked) => setBayuhByBirth((previous) => ({
             ...previous, [birth]: { ...previous[birth], [key]: checked },

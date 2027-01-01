@@ -69,9 +69,10 @@ export function SiteFooter() {
   const language = useLanguage();
   return (
     <>
-      <OfflineControls />
+
       <footer className="shell-width shell-footer print:hidden">
-        © {today.slice(0, 4)} Wariga Bali · {language === "id" ? "Dibuat oleh" : "Created by"} <a href={SITE_AUTHOR_URL}>{SITE_AUTHOR}</a>
+        <span>© {today.slice(0, 4)} Wariga Bali · {language === "id" ? "Dibuat oleh" : "Created by"} <a href={SITE_AUTHOR_URL}>{SITE_AUTHOR}</a></span>
+        <OfflineControls />
       </footer>
     </>
   );

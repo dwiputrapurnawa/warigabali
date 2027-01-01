@@ -61,7 +61,7 @@ for (const viewport of viewports) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
         const nav = page.getByRole("navigation", { name: lang === "id" ? "Navigasi utama" : "Primary navigation" });
         const links = nav.getByRole("link");
-        await expect(links).toHaveCount(viewport.width < 960 ? 5 : 6);
+        await expect(links).toHaveCount(viewport.width < 768 ? 5 : 6);
         expect(await links.evaluateAll((items) => items.every((item) => {
           const bounds = item.getBoundingClientRect();
           const label = [...item.querySelectorAll("span")].find((span) => span.getClientRects().length);
@@ -115,7 +115,7 @@ for (const viewport of viewports) {
           hasText: theme === "rahina" ? "Putih" : "Hitam",
         }).first().locator(".pewacakan-swatch");
         await expect(swatch).toHaveCSS("border-top-width", "1px");
-        await expect(swatch).toHaveCSS("border-top-color", theme === "rahina" ? "rgb(87, 83, 78)" : "rgb(168, 162, 158)");
+        await expect(swatch).toHaveCSS("border-top-color", theme === "rahina" ? "rgb(87, 83, 78)" : viewport.width >= 768 ? "rgb(190, 198, 209)" : "rgb(168, 162, 158)");
         await page.getByLabel(t("Tanggal lahir", "Birth date")).fill("2024-03-16");
         await page.getByRole("button", { name: t("Hitung", "Calculate"), exact: true }).click();
         expect.soft(await accessibilityProblems(page), `${lang} overview`).toEqual([]);
@@ -335,7 +335,7 @@ for (const { theme, birth, urip, wuku } of [
     const year = await page.evaluate(() => new Intl.DateTimeFormat("en", {
       year: "numeric", timeZone: "Asia/Makassar",
     }).format());
-    const webFooter = page.locator(".shell-footer");
+    const webFooter = page.locator(".shell-footer > span");
     await expect(webFooter).toHaveText(`© ${year} Wariga Bali · Dibuat oleh Ida Bagus Dwi Putra Purnawa`);
     const report = page.locator(".pewacakan-print-report");
 

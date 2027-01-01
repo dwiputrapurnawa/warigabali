@@ -113,27 +113,7 @@ export function PetemonTab({ initialPair,birth, today, lang, first, setFirst, re
           <p>{current.overall.summary}</p>
         </div>
       </Card>
-      {current.triPremana ? <Card className="pewacakan-panel" lang="id">
-        <h2>Tenung Tri Premana · Sisa 1–16</h2>
-        <p>Pancawara + Sadwara + Saptawara</p>
-        {[current.personA, current.personB].map((person, index) => <p key={labels[index]}>
-          {labels[index]} · {person.uripPancawara} + {person.uripSadwara} ({person.sadwara}) + {person.uripSaptawara} = {person.totalTriPremana}
-        </p>)}
-        <strong>{comparisonLines(current)[0]}</strong>
-        <p>{current.triPremana.meaning}</p>
-        <p className="pewacakan-notice">Pengelukatan · {current.triPremana.pengelukatan}. {PENGELUKATAN_NOTE}</p>
-      </Card> : <p>Tri Premana · Pilih Wuku untuk kedua orang.</p>}
-      <Card className="pewacakan-panel" lang="id">
-        <h2>Siklus 5 Tahunan Pernikahan</h2>
-        <ol className="pewacakan-pair">
-          {current.fiveYearCycle.map(period => <li className="pewacakan-notice" key={period.start}>
-            <strong><span>{period.start}–{period.end} tahun</span> <span className="period-position">· {period.name}</span></strong>
-            <p>{period.current} ÷ 5 = {period.quotient} · Sisa {period.remainder}</p>
-            <p>{period.meaning}</p>
-          </li>)}
-        </ol>
-      </Card>
-      <div className="pewacakan-trio">
+      <div className="pewacakan-trio evaluation-grid">
         {[current.bagi4, current.bagi5].map(({ divisor, remainder, entry }) => <Card key={divisor} className="pewacakan-panel">
           <h2>Tenung Urip Bagi {divisor}</h2>
           <div><Badge tone={attributeTones[entry.tone]}>{entry.name}</Badge></div>
@@ -149,7 +129,28 @@ export function PetemonTab({ initialPair,birth, today, lang, first, setFirst, re
           <p lang="id">{current.pancawaraHarmony.entry.description}</p>
           <p className="pewacakan-notice" lang="id">{current.pancawaraHarmony.entry.advice}</p>
         </Card>
-      </div>
+        {current.triPremana ? <Card className="pewacakan-panel" lang="id">
+        <h2>Tenung Tri Premana · Sisa 1–16</h2>
+        <p>Pancawara + Sadwara + Saptawara</p>
+        {[current.personA, current.personB].map((person, index) => <p key={labels[index]}>
+          {labels[index]} · {person.uripPancawara} + {person.uripSadwara} ({person.sadwara}) + {person.uripSaptawara} = {person.totalTriPremana}
+        </p>)}
+        <strong>{comparisonLines(current)[0]}</strong>
+        <p>{current.triPremana.meaning}</p>
+        <p className="pewacakan-notice">Pengelukatan · {current.triPremana.pengelukatan}. {PENGELUKATAN_NOTE}</p>
+      </Card> : <p>Tri Premana · Pilih Wuku untuk kedua orang.</p>}
+        </div>
+      <Card className="pewacakan-panel" lang="id">
+        <h2>Siklus 5 Tahunan Pernikahan</h2>
+        <ol className="pewacakan-pair marriage-cycle">
+          {current.fiveYearCycle.map(period => <li className="pewacakan-notice" key={period.start}>
+            <strong><span>{period.start}–{period.end} tahun</span> <span className="period-position">· {period.name}</span></strong>
+            <p>{period.current} ÷ 5 = {period.quotient} · Sisa {period.remainder}</p>
+            <p>{period.meaning}</p>
+          </li>)}
+        </ol>
+      </Card>
+
     </>}
     <p className="pewacakan-notice" lang="id">{PETEMON_CULTURAL_DISCLAIMER}</p>
   </div>;

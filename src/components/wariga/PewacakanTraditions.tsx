@@ -86,7 +86,7 @@ export function PewacakanTraditions({ reading, lang, onContextChange }: {
           })}
         </fieldset>
       </Card>
-      <Card className="pewacakan-panel">
+      <Card className="pewacakan-panel alignment-reference">
         <h3>{t("Referensi Penyelarasan (Sesayut & Pengider-ider)", "Alignment Reference (Sesayut & Pengider-ider)")}</h3>
         <div className="pewacakan-pair" lang="id">
           <div><strong>{sesayutRef.dayName} · {sesayutRef.primarySesayut}</strong>
