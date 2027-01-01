@@ -1,5 +1,5 @@
 import { KERTA_AJI, PANCA_KUPIH, SAPTA_KUPIH } from "./constants";
-import { PAWUKON_LENGTH } from "./pawukon";
+import { EKAJALARESI_210_TABLE, type EkajalaresiKey } from "./ekajalaresi-210.generated";
 import type {
   BilingualText, LintangEntry, LintangKey, PancawaraKey, PalSriSedanaScore,
   SaptawaraKey, SentimentTone, UripTotal, WarigaAttributeEntry,
@@ -160,54 +160,38 @@ export const WUKU_GEDONG_BY_NAME: Readonly<Record<string, BilingualText | undefi
 // https://helaibuku.blogspot.com/2020/12/ala-ayuning-dewasa-kumpulan-indik.html
 // Buat Kemeranaan, Buat Manggih Suka and Rahayu are grouped under
 // Kemeranaan, Manggih Suka and Suka Rahayu respectively in this catalog.
-export const EKAJALARESI_CATALOG = {
-  bagnaMapasah: attribute("Bagna Mapasah", "Tema kesulitan.", "A theme of hardship.", "waspada"),
-  bahuPutra: attribute("Bahu Putra", "Tema kebaikan melalui anak.", "A theme of blessings through children.", "positif"),
-  buatAstawa: attribute("Buat Astawa", "Tema pemujaan.", "A theme of devotion."),
-  buatKingking: attribute("Buat Kingking", "Tema kesedihan.", "A theme of sorrow.", "waspada"),
-  buatLara: attribute("Buat Lara", "Tema penderitaan.", "A theme of suffering.", "waspada"),
-  buatMerang: attribute("Buat Merang", "Tema rasa malu.", "A theme of embarrassment.", "waspada"),
-  buatSebet: attribute("Buat Sebet", "Tema kesedihan.", "A theme of sadness.", "waspada"),
-  buatSuka: attribute("Buat Suka", "Tema sukacita.", "A theme of joy.", "positif"),
-  dahatKingking: attribute("Dahat Kingking", "Tema kesedihan mendalam.", "A theme of deep sorrow.", "waspada"),
+export const EKAJALARESI_CATALOG: Record<EkajalaresiKey, WarigaAttributeEntry> = {
+  bagna_mapasah: attribute("Bagna Mapasah", "Tema kesulitan.", "A theme of hardship.", "waspada"),
+  bahu_astawa: attribute("Bahu Astawa", "Tema pemujaan.", "A theme of devotion."),
+  bahu_putra: attribute("Bahu Putra", "Tema kebaikan melalui anak.", "A theme of blessings through children.", "positif"),
+  buat_kingking: attribute("Buat Kingking", "Tema kesedihan.", "A theme of sorrow.", "waspada"),
+  buat_lara: attribute("Buat Lara", "Tema penderitaan.", "A theme of suffering.", "waspada"),
+  buat_merang: attribute("Buat Merang", "Tema rasa malu.", "A theme of embarrassment.", "waspada"),
+  buat_sebet: attribute("Buat Sebet", "Tema kesedihan.", "A theme of sadness.", "waspada"),
+  buat_suka: attribute("Buat Suka", "Tema sukacita.", "A theme of joy.", "positif"),
+  dahat_kingking: attribute("Dahat Kingking", "Tema kesedihan mendalam.", "A theme of deep sorrow.", "waspada"),
+  kameranan: attribute("Kameranan", "Tema kemalangan.", "A theme of adversity.", "waspada"),
+  kamertaan: attribute("Kamertaan", "Tema penghidupan.", "A theme of livelihood.", "positif"),
   kasobagian: attribute("Kasobagian", "Tema kebahagiaan.", "A theme of happiness.", "positif"),
-  kemeranaan: attribute("Kemeranaan", "Tema kemalangan.", "A theme of adversity.", "waspada"),
-  kemertaan: attribute("Kemertaan", "Tema penghidupan.", "A theme of livelihood.", "positif"),
-  kinasihanAmerta: attribute("Kinasihan Amerta", "Tema berkah penghidupan.", "A theme of blessings in one's livelihood.", "positif"),
-  kinasihaningJana: attribute("Kinasihaning Jana", "Tema dikasihi sesama.", "A theme of being cherished by others.", "positif"),
-  langgengKayowanan: attribute("Langgeng Kayowanan", "Tema masa muda yang bertahan.", "A theme of lasting youth.", "positif"),
-  luwihBagia: attribute("Luwih Bagia", "Tema kebahagiaan yang besar.", "A theme of great happiness.", "positif"),
-  manggihAstawa: attribute("Manggih Astawa", "Tema pemujaan.", "A theme of devotion."),
-  manggihBagia: attribute("Manggih Bagia", "Tema menemukan kebahagiaan.", "A theme of finding happiness.", "positif"),
-  manggihSuka: attribute("Manggih Suka", "Tema menemukan sukacita.", "A theme of finding joy.", "positif"),
-  patiningAmerta: attribute("Patining Amerta", "Tema kesulitan penghidupan.", "A theme of hardship in one's livelihood.", "waspada"),
-  sidaBagia: attribute("Sida Bagia", "Tema mencapai kebahagiaan.", "A theme of attaining happiness.", "positif"),
-  sidaKasobagian: attribute("Sida Kasobagian", "Tema meraih kebahagiaan.", "A theme of realizing happiness.", "positif"),
+  kinasihan_amerta: attribute("Kinasihan Amerta", "Tema berkah penghidupan.", "A theme of blessings in one's livelihood.", "positif"),
+  kinasihan_jana: attribute("Kinasihan Jana", "Tema dikasihi sesama.", "A theme of being cherished by others.", "positif"),
+  langgeng_kayohanaan: attribute("Langgeng Kayohanaan", "Tema masa muda yang bertahan.", "A theme of lasting youth.", "positif"),
+  luwih_bagia: attribute("Luwih Bagia", "Tema kebahagiaan yang besar.", "A theme of great happiness.", "positif"),
+  manggih_bagia: attribute("Manggih Bagia", "Tema menemukan kebahagiaan.", "A theme of finding happiness.", "positif"),
+  manggih_suka: attribute("Manggih Suka", "Tema menemukan sukacita.", "A theme of finding joy.", "positif"),
+  patining_amerta: attribute("Patining Amerta", "Tema kesulitan penghidupan.", "A theme of hardship in one's livelihood.", "waspada"),
+  rahayu: attribute("Rahayu", "Tema keselamatan dan kesejahteraan.", "A theme of safety and well-being.", "positif"),
+  sidha_kasobagian: attribute("Sidha Kasobagian", "Tema meraih kebahagiaan.", "A theme of realizing happiness.", "positif"),
   subagia: attribute("Subagia", "Tema kebahagiaan besar.", "A theme of great happiness.", "positif"),
-  sukaPinanggih: attribute("Suka Pinanggih", "Tema menjumpai sukacita.", "A theme of encountering joy.", "positif"),
-  sukaRahayu: attribute("Suka Rahayu", "Tema kesejahteraan.", "A theme of well-being.", "positif"),
-  tininggalinSuka: attribute("Tininggalin Suka", "Tema berkurangnya sukacita.", "A theme of diminished joy.", "waspada"),
-  werdiPutra: attribute("Werdi Putra", "Tema keturunan.", "A theme of descendants.", "positif"),
-  werdiSarwaMula: attribute("Werdi Sarwa Mula", "Tema keberhasilan usaha.", "A theme of endeavors bearing fruit.", "positif"),
+  suka_kapanggih: attribute("Suka Kapanggih", "Tema menemukan sukacita.", "A theme of finding joy.", "positif"),
+  suka_pinanggih: attribute("Suka Pinanggih", "Tema menjumpai sukacita.", "A theme of encountering joy.", "positif"),
+  suka_rahayu: attribute("Suka Rahayu", "Tema kesejahteraan.", "A theme of well-being.", "positif"),
+  tininggaling_suka: attribute("Tininggaling Suka", "Tema berkurangnya sukacita.", "A theme of diminished joy.", "waspada"),
+  werdhi_putra: attribute("Werdhi Putra", "Tema keturunan.", "A theme of descendants.", "positif"),
+  werdhi_sarwa_mule: attribute("Werdhi Sarwa Mule", "Tema keberhasilan usaha.", "A theme of endeavors bearing fruit.", "positif"),
 };
 
-type EkajalaresiKey = keyof typeof EKAJALARESI_CATALOG;
-
-// Match published Wuku and Wewaran to Pawukon indices. Leave other slots null.
-const EKAJALARESI_BY_DAY: Readonly<Partial<Record<number, EkajalaresiKey>>> = {
-  49: "bahuPutra",       // https://warigabali.com/tanggal/2026-05-24
-  70: "luwihBagia",     // https://warigabali.com/tanggal/2026-06-14
-  73: "buatSuka",       // https://warigabali.com/tanggal/2026-06-17
-  85: "buatSebet",      // https://warigabali.com/tanggal/2026-06-29
-  88: "tininggalinSuka", // https://kalenderbali.com/ala-ayuning-dewasa/?bl=1&tg=1&th=2027 (28 January)
-  100: "buatSebet",     // https://warigabali.com/tanggal/2026-07-14
-  115: "buatSuka",     // https://warigabali.com/tanggal/2026-07-29
-  129: "kinasihaningJana", // https://warigabali.com/tanggal/2026-08-12 (Kinasihan Jana)
-};
-
-export const EKAJALARESI_210_TABLE: readonly (EkajalaresiKey | null)[] = Object.freeze(
-  Array.from({ length: PAWUKON_LENGTH }, (_, day) => EKAJALARESI_BY_DAY[day] ?? null),
-);
+export { EKAJALARESI_210_TABLE };
 
 export const PAL_SRI_SEDANA_BRACKET_COUNT = 14;
 type PalSriSedanaRow = readonly (PalSriSedanaScore | null)[];

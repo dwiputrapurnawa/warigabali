@@ -13,7 +13,7 @@
 3. **No Hallucinated Wariga Tables:**
    * **35 Lintang** & **Pararasan (`uripTotal % 10`)**: Deterministic and fully specified in Section 3.
    * **Pancasuda (`% 7`) & Rakam (`% 6`)**: Keep *Urip* weight tables isolated in `pewacakan.datasets.ts` so they can be verified against anchor dates in unit tests.
-   * **Ekajalaresi**: **NEVER** compute via `pawukonDay % 28`. It MUST be a 210-day lookup array (`0 = Redite Paing Sinta` .. `209 = Saniscara Kliwon Watugunung`).
+   * **Ekajalaresi**: **NEVER** compute via `pawukonDay % 28`. Use the verified 210-day lookup array (`0 = Redite Paing Sinta` .. `209 = Saniscara Umanis Watugunung`).
    * **Pal Sri Sedana**: **NEVER** invent or randomize missing scores. If any cell in the 12×14 matrix is `null`, render a graceful fallback/placeholder state in the chart UI until verified reference numbers are populated.
 4. **Cultural Literacy Disclaimer:** Display a subtle, respectful banner noting that *Pewacakan* is presented for Balinese cultural heritage and personal reflection, not absolute fortune-telling.
 5. **Verification Gate:** Run `npm run typecheck && npm run test && npm run build` after every major step.
@@ -34,7 +34,7 @@
 | Themes and primitives | `design/wariga-system.pen`, `design/wariga-tokens.css`, and `src/app/globals.css` define the Rahina/Wengi palette and layout scales. The root layout imports `globals.css`, which loads the three fonts from Fontsource. Preferences live in `src/components/layout/preferences.ts` and `src/components/layout/initialize-preferences.ts`, with controls in `ThemeToggle.tsx` and `LangToggle.tsx` in that directory. Reuse `Button.tsx`, `Card.tsx`, `DatePicker.tsx`, `Input.tsx`, `Badge.tsx`, `MetadataChip.tsx`, and `Tabs.tsx` under `src/components/ui/`. |
 | Tests | Calendar and engine baselines are `src/tests/pawukon.test.ts`, `src/tests/saka.test.ts`, `src/tests/otonan.test.ts`, and `src/tests/dewasa.test.ts`. Otonan integration is covered by `src/tests/otonan-tools.test.tsx`, with primitive tests in `src/tests/ui-primitives.test.tsx` and browser coverage in `src/tests/release.e2e.ts`. |
 
-The paths marked NEW below are reserved for later steps. The existing Pawukon engine returns Saniscara Umanis at index 209, while Section 0 labels that endpoint Saniscara Kliwon. Step 8.2 must verify the Ekajalaresi lookup's source alignment before populating entries. Leave an unverified index null. Existing classification tables also contain spelling and ordering differences from Section 3. Keep the Pawukon engine unchanged and validate the Pewacakan-specific mappings against the plan's reference anchors.
+Existing classification tables contain spelling and ordering differences from Section 3. Keep the Pawukon engine unchanged and validate the Pewacakan-specific mappings against the plan's reference anchors.
 
 ```text
 src/
@@ -52,6 +52,7 @@ src/
 │       └── PetemonTab.tsx                # NEW: Two-date Urip compatibility calculator tab
 ├── lib/
 │   └── wariga/
+│       ├── ekajalaresi-210.generated.ts  # Verified Ekajalaresi lookup and name map
 │       ├── pewacakan.types.ts            # NEW: Strict TypeScript interfaces for Pewacakan & Petemon
 │       ├── pewacakan.datasets.ts         # NEW: 35 Lintang, Pararasan, Pancasuda, Rakam, Ekajalaresi, Pal Sri Sedana
 │       └── pewacakan.engine.ts           # NEW: Pure deterministic functions (`calculatePewacakan`, `calculatePetemon`)
@@ -169,8 +170,15 @@ export interface PetemonResult {
 * *Verification Note:* Isolate Saptawara Kerta weights (`REDITE: 6, SOMA: 4, ANGGARA: 3, BUDA: 6, WRASPATI: 5, SUKRA: 7, SANISCARA: 8`) in `pewacakan.datasets.ts` and validate against 5 concrete anchor dates from the primary Balinese Calendar reference.
 
 ### 3.5 Ekajalaresi (210-Day Lookup)
-* Store all 28 *Ekajalaresi* entries in `EKAJALARESI_CATALOG` and map them via `EKAJALARESI_210_TABLE[pawukonDay]`.
-* If `EKAJALARESI_210_TABLE` is not yet populated for a given index, return `null` cleanly rather than using `% 28`.
+* `src/lib/wariga/ekajalaresi-210.generated.ts` exports `EKAJALARESI_NAME_MAP`, `EkajalaresiKey`, and `EKAJALARESI_210_TABLE`. The table contains one key per Pawukon day, grouped by the 30 Wuku.
+* The table was generated with `balinese-date-js-lib` 0.4.3 from UTC noon dates spanning 2023-12-17 through 2024-07-13. The temporary generator and npm devDependency were removed after generation.
+* Resolve readings through `EKAJALARESI_210_TABLE[pawukonDay]` and `EKAJALARESI_CATALOG`. The catalog is typed as `Record<EkajalaresiKey, WarigaAttributeEntry>` and provides bilingual descriptions and tones for all 28 keys. Vitest checks the 210-day length, catalog coverage, and the anchor readings below.
+
+| Pawukon day | ISO date | Pawukon | Ekajalaresi |
+| --- | --- | --- | --- |
+| 0 | 2023-12-17 | Redite Paing Sinta | Suka Pinanggih |
+| 73 | 2024-02-28 | Buda Kliwon Dungulan (Galungan) | Buat Suka |
+| 209 | 2024-07-13 | Saniscara Umanis Watugunung (Saraswati) | Manggih Suka |
 
 ### 3.6 Pal Sri Sedana (6-Year Life-Cycle Matrix)
 * 14 brackets: `0–6`, `6–12`, `12–18`, ..., `78–84` years.

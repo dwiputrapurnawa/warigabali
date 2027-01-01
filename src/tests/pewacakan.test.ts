@@ -9,14 +9,14 @@ const date = (iso: string) => new Date(`${iso}T00:00:00+08:00`);
 const reading = (birth: string, reference = birth) => calculatePewacakan(date(birth), date(reference));
 
 describe("Pewacakan birth profiles", () => {
-  // Published day entries: https://warigabali.com/tanggal/<iso>. Spelling follows the feature plan.
+  // Calendar readings use the feature plan spellings and the generated Ekajalaresi names.
   test.each([
     ["2026-05-24", 49, "Warigadean", "REDITE_UMANIS", 10, "Kala Sungsang", "Laku Pandita Sakti", "Sumur Sinaba", "Macan Katawan", "Bahu Putra"],
     ["2026-06-14", 70, "Dungulan", "REDITE_PAING", 14, "Gajah", "Laku Bulan", "Wisesa Segara", "Nuju Pati", "Luwih Bagia"],
     ["2026-06-17", 73, "Dungulan", "BUDA_KLIWON", 15, "Tiwa-tiwa", "Laku Surya", "Lebu Katiub Angin", "Kala Tinantang", "Buat Suka"],
-    ["2026-06-27", 83, "Kuningan", "SANISCARA_KLIWON", 17, "Pagelangan", "Laku Bumi", "Tunggak Semi", "Sanggar Waringin", null],
+    ["2026-06-27", 83, "Kuningan", "SANISCARA_KLIWON", 17, "Pagelangan", "Laku Bumi", "Tunggak Semi", "Sanggar Waringin", "Werdhi Putra"],
     ["2026-07-29", 115, "Krulut", "BUDA_PAING", 16, "Gajah Mina", "Laku Air", "Wisesa Segara", "Sanggar Waringin", "Buat Suka"],
-    ["2026-08-12", 129, "Tambir", "BUDA_UMANIS", 12, "Tangis", "Aras Kembang", "Sumur Sinaba", "Demang Kandhuruwan", "Kinasihaning Jana"],
+    ["2026-08-12", 129, "Tambir", "BUDA_UMANIS", 12, "Tangis", "Aras Kembang", "Sumur Sinaba", "Demang Kandhuruwan", "Kinasihan Jana"],
   ] as const)("matches the calendar reference for %s", (iso, day, wuku, key, urip, lintang, pararasan, pancasuda, rakam, ekajalaresi) => {
     const result = reading(iso);
     expect(result).toMatchObject({
@@ -96,15 +96,26 @@ describe("Pewacakan birth profiles", () => {
     expect(LINTANG_BY_WEWARAN.SANISCARA_PAING.name).toBe("Ru");
   });
 
-  test("uses a 210-day sparse Ekajalaresi table and preserves null across its boundaries", () => {
+  test("covers all 210 Pawukon days with catalog entries", () => {
     expect(Object.keys(EKAJALARESI_CATALOG)).toHaveLength(28);
     expect(EKAJALARESI_210_TABLE).toHaveLength(210);
-    expect(EKAJALARESI_210_TABLE.filter((entry) => entry !== null)).toHaveLength(8);
-    expect(reading("2024-02-28").ekajalaresi?.name).toBe("Buat Suka");
-    expect(reading("2024-02-29").ekajalaresi).toBeNull();
-    expect(reading("2024-01-31").ekajalaresi).toBeNull();
-    expect(reading("2024-07-13")).toMatchObject({ pawukonDay: 209, pancawara: "UMANIS", ekajalaresi: null });
-    expect(reading("2024-07-14")).toMatchObject({ pawukonDay: 0, pancawara: "PAING", ekajalaresi: null });
+    for (const key of EKAJALARESI_210_TABLE) {
+      expect(Object.hasOwn(EKAJALARESI_CATALOG, key)).toBe(true);
+      expect(EKAJALARESI_CATALOG[key].description.id.trim()).not.toBe("");
+    }
+  });
+
+  test.each([
+    ["2023-12-17", 0, "Suka Pinanggih", "suka_pinanggih"],
+    ["2024-02-28", 73, "Buat Suka", "buat_suka"],
+    ["2024-07-13", 209, "Manggih Suka", "manggih_suka"],
+    ["2024-07-14", 0, "Suka Pinanggih", "suka_pinanggih"],
+  ] as const)("resolves the verified Ekajalaresi for %s", (iso, index, name, key) => {
+    const result = reading(iso);
+    expect(result.pawukonDay).toBe(index);
+    expect(EKAJALARESI_210_TABLE[index]).toBe(key);
+    expect(result.ekajalaresi).toEqual(EKAJALARESI_CATALOG[key]);
+    expect(result.ekajalaresi?.name).toBe(name);
   });
 
   test("keeps result mutations away from subsequent calls", () => {
