@@ -14,6 +14,7 @@ type Props = { reading: PewacakanResult; lang: Language };
 export function PalSriSedanaHighlight({ reading, lang, onOpen }: Props & { onOpen: () => void }) {
   const { brackets, currentBracketIndex } = reading.palSriSedana;
   const active = brackets[currentBracketIndex];
+  if (!active) return <p>Isi perkiraan usia untuk menandai periode saat ini.</p>
   return <Card className="pewacakan-panel">
     <h2>Pal Sri Sedana</h2>
     <p>{lang === "id" ? "Rentang usia aktif" : "Current age bracket"} · {bracketLabel(active.label, lang)}</p>
@@ -36,7 +37,7 @@ export function PalSriSedanaChart({ reading, lang }: Props) {
   const [hovered, setHovered] = useState<number>();
   const viewport = useRef<HTMLDivElement>(null);
   const activeBar = useRef<HTMLButtonElement>(null);
-  const preview = brackets[hovered ?? selected ?? currentBracketIndex];
+  const preview = brackets[hovered ?? selected ?? Math.max(0,currentBracketIndex)];
   const t = (id: string, en: string) => lang === "id" ? id : en;
   const ageLabel = (label: string) => bracketLabel(label, lang);
   const meaning = preview?.score == null ? undefined : PAL_SRI_SEDANA_SCORE_LEGEND[preview.score][lang];
@@ -60,8 +61,8 @@ export function PalSriSedanaChart({ reading, lang }: Props) {
   return <><Card className="pewacakan-panel">
     <h2>Pal Sri Sedana</h2>
     <p className="wariga-muted">{t(
-      `Siklus enam tahunan · Usia kini ${reading.ageYears} tahun`,
-      `Six-year cycles · Current age ${reading.ageYears}`,
+      `Siklus enam tahunan · Usia kini ${reading.ageYears ?? "—"} tahun`,
+      `Six-year cycles · Current age ${reading.ageYears ?? "—"}`,
     )}</p>
     {isWrappedCycle && <p className="pewacakan-notice"><Badge tone="gold">{t("Siklus berulang", "Cycle repeats")}</Badge>{" "}
       {t("Siklus utama telah berulang dari rentang usia pertama.", "The primary cycle has repeated from its first age bracket.")}</p>}
@@ -111,7 +112,7 @@ export function PalSriSedanaChart({ reading, lang }: Props) {
       </dl>
     </Card>
     <div className="pewacakan-trio">
-      {periods.map(({ offset, title }) => {
+      {currentBracketIndex >= 0 && periods.map(({ offset, title }) => {
         const index = currentBracketIndex + offset;
         const period = index < 0 && !isWrappedCycle ? undefined : brackets[(index + brackets.length) % brackets.length];
         const nextCycle = index >= brackets.length || index < 0;

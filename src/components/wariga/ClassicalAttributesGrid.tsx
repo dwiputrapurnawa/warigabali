@@ -13,7 +13,7 @@ export function classicalAttributes(reading: PewacakanResult, lang: Language) {
     ] as const).map(([label, entry]) => ({ label, name: entry?.name, tone: entry?.tone, text: entry?.description[lang], language: lang })),
     { label: "Watek Alit", ...watekAlit, text: watekAlit.description, language: "id" },
     { label: "Watek Madya", ...watekMadya, text: watekMadya.description, language: "id" },
-    { label: "Ingkel", name: ingkel.name, text: [ingkel.simbol, ingkel.watak, ingkel.catatanDewasa].join(" · "), language: "id" },
+    { label: "Ingkel", name: ingkel?.name ?? "Wuku belum diketahui", text: ingkel ? [ingkel.simbol, ingkel.watak, ingkel.catatanDewasa].join(" · ") : "", language: "id" },
     { label: "Pratiti", name: pratiti?.name, tone: pratiti?.tone, text: pratiti && [pratiti.maknaFilosofis, pratiti.watak].join(" · "), language: "id" },
   ].map((entry) => ({
     ...entry,

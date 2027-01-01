@@ -48,7 +48,7 @@ test("updates Dauh across sunrise and exposes Kalpa and Melik references", () =>
   expect(details?.open).toBe(false);
   expect(details?.querySelectorAll("li")).toHaveLength(16);
   fireEvent.click(screen.getByRole("checkbox", { name: /Kelahiran Melik/ }));
-  expect(screen.getByText(/Banten Paweweh/)).toBeTruthy();
+  expect(screen.getByText(/Banten Paweweh Penglukatan Melik \(8/)).toBeTruthy();
 });
 
 test("renders the Wuku, Lintang, classical attributes, and cultural context for a birth date", () => {
@@ -211,6 +211,13 @@ test("updates Bayuh context live and copies the active reading", async () => {
   fireEvent.click(screen.getByRole("tab", { name: "Otonan & Bayuh" }));
   const panel = within(screen.getByRole("tabpanel", { name: "Otonan & Bayuh" }));
   expect(panel.getAllByRole("checkbox")).toHaveLength(5);
+  const melik = panel.getByRole("checkbox", { name: /Kelahiran Melik/ });
+  expect(panel.queryByText(/Melik \(8 Sarana/)).toBeNull();
+  fireEvent.click(melik);
+  fireEvent.click(panel.getByText(/Melik \(8 Sarana/));
+  await act(async () => fireEvent.click(panel.getByRole("button", { name: /Salin Daftar Penebusan/ })));
+  expect(writeText).toHaveBeenCalledWith(expect.stringMatching(/Penebusan Pancawara[\s\S]*Santun Krepa[\s\S]*Toya mumbul = \d+ mata air[\s\S]*Melik \(8 Sarana\)[\s\S]*Desa Kala Patra/));
+  fireEvent.click(melik);
   expect(panel.getByText("Otonan Reguler")).toBeTruthy();
   expect(panel.queryByText("Byakala & Prayascita")).toBeNull();
 
@@ -243,3 +250,38 @@ test("updates Bayuh context live and copies the active reading", async () => {
   fireEvent.click(adult);
   expect(within(panel.getByRole("status")).queryByText(/usia dewasa/)).toBeNull();
 });
+
+
+test("Paweton narrows Wuku, supports profile reuse and adopts a candidate",()=>{
+ const view=render(<PewacakanPage/>)
+ fireEvent.click(screen.getAllByText(/Forgot the date|Lupa Tanggal/)[0])
+ const wuku=screen.getAllByLabelText("Wuku",{selector:"select"})[0] as HTMLSelectElement
+ expect(wuku.options.length).toBe(7)
+ fireEvent.change(screen.getAllByLabelText("Saptawara",{selector:"select"})[0],{target:{value:"BUDA"}})
+ fireEvent.click(screen.getByRole("button",{name:wuku.options[1].text}))
+ fireEvent.change(screen.getByLabelText(/Paweton profile name|Nama profil Paweton/),{target:{value:"Ibu"}})
+ fireEvent.click(screen.getByText(/Save Paweton|Simpan Paweton/))
+ fireEvent.click(screen.getByText(/Find possible birth dates|Bantu Lacak/))
+ fireEvent.click(screen.getAllByText(/Use this date|Pakai Tanggal Ini/)[0])
+ expect(screen.queryByLabelText("Wuku",{selector:"select"})).toBeNull()
+ view.unmount()
+ render(<OtonanPage/>)
+ fireEvent.click(screen.getByText(/Ibu —/))
+ expect(screen.getAllByLabelText("Wuku",{selector:"select"})[0]).toHaveProperty("options.length",7)
+})
+
+
+test("Petemon computes pair methods and waits for both Wukus",()=>{
+ render(<PewacakanPage/>)
+ fireEvent.click(screen.getByRole("tab",{name:"Petemon"}))
+ const panel=within(screen.getByRole("tabpanel",{name:"Petemon"}))
+ for(const button of panel.getAllByText(/Forgot the date/))fireEvent.click(button)
+ const submit=panel.getByRole("button",{name:"Calculate Petemon"})
+ fireEvent.click(submit)
+ expect(panel.getByText(/Tri Premana · Pilih/)).toBeTruthy()
+ for(const w of panel.getAllByLabelText("Wuku",{selector:"select"})){
+ fireEvent.change(w,{target:{value:(w as HTMLSelectElement).options[1].value}})
+ }
+ fireEvent.click(submit)
+ expect(panel.getByText(/Tenung Tri Premana/)).toBeTruthy()
+})

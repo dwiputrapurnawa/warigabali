@@ -1166,3 +1166,70 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
 @media print {
   .offline-ui, .offline-ui * { display: none !important; }
 }
+
+/* Paweton controls also appear inside the narrower Petemon columns. */
+.pewacakan .paweton-panel {
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+}
+.paweton-fields {
+  container-type: inline-size;
+  row-gap: var(--space-6);
+  font: 500 var(--body-md)/1.5 var(--font-sans);
+  color: var(--text-primary);
+}
+.paweton-fields :is(.ui-input, .ui-button) {
+  min-height: var(--space-12);
+  max-width: 100%;
+  font-size: var(--body-md);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  white-space: normal;
+}
+.paweton-fields .ui-button { font-weight: 500; justify-content: start; padding-inline: var(--space-3); }
+.paweton-fields .ui-button[aria-pressed="true"] {
+  background: var(--bg-elevated);
+  border-color: var(--accent-palm);
+  box-shadow: inset 0 0 0 1px var(--accent-palm);
+  font-weight: 700;
+}
+.paweton-fields :is(.ui-field, legend) { min-width: 0; font-weight: 600; }
+.paweton-fields .ui-input { width: 100%; font-weight: 500; }
+.paweton-fields legend { margin-bottom: var(--space-2); }
+.paweton-days, .paweton-memory, .paweton-wukus {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+}
+.paweton-wukus {
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.75rem), 1fr));
+}
+.paweton-fields .paweton-wukus .ui-button { overflow-wrap: anywhere; padding-inline: var(--space-1); }
+.paweton-fields h3 { font: 600 var(--body-md)/1.4 var(--font-sans); }
+@container (width < 32rem) {
+  .paweton-fields > .pewacakan-actions:first-child { display: grid; }
+}
+@container (width >= 42rem) {
+  .paweton-days { grid-template-columns: repeat(3, minmax(0, 19rem)); }
+  .paweton-memory { grid-template-columns: 19rem 1fr; gap: var(--space-12); }
+  .paweton-fields h3 { font-size: var(--heading-md); }
+}
+@container (width >= 56rem) {
+  .paweton-wukus { grid-template-columns: repeat(6, 8.75rem); }
+}
+
+
+
+.paweton-fields .paweton-memory { align-items: start; }
+.paweton-memory .pewacakan-actions { min-width: 0; }
+.paweton-memory .ui-field { color: var(--text-primary); }
+
+.paweton-note { color: var(--text-secondary); }
+.paweton-note strong { color: var(--text-primary); }
+@container (width >= 42rem) {
+  .paweton-fields > .pewacakan-actions:first-child .ui-button:first-child { min-width: 11.25rem; }
+  .paweton-fields > .pewacakan-actions:first-child .ui-button:last-child { min-width: 16.875rem; }
+}

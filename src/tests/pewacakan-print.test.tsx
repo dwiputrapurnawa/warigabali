@@ -6,7 +6,7 @@ import PewacakanPage from "@/app/pewacakan/page";
 import { PewacakanPrintReport } from "@/components/wariga/PewacakanPrintReport";
 import { civilDate } from "@/components/wariga/civil-date";
 import { printPewacakan } from "@/components/wariga/print-pewacakan";
-import { calculatePewacakan } from "@/lib/wariga/pewacakan.engine";
+import { calculatePewacakanFromPaweton,calculatePewacakan } from "@/lib/wariga/pewacakan.engine";
 
 const today = "2026-06-20";
 const title = "Pewacakan | Wariga Bali";
@@ -159,3 +159,25 @@ test("restores the birth-date filename after the fallback delay when afterprint 
   vi.advanceTimersByTime(60_000);
   expect(document.title).toBe(title);
 });
+
+test("adds the Penebusan sheet only to opted-in full reports", () => {
+  const reading = calculatePewacakan(civilDate("2024-06-22"), civilDate(today), { isKelahiranMelik: true });
+  const report = (mode: "full" | "compact", includePenebusan = false) =>
+    <PewacakanPrintReport reading={reading} today={today} lang="id" petemon={null}
+      options={{ owner: "", mode, includePetemon: false, includePenebusan }} />;
+  const { container, rerender } = render(report("full"));
+  expect(container.textContent).not.toContain("Penebusan Pancawara");
+  rerender(report("full", true));
+  expect(container.textContent).toContain("Penebusan Pancawara");
+  expect(container.textContent).toContain("Melik (8 Sarana)");
+  rerender(report("compact", true));
+  expect(container.textContent).not.toContain("Penebusan Pancawara");
+});
+
+
+test("partial Paweton report keeps missing calendar information explicit",()=>{
+ const reading=calculatePewacakanFromPaweton({saptawara:"REDITE",pancawara:"UMANIS"})
+ const {container}=render(<PewacakanPrintReport reading={reading} today="2026-02-01" lang="id" options={{owner:"",mode:"full",includePetemon:false}} petemon={null}/>)
+ expect(container.textContent).toContain("Dasar Perhitungan: Paweton")
+ expect(container.textContent).toContain("Butuh tgl. Masehi")
+})

@@ -4,7 +4,7 @@ import type { PewacakanResult, PetemonResult } from "@/lib/wariga/pewacakan.type
 export const kalpaSource = "Pawacakan Pawatekan Wrhaspati Kalpa & Tenung Alaki Rabi — Ida Bagus Warsaka, S.Sn, M.Si (Griya Tegal Sari Mas, 2022)";
 
 export function birthLine({ birthTimeHHmm, dauh }: PewacakanResult) {
-  if (!dauh.dauhLabel) return "";
+  if (!dauh?.dauhLabel) return "";
   return [birthTimeHHmm + " WITA", dauh.dauhLabel,
     dauh.isShiftedToPreviousDay && "Dina Wengi · Wariga " + dauh.effectiveWarigaDateISO].filter(Boolean).join(" · ");
 }
@@ -22,7 +22,7 @@ export function ritualLines({ wrhaspatiKalpa, bayuhOton }: PewacakanResult) {
 
 export function comparisonLines({ personA, personB, triPremana, fiveYearCycle }: PetemonResult) {
   return [
-    `Tri Premana · ${personA.totalTriPremana} + ${personB.totalTriPremana} = ${triPremana.combinedTriPremana} · Bagi 16 · Sisa ${triPremana.sisa16} · ${triPremana.name}`,
+    triPremana ? `Tri Premana · ${personA.totalTriPremana} + ${personB.totalTriPremana} = ${triPremana.combinedTriPremana} · Bagi 16 · Sisa ${triPremana.sisa16} · ${triPremana.name}` : "Tri Premana · Butuh Wuku",
     fiveYearCycle.slice(0, 3).map(period => `${period.start}–${period.end} th · ${period.name}`).join(" | "),
   ];
 }

@@ -1,4 +1,7 @@
 "use client";
+import {PawetonFields} from "./PawetonFields"
+import type {PawetonInput} from "@/lib/wariga/pewacakan.engine"
+
 
 import { comparisonLines } from "./KalpaCard";
 import { PENGELUKATAN_NOTE } from "@/lib/wariga/wrhaspati-kalpa.dataset";
@@ -15,7 +18,8 @@ import { attributeTones } from "./ClassicalAttributesGrid";
 import { birthError, birthErrorMessage, useBirthProfiles } from "./birth-profiles";
 import { civilDate, formatDayFirst, todayInBali, type Language } from "./civil-date";
 
-export function PetemonTab({ birth, today, lang, first, setFirst, result, setResult }: {
+export function PetemonTab({ initialPair,birth, today, lang, first, setFirst, result, setResult }: {
+  initialPair?:PawetonInput|null;
   birth: string;
   today: string;
   lang: Language;
@@ -25,6 +29,8 @@ export function PetemonTab({ birth, today, lang, first, setFirst, result, setRes
   setResult: (result: PetemonResult | null) => void;
 }) {
   const profiles = useBirthProfiles().filter((profile) => !birthError(profile.birth, today));
+  const [pairA,setA]=useState<PawetonInput|null>(initialPair??null)
+  const [pairB,setB]=useState<PawetonInput|null>(null)
   const [second, setSecond] = useState("");
   const [errors, setErrors] = useState<[ReturnType<typeof birthError>, ReturnType<typeof birthError>]>([null, null]);
   const t = (id: string, en: string) => lang === "id" ? id : en;
@@ -33,10 +39,10 @@ export function PetemonTab({ birth, today, lang, first, setFirst, result, setRes
 
   function compare(a: string, b: string) {
     const reference = todayInBali();
-    const errorA = birthError(a, reference);
-    const errorB = birthError(b, reference);
+    const errorA = pairA?null:birthError(a, reference);
+    const errorB = pairB?null:birthError(b, reference);
     setErrors([errorA, errorB]);
-    setResult(errorA || errorB ? null : calculatePetemon(civilDate(a), civilDate(b)));
+    setResult(errorA || errorB ? null : calculatePetemon(pairA??civilDate(a), pairB??civilDate(b)));
   }
 
   function updateFirst(value: string | undefined) {
@@ -45,7 +51,7 @@ export function PetemonTab({ birth, today, lang, first, setFirst, result, setRes
     setResult(null);
   }
 
-  const current = result?.personA.dateISO === firstDate && result.personB.dateISO === second ? result : null;
+  const current = result?.personA.dateISO === (pairA?null:firstDate) && result.personB.dateISO === (pairB?null:second) ? result : null;
 
   return <div className="pewacakan-stack">
     <Card className="pewacakan-panel">
@@ -55,27 +61,29 @@ export function PetemonTab({ birth, today, lang, first, setFirst, result, setRes
         compare(firstDate, second);
       }}>
         <div className="pewacakan-petemon-fields">
-          <DatePicker label={labels[0]} lang={t("id-ID", "en-GB")} min="0001-01-01" max={today || undefined} required
+          <fieldset className="pewacakan-stack min-w-0"><legend>{labels[0]}</legend><PawetonFields lang={lang} today={today} value={pairA} onChange={v=>{setA(v);setResult(null)}}/>
+          {!pairA&&<DatePicker label={labels[0]} lang={t("id-ID", "en-GB")} min="0001-01-01" max={today || undefined} required
             value={firstDate} displayValue={formatDayFirst(firstDate)} error={birthErrorMessage(errors[0], lang)}
-            onChange={(event) => updateFirst(event.target.value)} />
-          <Button type="button" className="pewacakan-swap" onClick={() => {
+            onChange={(event) => updateFirst(event.target.value)} />}</fieldset>
+          <Button type="button" disabled={!!pairA||!!pairB} className="pewacakan-swap" onClick={() => {
             setFirst(second);
             setSecond(firstDate);
             if (current) compare(second, firstDate);
             else setErrors([null, null]);
           }}><ArrowLeftRight size={16} aria-hidden />{t("Tukar tanggal", "Swap dates")}</Button>
-          <DatePicker label={labels[1]} lang={t("id-ID", "en-GB")} min="0001-01-01" max={today || undefined} required
+          <fieldset className="pewacakan-stack min-w-0"><legend>{labels[1]}</legend><PawetonFields lang={lang} today={today} value={pairB} onChange={v=>{setB(v);setResult(null)}}/>
+          {!pairB&&<DatePicker label={labels[1]} lang={t("id-ID", "en-GB")} min="0001-01-01" max={today || undefined} required
             value={second} displayValue={formatDayFirst(second)} error={birthErrorMessage(errors[1], lang)}
             onChange={(event) => {
               setSecond(event.target.value);
               setErrors(([a]) => [a, null]);
               setResult(null);
-            }} />
+            }} />}</fieldset>
         </div>
         <div className="pewacakan-controls">
           <label className="ui-field">
             {t("Profil Orang A", "First person profile")}
-            <select className="ui-input" value={first === undefined ? "active" : profiles.some((p) => p.birth === first) ? first : "manual"}
+            <select disabled={!!pairA} className="ui-input" value={first === undefined ? "active" : profiles.some((p) => p.birth === first) ? first : "manual"}
               onChange={(event) => updateFirst(event.target.value === "active" ? undefined : event.target.value)}>
               <option value="active">{t("Profil kelahiran aktif", "Active birth profile")}</option>
               <option value="manual" disabled>{t("Tanggal pilihan", "Custom date")}</option>
@@ -94,18 +102,18 @@ export function PetemonTab({ birth, today, lang, first, setFirst, result, setRes
         <div className="pewacakan-pair">
           {[current.personA, current.personB].map((person, index) => <div className="pewacakan-notice" key={index}>
             <h3>{labels[index]}</h3>
-            <p><time dateTime={person.dateISO}>{formatDayFirst(person.dateISO)}</time> · {person.lintangName}</p>
+            <p>{person.dateISO?formatDayFirst(person.dateISO):"Paweton"} · {person.lintangName}</p>
             <p className="pewacakan-wewaran">{person.saptawara.toLowerCase()} ({person.uripSaptawara}) + {person.pancawara.toLowerCase()} ({person.uripPancawara}) = <strong>{person.uripTotal} Urip</strong></p>
           </div>)}
         </div>
         <p className="font-mono">{current.personA.uripTotal} + {current.personB.uripTotal} = {current.combinedUrip} Urip</p>
-        {firstDate === second && <p className="wariga-muted">{t("Kedua tanggal sama. Perhitungan menggunakan Urip kelahiran yang sama untuk kedua orang.", "The dates match. Both people contribute the same birth Urip.")}</p>}
+        {!pairA&&!pairB&&firstDate === second && <p className="wariga-muted">{t("Kedua tanggal sama. Perhitungan menggunakan Urip kelahiran yang sama untuk kedua orang.", "The dates match. Both people contribute the same birth Urip.")}</p>}
         <div className="pewacakan-notice" lang="id" role="status">
           <Badge tone={attributeTones[current.overall.tone]}>{current.overall.label}</Badge>
           <p>{current.overall.summary}</p>
         </div>
       </Card>
-      <Card className="pewacakan-panel" lang="id">
+      {current.triPremana ? <Card className="pewacakan-panel" lang="id">
         <h2>Tenung Tri Premana · Sisa 1–16</h2>
         <p>Pancawara + Sadwara + Saptawara</p>
         {[current.personA, current.personB].map((person, index) => <p key={labels[index]}>
@@ -114,7 +122,7 @@ export function PetemonTab({ birth, today, lang, first, setFirst, result, setRes
         <strong>{comparisonLines(current)[0]}</strong>
         <p>{current.triPremana.meaning}</p>
         <p className="pewacakan-notice">Pengelukatan · {current.triPremana.pengelukatan}. {PENGELUKATAN_NOTE}</p>
-      </Card>
+      </Card> : <p>Tri Premana · Pilih Wuku untuk kedua orang.</p>}
       <Card className="pewacakan-panel" lang="id">
         <h2>Siklus 5 Tahunan Pernikahan</h2>
         <ol className="pewacakan-pair">

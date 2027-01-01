@@ -1,4 +1,8 @@
 "use client";
+import {PawetonProfiles,PawetonFields} from "./PawetonFields"
+import {calculatePewacakanFromPaweton,type PawetonInput} from "@/lib/wariga/pewacakan.engine"
+import {selectBirth} from "./birth-profiles"
+
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/components/layout/preferences";
@@ -22,7 +26,9 @@ import { PewacakanSymbols, WukuLintangCards } from "./WukuLintangCards";
 
 export function PewacakanView() {
   const lang = useLanguage();
-  const birth = useSelectedBirth();
+  const selectedBirth = useSelectedBirth()
+  const [paweton,setPaweton]=useState<PawetonInput|null>(null)
+  const birth=paweton?JSON.stringify(paweton):selectedBirth
   const [time, setTime] = useState({ birth: "", value: "" });
   const birthTime = time.birth === birth ? time.value : "";
   const today = useBaliToday();
@@ -38,12 +44,11 @@ export function PewacakanView() {
 
   const lifeTab = useRef<HTMLButtonElement>(null);
   const bayuhContext = bayuhByBirth[birth];
-  const reading = useMemo(() => today && birth && birth <= today
-    ? calculatePewacakan(civilDate(birth), civilDate(today), bayuhContext, birthTime) : null, [birthTime, birth, today, bayuhContext]);
+  const reading = useMemo(() => today && paweton ? calculatePewacakanFromPaweton({...paweton,bayuhContext},civilDate(today)) : today && birth && birth <= today
+    ? calculatePewacakan(civilDate(birth), civilDate(today), bayuhContext, birthTime) : null, [birthTime, birth, today, bayuhContext,paweton]);
   const t = (id: string, en: string) => lang === "id" ? id : en;
-  const effectiveBirth = reading?.dauh.effectiveWarigaDateISO ?? birth;
-  const petemon = petemonResult?.personA.dateISO === (petemonFirst ?? effectiveBirth)
-    && [petemonResult.personA.dateISO, petemonResult.personB.dateISO].includes(effectiveBirth) ? petemonResult : null;
+  const effectiveBirth = reading?.dauh?.effectiveWarigaDateISO ?? (paweton?"":birth);
+  const petemon = petemonResult && (paweton || [petemonResult.personA.dateISO, petemonResult.personB.dateISO].some(date=>date===effectiveBirth)) ? petemonResult : null;
   const tabs = [
     ["summary", t("Ringkasan", "Overview")],
     ["symbols", t("Watak & Simbol", "Character & Symbols")],
@@ -59,7 +64,7 @@ export function PewacakanView() {
     setPrintSelection({ birth, options });
     // Wait for the report update and Radix dialog teardown before opening preview.
     const frame = window.requestAnimationFrame(() => {
-      printCleanup.current = printPewacakan(options.owner, birth, reading.wuku.name);
+      printCleanup.current = printPewacakan(options.owner, paweton?`Paweton-${reading.saptawara}-${reading.pancawara}`:birth, reading.wuku?.name ?? "Tanpa-Wuku");
     });
     printCleanup.current = () => window.cancelAnimationFrame(frame);
   }
@@ -69,6 +74,7 @@ export function PewacakanView() {
       <h1>Pewacakan</h1>
       <p className="section-description">{t("Kenali simbol kelahiran dalam tradisi Wariga Bali.", "Explore birth symbolism in the Balinese Wariga tradition.")}</p>
     </header>
+    <div className="pewacakan-panel paweton-panel pewacakan-stack pewacakan-screen"><PawetonFields value={paweton} today={today} lang={lang} onChange={v=>{setPetemonResult(null);setPaweton(v)}} onPick={date=>{setPetemonResult(null);setTime({birth:date,value:""});selectBirth(date);setPaweton(null)}}/><PawetonProfiles value={paweton} onChange={value=>{setPetemonResult(null);setPaweton(value)}} lang={lang}/></div>
     <PewacakanProfileHeader birthTime={birthTime} onTimeChange={(value) => setTime({ birth, value })} petemon={petemon} birth={birth} today={today} reading={reading} lang={lang}
       printAction={<PewacakanPrintOptions lang={lang} hasPetemon={Boolean(petemon)} onPrint={handlePrint} />} />
     <Tabs value={tab} onValueChange={setTab} className="pewacakan-stack pewacakan-screen">
@@ -102,7 +108,7 @@ export function PewacakanView() {
           }))} /> : empty}
       </TabPanel>
       <TabPanel value="petemon" forceMount className="pewacakan-stack" hidden={tab !== "petemon"}>
-        <PetemonTab birth={effectiveBirth} today={today} lang={lang} first={petemonFirst} setFirst={setPetemonFirst}
+        <PetemonTab key={JSON.stringify([paweton?.saptawara,paweton?.pancawara,paweton?.wuku])} initialPair={paweton} birth={effectiveBirth} today={today} lang={lang} first={petemonFirst} setFirst={setPetemonFirst}
           result={petemonResult} setResult={setPetemonResult} />
       </TabPanel>
     </Tabs>

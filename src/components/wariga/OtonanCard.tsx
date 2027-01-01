@@ -1,4 +1,7 @@
 "use client";
+import {PawetonProfiles,PawetonFields} from "./PawetonFields"
+import {calculatePewacakanFromPaweton,type PawetonInput} from "@/lib/wariga/pewacakan.engine"
+
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -26,6 +29,8 @@ export function OtonanCard() {
   const [notice, setNotice] = useState("");
   const [manualCopy, setManualCopy] = useState(false);
   const profiles = useBirthProfiles();
+  const [pair,setPair]=useState<PawetonInput|null>(null)
+  const remembered=pair?calculatePewacakanFromPaweton(pair):null
 
   const profile = birth && today ? getOtonanProfile(civilDate(birth)) : null;
   const dates = profile ? getNextOtonanDates(civilDate(birth), civilDate(today)) : [];
@@ -119,7 +124,9 @@ export function OtonanCard() {
   return (
     <div className="otonan-layout">
       <Card className="otonan-panel otonan-birth">
-        <form className="otonan-form" noValidate onSubmit={(event) => { event.preventDefault(); calculate(draft); }}>
+        <PawetonFields value={pair} onChange={setPair} lang={lang} today={today}/>
+        <PawetonProfiles value={pair} onChange={setPair} lang={lang}/>
+        {remembered ? <p>{remembered.lintang.name} · Urip {remembered.uripTotal} · Otonan {remembered.nextOtonan??"Pilih Wuku"}</p> : <form className="otonan-form" noValidate onSubmit={(event) => { event.preventDefault(); calculate(draft); }}>
           <DatePicker
             label={t("Tanggal lahir", "Birth date")}
             lang={t("id-ID", "en-GB")}
@@ -129,10 +136,10 @@ export function OtonanCard() {
             error={birthErrorMessage(error, lang)}
           />
           <Button type="submit" variant="primary"><ArrowRight size={16} aria-hidden />{t("Hitung", "Calculate")}</Button>
-        </form>
+        </form>}
         <Link className="ui-button justify-self-start" href="/pewacakan">{t("Lihat Pewacakan", "View Pewacakan")}<ArrowRight size={16} aria-hidden /></Link>
       </Card>
-      {profile && <div className="otonan-stack otonan-results">
+      {!pair && profile && <div className="otonan-stack otonan-results">
         <Card className="otonan-panel">
           <div className="otonan-row">
             <p className="section-eyebrow">{t("Profil Pawukon", "Pawukon profile")}</p>
@@ -175,13 +182,13 @@ export function OtonanCard() {
       <Card className="otonan-panel otonan-family">
         <h2>{t("Profil keluarga", "Family profiles")}</h2>
         <p className="wariga-muted">{t("Simpan tanggal lahir keluarga di perangkat ini.", "Save family birth dates on this device.")}</p>
-        {profile && <form className="otonan-form" onSubmit={save}>
+        {!pair && profile && <form className="otonan-form" onSubmit={save}>
           <Input label={t("Nama", "Name")} required maxLength={80} value={name} onChange={(event) => setName(event.target.value)} />
           <Button type="submit" disabled={!name.trim()}><Bookmark size={16} aria-hidden />{t("Simpan", "Save")}</Button>
         </form>}
         {profiles.length > 0 && <ul className="otonan-stack">
           {profiles.map((entry) => <li className="otonan-row" key={JSON.stringify(entry)}>
-            <Button variant="ghost" onClick={() => calculate(entry.birth)}>{entry.name} · {formatDayFirst(entry.birth)}</Button>
+            <Button variant="ghost" onClick={() => {setPair(null);calculate(entry.birth)}}>{entry.name} · {formatDayFirst(entry.birth)}</Button>
             <Button variant="ghost" aria-label={t(`Hapus ${entry.name}`, `Remove ${entry.name}`)} onClick={() => remove(entry)}>{t("Hapus", "Remove")}</Button>
           </li>)}
         </ul>}

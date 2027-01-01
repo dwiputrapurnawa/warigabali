@@ -9,17 +9,17 @@ export function WukuLintangCards({ reading, lang }: Props) {
   const { wuku, lintang } = reading;
   return <Card className="pewacakan-panel">
     <div className="pewacakan-pair">
-      <div className="pewacakan-stack">
+      {wuku ? <div className="pewacakan-stack">
         <p className="section-eyebrow">Wuku</p>
         <h2>{wuku.name}</h2>
         <p>{wuku.watak[lang]}</p>
         <div className="pewacakan-actions">{[wuku.dewa, wuku.kayu, wuku.burung].map((name) => <Badge key={name}>{name}</Badge>)}</div>
-      </div>
+      </div> : <p>Wuku belum diketahui</p>}
       <div className="pewacakan-stack">
         <p className="section-eyebrow">Lintang</p>
         <h2>{lintang.name}</h2>
         <p>{lintang.summary[lang]}</p>
-        <Badge className="justify-self-start">{reading.wewaran.saptawara.name} {reading.wewaran.pancawara.name}</Badge>
+        <Badge className="justify-self-start">{reading.saptawara} {reading.pancawara}</Badge>
       </div>
     </div>
   </Card>;
@@ -29,9 +29,9 @@ export function PewacakanSymbols({ reading, lang }: Props) {
   const { wuku, lintang, baseElements, saka, wewaran } = reading;
   const { sasih, saptawara, pengiderIder, lunarPhase } = baseElements;
   const t = (id: string, en: string) => lang === "id" ? id : en;
-  const unavailable = t("Data Saka belum tersedia untuk tanggal ini.", "Saka data is unavailable for this date.");
+  const unavailable = !reading.birthDateISO ? t("Tidak dihitung karena tanggal Masehi belum diketahui","Unavailable until a birth date is known") : t("Data Saka belum tersedia untuk tanggal ini.", "Saka data is unavailable for this date.");
   return <>
-    <Card className="pewacakan-panel">
+    {wuku && <Card className="pewacakan-panel">
       <h2>{t("Ikonografi Wuku", "Wuku iconography")} · {wuku.name}</h2>
       <dl className="pewacakan-facts">
         {[
@@ -42,7 +42,7 @@ export function PewacakanSymbols({ reading, lang }: Props) {
           [t("Catatan tradisi", "Tradition notes"), wuku.profile.catatanTradisi],
         ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd lang="id">{value}</dd></div>)}
       </dl>
-    </Card>
+    </Card>}
     <Card className="pewacakan-panel">
       <h2>Palalintangan · {lintang.name}</h2>
       <p>{lintang.summary[lang]}</p>
@@ -79,7 +79,7 @@ export function PewacakanSymbols({ reading, lang }: Props) {
       <summary>Wewaran 1–10</summary>
       <table>
         <thead><tr><th scope="col">Wewaran</th><th scope="col">{t("Nama", "Name")}</th><th scope="col">Urip</th></tr></thead>
-        <tbody>{Object.entries(wewaran).map(([key, item]) => <tr key={key}><th scope="row" className="capitalize">{key}</th><td>{item.name || "—"}</td><td>{item.urip}</td></tr>)}</tbody>
+        <tbody>{!wewaran && <tr><td colSpan={3}>{t("Pilih Wuku untuk melihat Wewaran lengkap.","Select a Wuku for the complete Wewaran.")}</td></tr>}{Object.entries(wewaran ?? {}).map(([key, item]) => <tr key={key}><th scope="row" className="capitalize">{key}</th><td>{item.name || "—"}</td><td>{item.urip}</td></tr>)}</tbody>
         <tfoot><tr><th scope="row" colSpan={2}>Saptawara + Pancawara</th><td>{reading.uripSaptawara} + {reading.uripPancawara} = {reading.uripTotal}</td></tr></tfoot>
       </table>
     </details>

@@ -43,7 +43,8 @@ export interface PetemonRemainderEntry<K extends string>
 
 export interface PetemonPersonInput {
   label?: string;
-  birthDateISO: string;
+  birthDateISO: string | null;
+  rememberedSadwara?: ReturnType<typeof getPawukon>["wewaran"]["sadwara"]|null;
   saptawara: SaptawaraKey;
   pancawara: PancawaraKey;
   uripSaptawara: number;
@@ -59,7 +60,7 @@ export interface PetemonPersonSummary extends PetemonPersonInput {
 }
 
 export interface PetemonResult {
-  triPremana: ReturnType<typeof calculateTriPremana>
+  triPremana: ReturnType<typeof calculateTriPremana> | null
   fiveYearCycle: ReturnType<typeof calculateFiveYearCycle>
   personA: PetemonPersonSummary;
   personB: PetemonPersonSummary;
@@ -377,7 +378,7 @@ export function evaluatePetemon(
   ]);
 
   return {
-    triPremana: calculateTriPremana(a.totalTriPremana + b.totalTriPremana),
+    triPremana: a.totalTriPremana && b.totalTriPremana ? calculateTriPremana(a.totalTriPremana + b.totalTriPremana) : null,
     fiveYearCycle: calculateFiveYearCycle(combinedUrip),
     personA: { ...a, pengiderIder: pengiderA },
     personB: { ...b, pengiderIder: pengiderB },
@@ -531,7 +532,8 @@ export function calculateFiveYearCycle(total: number) {
 }
 
 function withSadwara(person: PetemonPersonInput) {
-  const { sadwara } = getPawukon(new Date(person.birthDateISO + "T12:00:00Z")).wewaran
+  const sadwara = person.birthDateISO ? getPawukon(new Date(person.birthDateISO + "T12:00:00Z")).wewaran.sadwara : person.rememberedSadwara
+  if(!sadwara)return {...person,sadwara:"",uripSadwara:0,totalTriPremana:0}
   return { ...person, sadwara: sadwara.name.toUpperCase(), uripSadwara: sadwara.urip,
     totalTriPremana: person.uripSaptawara + person.uripPancawara + sadwara.urip }
 }

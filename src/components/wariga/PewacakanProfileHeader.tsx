@@ -1,5 +1,7 @@
 "use client";
 
+import { penebusanChecklist } from "./Penebusan";
+
 import Link from "next/link";
 import { ArrowRight, Copy } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -29,25 +31,25 @@ function CopyPewacakanSummary({ reading, lang, printAction, petemon }: SummaryPr
   const [status, setStatus] = useState<"copied" | "manual">();
   const { birthDateISO, wuku, lintang, ageYears, palSriSedana, baseElements, bayuhOton } = reading;
   const bracket = palSriSedana.brackets[palSriSedana.currentBracketIndex];
-  const score = bracket.score;
+  const score = bracket?.score ?? null;
   const { dewa, arah, warna } = baseElements.pengiderIder;
   const summary = [
     "Identitas Kelahiran",
-    formatDate(civilDate(birthDateISO), "id", longDate),
-    birthLine(reading),
+    birthDateISO ? formatDate(civilDate(birthDateISO), "id", longDate) : pawetonLabel(reading),
+    birthDateISO ? birthLine(reading) : "Sasih, Penanggal/Pangelong, Pratiti — Butuh tgl. Masehi",
     sakaLabel(reading) ?? "Data Saka tidak tersedia untuk tanggal ini.",
     `Total Urip ${reading.uripTotal} (${reading.uripSaptawara} + ${reading.uripPancawara})`,
     `Pengider-ider Pancawara · ${dewa} · ${arah} · ${warna}`,
     "",
     "Wuku & Lintang",
-    `Wuku ${wuku.name} · ${wuku.profile.watak}`,
+    wuku ? `Wuku ${wuku.name} · ${wuku.profile.watak}` : "Wuku belum diketahui",
     `Lintang ${lintang.name} · ${lintang.profile.summary}`,
     "",
     "Atribut Klasik",
     ...classicalAttributes(reading, "id").map(({ label, name, text }) => `${label} · ${name}${text ? ` — ${text}` : ""}`),
     "",
     "Skor Pal Sri Sedana usia aktif",
-    `Usia ${ageYears} tahun · ${bracket.label}${score === null ? "" : ` · ${score}/8 · ${PAL_SRI_SEDANA_SCORE_LEGEND[score].id}`}`,
+    ageYears === null ? "Usia belum diketahui" : `Usia ${ageYears} tahun · ${bracket.label}${score === null ? "" : ` · ${score}/8 · ${PAL_SRI_SEDANA_SCORE_LEGEND[score].id}`}`,
     ...(palSriSedana.isWrappedCycle ? ["Siklus utama telah berulang dari rentang pertama."] : []),
     "",
     "Catatan Tradisi Khusus",
@@ -58,11 +60,12 @@ function CopyPewacakanSummary({ reading, lang, printAction, petemon }: SummaryPr
     bayuhOton.summary,
     ...bayuhOton.triggers.map(({ title, detail }) => `• ${title} · ${detail}`),
     `Sesayut utama · ${bayuhOton.sesayutRef.primarySesayut}`,
+    !birthDateISO && !wuku && "Otonan · Butuh Wuku",
     ...bayuhOton.recommendedDates.slice(0, 2).map(({ label, isoDate }) =>
       `${label} · ${formatDate(civilDate(isoDate), "id", longDate)} · WITA`),
     `Desa Kala Patra · ${bayuhOton.desaKalaPatraNote}`,
     ...ritualLines(reading),
-    ...bayuhOton.melikOutline,
+    penebusanChecklist(bayuhOton.penebusan),
     ...(petemon ? comparisonLines(petemon) : []),
     kalpaSource,
   ].filter(Boolean).join("\n");
@@ -118,7 +121,7 @@ export function PewacakanProfileHeader({ birth, today, reading, lang, printActio
 
   return (
     <Card className="pewacakan-panel pewacakan-screen">
-      <form className="pewacakan-controls" noValidate onSubmit={(event) => {
+      {reading?.inputMode?.startsWith("paweton") ? <p>{pawetonLabel(reading)}</p> : <form className="pewacakan-controls" noValidate onSubmit={(event) => {
         event.preventDefault();
         calculate(draft);
       }}>
@@ -150,17 +153,17 @@ export function PewacakanProfileHeader({ birth, today, reading, lang, printActio
             onChange={(event) => onTimeChange(event.target.value)} />
         </label>
         <Button type="submit" variant="primary">{t("Hitung", "Calculate")}</Button>
-      </form>
+      </form>}
       <div aria-live="polite" className="empty:hidden">
-        {reading?.dauh.dauhLabel && <strong className="inline-block rounded-full bg-elevated px-3 py-1">{reading.dauh.dauhLabel}</strong>}
-        {reading?.dauh.isShiftedToPreviousDay && <p className="pewacakan-notice">
+        {reading?.dauh?.dauhLabel && <strong className="inline-block rounded-full bg-elevated px-3 py-1">{reading.dauh.dauhLabel}</strong>}
+        {reading?.dauh?.isShiftedToPreviousDay && <p className="pewacakan-notice">
           {t("Lahir Dina Wengi sebelum 06:00 WITA. Wariga menggunakan hari sebelumnya", "Born during Dina Wengi before 06:00 WITA. Wariga uses the previous day")} · {reading.dauh.effectiveWarigaDateISO}
         </p>}
       </div>
       {reading && <><dl className="pewacakan-profile-values">
-        <div><dt>{t("Tanggal kelahiran", "Date of birth")}</dt><dd><time dateTime={birth}>{formatDate(civilDate(birth), lang, longDate)}</time></dd>
+        <div><dt>{t("Tanggal kelahiran", "Date of birth")}</dt><dd>{reading.birthDateISO ? <time dateTime={birth}>{formatDate(civilDate(birth), lang, longDate)}</time> : "Paweton"}</dd>
           <dd className="wariga-muted">{sakaLabel(reading) ?? t("Data Saka tidak tersedia.", "Saka data unavailable.")}</dd></div>
-        <div><dt>Wuku</dt><dd>{reading.wuku.name}</dd></div>
+        <div><dt>Wuku</dt><dd>{reading.wuku?.name ?? "—"}{!reading.birthDateISO && reading.nextOtonan && <p>Otonan · {formatDayFirst(reading.nextOtonan)}</p>}</dd></div>
         <div><dt>Lintang</dt><dd>{reading.lintang.name}</dd></div>
         <div><dt>Total Urip</dt><dd className="font-mono">{reading.uripTotal}</dd></div>
         <div><dt>Pengider-ider Pancawara</dt><dd><PengiderIderChip entry={reading.baseElements.pengiderIder} /></dd></div>
@@ -169,4 +172,9 @@ export function PewacakanProfileHeader({ birth, today, reading, lang, printActio
       </>}
     </Card>
   );
+}
+
+
+export function pawetonLabel(r:PewacakanResult){
+ return ["Dasar Perhitungan: Paweton",r.saptawara,r.pancawara,r.wuku?.name,"(Tanpa Tanggal Masehi)",r.ageYears!=null && "· ±"+r.ageYears+" tahun","lunarMemory" in r && r.lunarMemory!=="unknown" && (r.lunarMemory==="purnama"?"Purnama":"Tilem")].filter(Boolean).join(" ")
 }

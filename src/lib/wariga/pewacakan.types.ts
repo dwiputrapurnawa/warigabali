@@ -117,7 +117,7 @@ export interface KandaPatReference {
   source: { title: string; url: string };
 }
 
-export interface PewacakanResult {
+export interface GregorianReading {
   birthTimeHHmm?: string | null;
   dauh: ReturnType<typeof import("./padewasan-dauh").resolveBirthDauh>
   wrhaspatiKalpa: {
@@ -125,6 +125,14 @@ export interface PewacakanResult {
     saptawara: typeof import("./wrhaspati-kalpa.dataset").WRHASPATI_KALPA_SAPTAWARA[SaptawaraKey]
   }
   bayuhOton: BayuhOtonResult;
+  nextOtonan:string|null;
+  pawukonDayIndex:number;
+  wewaranFull:GregorianReading["wewaran"]|null;
+  kalaGra:GregorianReading["bayuhOton"]["penebusan"]["kalaGra"];
+  sakaYear:number|null;
+  sasih:string|null;
+  lunarPhase:GregorianReading["baseElements"]["lunarPhase"];
+  inputMode: "gregorian";
   birthDateISO: string;
   ageYears: number;
   saptawara: SaptawaraKey;
@@ -164,7 +172,10 @@ export interface PewacakanResult {
 }
 
 export interface PetemonResult extends MultiMethodPetemonResult {
-  personA: PetemonPersonSummary & { dateISO: string; lintangName: string };
+  personA: PetemonPersonSummary & { dateISO: string | null; lintangName: string };
   personB: PetemonResult["personA"];
   cycleMod4: { index: number; name: string; tone: SentimentTone; description: BilingualText };
 }
+
+
+export type PewacakanResult = GregorianReading | ReturnType<typeof import("./pewacakan.engine").calculatePewacakanFromPaweton>;

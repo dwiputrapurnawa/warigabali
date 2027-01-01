@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { Language } from "./civil-date";
 
-export type PrintOptions = { owner: string; mode: "full" | "compact"; includePetemon: boolean };
+export type PrintOptions = { owner: string; mode: "full" | "compact"; includePenebusan?: boolean; includePetemon: boolean };
 
 export function PewacakanPrintOptions({ lang, hasPetemon, onPrint }: {
   lang: Language;
@@ -14,6 +14,7 @@ export function PewacakanPrintOptions({ lang, hasPetemon, onPrint }: {
   const [open, setOpen] = useState(false);
   const [owner, setOwner] = useState("");
   const [mode, setMode] = useState<PrintOptions["mode"]>("full");
+  const [includePenebusan, setIncludePenebusan] = useState(false);
   const [includePetemon, setIncludePetemon] = useState(false);
   const t = (id: string, en: string) => lang === "id" ? id : en;
   const title = t("Cetak / Simpan PDF", "Print / Save as PDF");
@@ -23,6 +24,7 @@ export function PewacakanPrintOptions({ lang, hasPetemon, onPrint }: {
     if (next) {
       setOwner("");
       setMode("full");
+      setIncludePenebusan(false);
       setIncludePetemon(hasPetemon);
     }
     setOpen(next);
@@ -38,7 +40,7 @@ export function PewacakanPrintOptions({ lang, hasPetemon, onPrint }: {
         <form onSubmit={(event) => {
           event.preventDefault();
           setOpen(false);
-          onPrint({ owner: owner.trim(), mode, includePetemon: canInclude && includePetemon });
+          onPrint({ owner: owner.trim(), mode, includePenebusan: mode === "full" && includePenebusan, includePetemon: canInclude && includePetemon });
         }}>
           <label className="ui-field">
             {t("Nama Pemilik Profil", "Profile owner name")}
@@ -60,6 +62,9 @@ export function PewacakanPrintOptions({ lang, hasPetemon, onPrint }: {
               ? t("Petemon tersedia dalam tata letak Lengkap.", "Petemon is available in the Full layout.")
               : t("Hitung Petemon untuk profil ini dengan tanggal lahir kedua di tab Petemon.", "Evaluate a second birth date for this profile in the Petemon tab.")}</p>}
           </div>
+          <label><input type="checkbox" disabled={mode !== "full"} checked={mode === "full" && includePenebusan}
+            onChange={event => setIncludePenebusan(event.target.checked)} />
+            {t("Sertakan Rincian Penebusan Wrhaspati Kalpa", "Include Wrhaspati Kalpa Penebusan details")}</label>
           <div className="pewacakan-print-dialog-actions">
             <Dialog.Close asChild><Button type="button">{t("Batal", "Cancel")}</Button></Dialog.Close>
             <Button type="submit" variant="primary">{title}</Button>

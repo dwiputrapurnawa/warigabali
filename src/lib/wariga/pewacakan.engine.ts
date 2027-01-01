@@ -1,3 +1,5 @@
+import {cycleDay,getValidWukusForPair,findNextOtonanFromPawukonIndex} from "./paweton-lookup"
+import type {SaptawaraKey,PancawaraKey,WukuKey} from "./pewacakan.types"
 import { resolveBirthDauh } from "./padewasan-dauh"
 import { WRHASPATI_KALPA_PANCAWARA, WRHASPATI_KALPA_SAPTAWARA } from "./wrhaspati-kalpa.dataset"
 import { DEFAULT_BAYUH_CONTEXT_OPTIONS, evaluateBayuhOton, findRecommendedBayuhDates, type BayuhContextOptions, type BayuhCalendarDayProbe, type BayuhBirthFlags } from "./bayuh-oton";
@@ -19,7 +21,7 @@ import {
   WUKU_GEDONG_BY_NAME,
 } from "./pewacakan.datasets";
 import type {
-  KandaPatReference, PalSriSedanaBracket, PetemonResult, PewacakanResult, UripTotal, WarigaAttributeEntry,
+  KandaPatReference, PalSriSedanaBracket, PetemonResult, GregorianReading, UripTotal, WarigaAttributeEntry,
 } from "./pewacakan.types";
 
 export { evaluatePetemon };
@@ -46,8 +48,8 @@ function isUripTotal(value: number): value is UripTotal {
   return Number.isInteger(value) && value >= 7 && value <= 18;
 }
 
-function getBirthClassification(date: Date) {
-  const pawukon = getPawukon(date);
+function getBirthClassification(date: Date | ReturnType<typeof getPawukon>) {
+  const pawukon = date instanceof Date ? getPawukon(date) : date;
   const { saptawara, pancawara } = pawukon.wewaran;
   const saptaKey = SAPTAWARA_KEYS[saptawara.index];
   const pancaKey = PANCAWARA_KEYS[pancawara.index];
@@ -65,7 +67,7 @@ function completedYears(birthISO: string, referenceISO: string) {
 
 const scoreLevels = ["sangat_rendah", "rendah", "sedang", "baik", "sangat_baik"] as const;
 
-export function calculatePalSriSedana(uripTotal: UripTotal, ageYears: number): PewacakanResult["palSriSedana"] {
+export function calculatePalSriSedana(uripTotal: UripTotal, ageYears: number): GregorianReading["palSriSedana"] {
   if (!Number.isSafeInteger(ageYears) || ageYears < 0) {
     throw new RangeError("Age must be a non-negative whole number of years");
   }
@@ -110,30 +112,53 @@ export function calculatePewacakan(
   referenceDate: Date,
   bayuhContext: Partial<BayuhContextOptions> = DEFAULT_BAYUH_CONTEXT_OPTIONS,
   birthTimeHHmm?: string | null,
-): PewacakanResult {
+): GregorianReading {
   const birthDateISO = dayNumberToISO(witaDayNumber(birthDate))
   const dauh = resolveBirthDauh(birthDateISO, birthTimeHHmm)
   birthDate = new Date(dauh.effectiveWarigaDateISO + "T12:00:00Z")
-  const { pawukon, saptawara, pancawara, urip, lintang } = getBirthClassification(birthDate);
   const ageYears = completedYears(birthDateISO, dayNumberToISO(witaDayNumber(referenceDate)));
-  const gedong = WUKU_GEDONG_BY_NAME[pawukon.wuku.name];
+  return {...buildReading(getPawukon(birthDate),referenceDate,ageYears,bayuhContext,birthDate),inputMode:"gregorian",ageYears,birthDateISO, ...(birthTimeHHmm && { birthTimeHHmm }), dauh};
+}
+
+export interface PawetonInput {
+ saptawara:SaptawaraKey
+ pancawara:PancawaraKey
+ wuku?:WukuKey|null
+ approxAge?:number|null
+ lunarMemory?:"unknown"|"purnama"|"tilem"
+ bayuhContext?:Partial<BayuhContextOptions>
+}
+export function calculatePewacakanFromPaweton(input:PawetonInput,referenceDate=new Date()){
+ const entries=getValidWukusForPair(input.saptawara,input.pancawara)
+ const match=input.wuku?entries.find(x=>x.wuku===input.wuku):entries[0]
+ if(!match)throw new RangeError("Invalid Paweton")
+ const full=Boolean(input.wuku)
+ const memory=input.lunarMemory??"unknown"
+ const result=buildReading(cycleDay(match.pawukonDayIndex),referenceDate,input.approxAge??null,input.bayuhContext, null,full,memory)
+ return {...result,isPurnama:result.specialBirthDays.isPurnama,isTilem:result.specialBirthDays.isTilem,pawukonDayIndex:full?result.pawukonDay:null,inputMode:full?"paweton_full" as const:"paweton_day_pair" as const,birthDateISO:null,birthTimeHHmm:undefined,dauh:null,lunarMemory:memory,
+ wuku:full?result.wuku:null,ingkel:full?result.ingkel:null,wewaran:full?result.wewaran:null,pawukonDay:full?result.pawukonDay:null}
+}
+
+function buildReading(day:ReturnType<typeof getPawukon>,referenceDate:Date,ageYears:number|null,bayuhContext:Partial<BayuhContextOptions>={},birthDate:Date|null=null,full=true,memory:PawetonInput["lunarMemory"]="unknown"){
+ const {pawukon,saptawara,pancawara,urip,lintang}=getBirthClassification(day)
+ const gedong = WUKU_GEDONG_BY_NAME[pawukon.wuku.name];
   if (!gedong) throw new RangeError(`Missing Gedong reference for Wuku ${pawukon.wuku.name}`);
   const pancasudaIndex = (PANCASUDA_SAPTAWARA_WEIGHTS[saptawara.index] + pancawara.urip) % 7;
   const rakamIndex = (RAKAM_SAPTAWARA_WEIGHTS[saptawara.index] + RAKAM_PANCAWARA_WEIGHTS[pancawara.index]) % 6;
   const ekajalaresiKey = EKAJALARESI_210_TABLE[pawukon.pawukonDay];
   const profile = LINTANG_DATASET[lintang.key];
   const wukuProfile = getWukuProfileByIndex(pawukon.wuku.index);
-  const saka = pawukon.dateISO >= firstSupportedDate ? getSaka(birthDate) : null;
+  const saka = birthDate && pawukon.dateISO >= firstSupportedDate ? getSaka(birthDate) : null;
   const watekAlit = getWatekAlitByUrip(urip);
   const watekMadya = getWatekMadyaByUrip(urip);
-  const rainanIds = new Set(getRainan(pawukon, saka).map(({ id }) => id));
+  const rainanIds = new Set(full ? getRainan(pawukon, saka).map(({ id }) => id) : []);
   const flags: Required<BayuhBirthFlags> = {
-    isWukuWayang: wukuProfile.key === "WAYANG",
+    isWukuWayang: full && wukuProfile.key === "WAYANG",
     isTumpekWayang: rainanIds.has("tumpek-wayang"),
     isKajengKliwon: rainanIds.has("kajeng-kliwon"),
     isTumpek: lintang.saptawara === "SANISCARA" && lintang.pancawara === "KLIWON",
-    isPurnama: saka?.isPurnama ?? false,
-    isTilem: saka?.isTilem ?? false,
+    isPurnama: saka?.isPurnama ?? memory === "purnama",
+    isTilem: saka?.isTilem ?? memory === "tilem",
     isBudaCemeng: lintang.saptawara === "BUDA" && lintang.pancawara === "WAGE",
     isAnggaraKasih: lintang.saptawara === "ANGGARA" && lintang.pancawara === "KLIWON",
     isGalungan: rainanIds.has("galungan"),
@@ -143,17 +168,18 @@ export function calculatePewacakan(
   };
   const pancasuda = copyAttribute(PANCASUDA[pancasudaIndex]);
   const rakam = copyAttribute(RAKAM[rakamIndex]);
-  const ekajalaresi = ekajalaresiKey ? copyAttribute(EKAJALARESI_CATALOG[ekajalaresiKey]) : null;
-  const [nextOtonan] = getNextOtonanDates(birthDate, referenceDate, 1);
+  const ekajalaresi = full && ekajalaresiKey ? copyAttribute(EKAJALARESI_CATALOG[ekajalaresiKey]) : null;
+  const nextOtonan = birthDate ? getNextOtonanDates(birthDate, referenceDate, 1)[0] : full ? findNextOtonanFromPawukonIndex(day.pawukonDay,referenceDate) : null;
   const bayuhOton = evaluateBayuhOton({
-    wuku: wukuProfile, saptawara: lintang.saptawara, pancawara: lintang.pancawara,
+    wuku: full ? wukuProfile : null, saptawara: lintang.saptawara, pancawara: lintang.pancawara,
     flags, pancasuda, rakam, ekajalaresi, contextOptions: bayuhContext,
-    recommendedDates: findRecommendedBayuhDates({
+    recommendedDates: nextOtonan ? findRecommendedBayuhDates({
       referenceDate, nextOtonanDate: new Date(nextOtonan + "T00:00:00+08:00"), probeDay: probeBayuhDay,
-    }),
+    }) : [],
   });
+  const pal = calculatePalSriSedana(urip,ageYears ?? 0)
   return {
-    birthDateISO, ...(birthTimeHHmm && { birthTimeHHmm }), dauh,
+    nextOtonan, pawukonDayIndex:day.pawukonDay,wewaranFull:full?day.wewaran:null, kalaGra:bayuhOton.penebusan.kalaGra,sakaYear:saka?.year??null,sasih:saka?.sasihName??null,lunarPhase:saka?.phase??null,
     wrhaspatiKalpa: {
       pancawara: WRHASPATI_KALPA_PANCAWARA[lintang.pancawara],
       saptawara: WRHASPATI_KALPA_SAPTAWARA[lintang.saptawara],
@@ -193,15 +219,15 @@ export function calculatePewacakan(
     watekAlit: { ...watekAlit },
     watekMadya: { ...watekMadya },
     ingkel: { ...getIngkelByWukuIndex(pawukon.wuku.index) },
-    pratiti: saka ? { ...getPratitiForDate(birthDate) } : null,
-    palSriSedana: calculatePalSriSedana(urip, ageYears),
+    pratiti: saka && birthDate ? { ...getPratitiForDate(birthDate) } : null,
+    palSriSedana: ageYears===null?{...pal,currentBracketIndex:-1,brackets:pal.brackets.map(b=>({...b,isCurrentAge:false}))}:pal,
     specialBirthDays: {
       isWukuWayang: flags.isWukuWayang,
       sapuhLegerNote: flags.isWukuWayang ? wukuProfile.catatanTradisi : null,
       isKajengKliwon: flags.isKajengKliwon,
       isTumpek: flags.isTumpek,
-      isPurnama: saka?.isPurnama ?? null,
-      isTilem: saka?.isTilem ?? null,
+      isPurnama: saka?.isPurnama ?? (memory==="unknown"?null:flags.isPurnama),
+      isTilem: saka?.isTilem ?? (memory==="unknown"?null:flags.isTilem),
       isBudaCemeng: flags.isBudaCemeng,
       isAnggaraKasih: flags.isAnggaraKasih,
     },
@@ -209,11 +235,12 @@ export function calculatePewacakan(
   };
 }
 
-function petemonPerson(date: Date): PetemonPersonInput & { dateISO: string; lintangName: string } {
-  const { pawukon, urip, lintang, saptawara, pancawara } = getBirthClassification(date);
+function petemonPerson(date: Date | PawetonInput): PetemonPersonInput & { dateISO: string|null; lintangName: string } {
+  const { pawukon, urip, lintang, saptawara, pancawara } = getBirthClassification(date instanceof Date ? date : cycleDay(getValidWukusForPair(date.saptawara,date.pancawara).find(x=>!date.wuku||x.wuku===date.wuku)?.pawukonDayIndex ?? -1));
   return {
-    birthDateISO: pawukon.dateISO,
-    dateISO: pawukon.dateISO,
+    ...(date instanceof Date?{}:{rememberedSadwara:date.wuku?pawukon.wewaran.sadwara:null}),
+    birthDateISO: date instanceof Date?pawukon.dateISO:null,
+    dateISO: date instanceof Date?pawukon.dateISO:null,
     saptawara: lintang.saptawara,
     pancawara: lintang.pancawara,
     uripSaptawara: saptawara.urip,
@@ -223,7 +250,9 @@ function petemonPerson(date: Date): PetemonPersonInput & { dateISO: string; lint
   };
 }
 
-export function calculatePetemon(dateA: Date, dateB: Date): PetemonResult {
+export function calculatePetemon(dateA:Date,dateB:Date):PetemonResult & {triPremana:NonNullable<PetemonResult["triPremana"]>}
+export function calculatePetemon(dateA:Date|PawetonInput,dateB:Date|PawetonInput):PetemonResult
+export function calculatePetemon(dateA: Date | PawetonInput, dateB: Date | PawetonInput): PetemonResult {
   const personA = petemonPerson(dateA);
   const personB = petemonPerson(dateB);
   const result = structuredClone(evaluatePetemon(personA, personB));

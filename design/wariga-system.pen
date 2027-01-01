@@ -3066,6 +3066,1272 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "y0mZYg",
+          "x": 0,
+          "y": 34000,
+          "name": "Paweton · 375",
+          "width": 343,
+          "height": 1060,
+          "fill": "$bg-surface",
+          "cornerRadius": "$radius-md",
+          "reusable": true,
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "QAVn3",
+              "x": 16,
+              "y": 16,
+              "name": "Tanggal Masehi",
+              "width": 311,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "FuCKh",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Tanggal Masehi",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Tanggal Masehi"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GC2H0",
+              "x": 16,
+              "y": 72,
+              "name": "Lupa Tanggal (Pakai Otonan)",
+              "width": 311,
+              "height": 48,
+              "stroke": "$accent-palm",
+              "strokeWidth": 2,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "wh4Sg",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Lupa Tanggal (Pakai Otonan)",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "700",
+                  "content": "Lupa Tanggal (Pakai Otonan)"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "StdPs",
+              "x": 16,
+              "y": 144,
+              "name": "Saptawara",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "Saptawara"
+            },
+            {
+              "type": "frame",
+              "id": "ARimu",
+              "x": 16,
+              "y": 168,
+              "name": "Redite (Minggu)",
+              "width": 311,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "RlLa1",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Redite (Minggu)",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Redite (Minggu)"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "mI8jj",
+              "x": 298,
+              "y": 178,
+              "name": "⌄",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "⌄"
+            },
+            {
+              "type": "text",
+              "id": "Dyukn",
+              "x": 16,
+              "y": 232,
+              "name": "Pancawara",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "Pancawara"
+            },
+            {
+              "type": "frame",
+              "id": "nrAdZ",
+              "x": 16,
+              "y": 256,
+              "name": "Umanis",
+              "width": 311,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "bcEYY",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Umanis",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Umanis"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "zueas",
+              "x": 298,
+              "y": 266,
+              "name": "⌄",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "⌄"
+            },
+            {
+              "type": "text",
+              "id": "xiplq",
+              "x": 16,
+              "y": 320,
+              "name": "Wuku",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "Wuku"
+            },
+            {
+              "type": "frame",
+              "id": "TjECZ",
+              "x": 16,
+              "y": 344,
+              "name": "Lupa / Tidak tahu Wuku",
+              "width": 311,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "AoZpU",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Lupa / Tidak tahu Wuku",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Lupa / Tidak tahu Wuku"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "M4mtX",
+              "x": 298,
+              "y": 354,
+              "name": "⌄",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "⌄"
+            },
+            {
+              "type": "text",
+              "id": "bsDPV",
+              "x": 16,
+              "y": 414,
+              "name": "6 Kemungkinan Wuku untuk Redite Umanis",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "6 Kemungkinan Wuku untuk Redite Umanis"
+            },
+            {
+              "type": "frame",
+              "id": "spE8k",
+              "x": 16,
+              "y": 448,
+              "name": "Ukir",
+              "width": 98,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "MXz9V",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Ukir",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Ukir"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DUzb4",
+              "x": 122,
+              "y": 448,
+              "name": "Warigadean",
+              "width": 98,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "vvweN",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Warigadean",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Warigadean"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OWzIz",
+              "x": 228,
+              "y": 448,
+              "name": "Langkir",
+              "width": 98,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "R1uWRC",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Langkir",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Langkir"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YahOE",
+              "x": 16,
+              "y": 504,
+              "name": "Merakih",
+              "width": 98,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "LlYW7",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Merakih",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Merakih"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "jL5aZ",
+              "x": 122,
+              "y": 504,
+              "name": "Menail",
+              "width": 98,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "jfgxF",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Menail",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Menail"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FQGFw",
+              "x": 228,
+              "y": 504,
+              "name": "Kelawu",
+              "width": 98,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "E7lhz",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Kelawu",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Kelawu"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "gYznw",
+              "x": 16,
+              "y": 578,
+              "name": "Perkiraan Usia (tahun)",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "Perkiraan Usia (tahun)"
+            },
+            {
+              "type": "frame",
+              "id": "PSJx6",
+              "x": 16,
+              "y": 604,
+              "name": "65",
+              "width": 311,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "d1jWUD",
+                  "x": 12,
+                  "y": 13,
+                  "name": "65",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "65"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "wVxXG",
+              "x": 16,
+              "y": 662,
+              "name": "Opsional · Pal Sri Sedana",
+              "fill": "$text-secondary",
+              "fontFamily": "$font-sans",
+              "fontSize": 14,
+              "fontWeight": "600",
+              "content": "Opsional · Pal Sri Sedana"
+            },
+            {
+              "type": "text",
+              "id": "WvSOg",
+              "x": 16,
+              "y": 710,
+              "name": "Ingatan Hari Bulan",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "Ingatan Hari Bulan"
+            },
+            {
+              "type": "frame",
+              "id": "TShok",
+              "x": 16,
+              "y": 736,
+              "name": "Tidak tahu",
+              "width": 106,
+              "height": 48,
+              "stroke": "$accent-palm",
+              "strokeWidth": 2,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "EvZxV",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Tidak tahu",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "700",
+                  "content": "Tidak tahu"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "W4Au8",
+              "x": 130,
+              "y": 736,
+              "name": "Purnama",
+              "width": 98,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "SMmzL",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Purnama",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Purnama"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OReYd",
+              "x": 236,
+              "y": 736,
+              "name": "Tilem",
+              "width": 88,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "i5aTE",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Tilem",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Tilem"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "igk5S",
+              "x": 16,
+              "y": 831,
+              "name": "Sasih · Penanggal/Pangelong · Pratiti",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 14,
+              "fontWeight": "600",
+              "content": "Sasih · Penanggal/Pangelong · Pratiti"
+            },
+            {
+              "type": "text",
+              "id": "MdrdY",
+              "x": 16,
+              "y": 858,
+              "name": "Tanggal Masehi belum diketahui.",
+              "fill": "$text-secondary",
+              "fontFamily": "$font-sans",
+              "fontSize": 14,
+              "fontWeight": "600",
+              "content": "Tanggal Masehi belum diketahui."
+            },
+            {
+              "type": "text",
+              "id": "yHeYN",
+              "x": 16,
+              "y": 909,
+              "name": "Nama profil Paweton",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "normal",
+              "content": "Nama profil Paweton"
+            },
+            {
+              "type": "frame",
+              "id": "ONOYi",
+              "x": 16,
+              "y": 937,
+              "name": "Nama profil",
+              "width": 188,
+              "height": 44,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none"
+            },
+            {
+              "type": "frame",
+              "id": "Z6ap7",
+              "x": 16,
+              "y": 989,
+              "name": "Simpan",
+              "width": 140,
+              "height": 44,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ofR92",
+                  "x": 10,
+                  "y": 12,
+                  "name": "Simpan Paweton",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "normal",
+                  "content": "Simpan Paweton"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Hu71U",
+          "x": 500,
+          "y": 34000,
+          "name": "Paweton · 1440",
+          "width": 1312,
+          "height": 610,
+          "fill": "$bg-surface",
+          "cornerRadius": "$radius-md",
+          "reusable": true,
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "yOK8L",
+              "x": 16,
+              "y": 16,
+              "name": "Tanggal Masehi",
+              "width": 180,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "b3j9t",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Tanggal Masehi",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Tanggal Masehi"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IZKvM",
+              "x": 204,
+              "y": 16,
+              "name": "Lupa Tanggal (Pakai Otonan)",
+              "width": 270,
+              "height": 48,
+              "stroke": "$accent-palm",
+              "strokeWidth": 2,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "pcVbm",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Lupa Tanggal (Pakai Otonan)",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "700",
+                  "content": "Lupa Tanggal (Pakai Otonan)"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "k9lNev",
+              "x": 16,
+              "y": 88,
+              "name": "Saptawara",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "Saptawara"
+            },
+            {
+              "type": "frame",
+              "id": "yTEpn",
+              "x": 16,
+              "y": 112,
+              "name": "Redite (Minggu)",
+              "width": 304,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "lMyBI",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Redite (Minggu)",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Redite (Minggu)"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "PSCO9",
+              "x": 291,
+              "y": 122,
+              "name": "⌄",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "⌄"
+            },
+            {
+              "type": "text",
+              "id": "QN65e",
+              "x": 336,
+              "y": 88,
+              "name": "Pancawara",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "Pancawara"
+            },
+            {
+              "type": "frame",
+              "id": "yC7tq",
+              "x": 336,
+              "y": 112,
+              "name": "Umanis",
+              "width": 304,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Z4vbhi",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Umanis",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Umanis"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "hgrAv",
+              "x": 611,
+              "y": 122,
+              "name": "⌄",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "⌄"
+            },
+            {
+              "type": "text",
+              "id": "IYniA",
+              "x": 656,
+              "y": 88,
+              "name": "Wuku",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "Wuku"
+            },
+            {
+              "type": "frame",
+              "id": "aVcBZ",
+              "x": 656,
+              "y": 112,
+              "name": "Lupa / Tidak tahu Wuku",
+              "width": 304,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "R7vIm",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Lupa / Tidak tahu Wuku",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Lupa / Tidak tahu Wuku"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "om1ED",
+              "x": 931,
+              "y": 122,
+              "name": "⌄",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "⌄"
+            },
+            {
+              "type": "text",
+              "id": "JACQX",
+              "x": 16,
+              "y": 184,
+              "name": "6 Kemungkinan Wuku untuk Redite Umanis",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 18,
+              "fontWeight": "600",
+              "content": "6 Kemungkinan Wuku untuk Redite Umanis"
+            },
+            {
+              "type": "frame",
+              "id": "e8PvBN",
+              "x": 16,
+              "y": 218,
+              "name": "Ukir",
+              "width": 140,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "OQjei",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Ukir",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Ukir"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "y0ylv",
+              "x": 164,
+              "y": 218,
+              "name": "Warigadean",
+              "width": 140,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BQGVG",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Warigadean",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Warigadean"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "iAk9e",
+              "x": 312,
+              "y": 218,
+              "name": "Langkir",
+              "width": 140,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "P74qO1",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Langkir",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Langkir"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "UvE2a",
+              "x": 460,
+              "y": 218,
+              "name": "Merakih",
+              "width": 140,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "FKnEU",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Merakih",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Merakih"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "D2HOfZ",
+              "x": 608,
+              "y": 218,
+              "name": "Menail",
+              "width": 140,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ltaJ2",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Menail",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Menail"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "eFwc3",
+              "x": 756,
+              "y": 218,
+              "name": "Kelawu",
+              "width": 140,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "sZT76",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Kelawu",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Kelawu"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "w2WFgi",
+              "x": 16,
+              "y": 292,
+              "name": "Perkiraan Usia (tahun)",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "Perkiraan Usia (tahun)"
+            },
+            {
+              "type": "frame",
+              "id": "KYls3",
+              "x": 16,
+              "y": 318,
+              "name": "65",
+              "width": 304,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "wlPAf",
+                  "x": 12,
+                  "y": 13,
+                  "name": "65",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "65"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "MxJbB",
+              "x": 16,
+              "y": 376,
+              "name": "Opsional · Pal Sri Sedana",
+              "fill": "$text-secondary",
+              "fontFamily": "$font-sans",
+              "fontSize": 14,
+              "fontWeight": "600",
+              "content": "Opsional · Pal Sri Sedana"
+            },
+            {
+              "type": "text",
+              "id": "uow0U",
+              "x": 370,
+              "y": 292,
+              "name": "Ingatan Hari Bulan",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "600",
+              "content": "Ingatan Hari Bulan"
+            },
+            {
+              "type": "frame",
+              "id": "OK0u6",
+              "x": 370,
+              "y": 318,
+              "name": "Tidak tahu",
+              "width": 106,
+              "height": 48,
+              "stroke": "$accent-palm",
+              "strokeWidth": 2,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "C8bDC",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Tidak tahu",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "700",
+                  "content": "Tidak tahu"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "PDFLf",
+              "x": 484,
+              "y": 318,
+              "name": "Purnama",
+              "width": 98,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "j2seq",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Purnama",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Purnama"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "QaUfv",
+              "x": 590,
+              "y": 318,
+              "name": "Tilem",
+              "width": 88,
+              "height": 48,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Uwbh6",
+                  "x": 12,
+                  "y": 13,
+                  "name": "Tilem",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "Tilem"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "ZQe7R",
+              "x": 16,
+              "y": 413,
+              "name": "Sasih · Penanggal/Pangelong · Pratiti",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 14,
+              "fontWeight": "600",
+              "content": "Sasih · Penanggal/Pangelong · Pratiti"
+            },
+            {
+              "type": "text",
+              "id": "A4emD",
+              "x": 16,
+              "y": 440,
+              "name": "Tanggal Masehi belum diketahui.",
+              "fill": "$text-secondary",
+              "fontFamily": "$font-sans",
+              "fontSize": 14,
+              "fontWeight": "600",
+              "content": "Tanggal Masehi belum diketahui."
+            },
+            {
+              "type": "text",
+              "id": "GSHUH",
+              "x": 16,
+              "y": 508,
+              "name": "Nama profil Paweton",
+              "fill": "$text-primary",
+              "fontFamily": "$font-sans",
+              "fontSize": 15,
+              "fontWeight": "normal",
+              "content": "Nama profil Paweton"
+            },
+            {
+              "type": "frame",
+              "id": "H1qall",
+              "x": 16,
+              "y": 536,
+              "name": "Nama profil",
+              "width": 188,
+              "height": 44,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none"
+            },
+            {
+              "type": "frame",
+              "id": "LgHmI",
+              "x": 212,
+              "y": 522,
+              "name": "Simpan",
+              "width": 140,
+              "height": 44,
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-sm",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "qwMJO",
+                  "x": 10,
+                  "y": 12,
+                  "name": "Simpan Paweton",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "normal",
+                  "content": "Simpan Paweton"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -142074,245 +143340,151 @@
         },
         {
           "type": "frame",
-          "id": "off0",
-          "x": 50000,
-          "y": 0,
-          "name": "Offline / Rahina",
-          "width": 375,
-          "height": 540,
+          "id": "VRD2I",
+          "x": 0,
+          "y": 34000,
+          "name": "Paweton · 375 · Rahina",
           "theme": {
             "mode": "Rahina"
           },
-          "fill": "$bg-surface",
-          "padding": 24,
-          "gap": 16,
-          "layout": "vertical",
+          "width": 375,
+          "height": 1230,
+          "fill": "$bg-canvas",
+          "layout": "none",
           "children": [
             {
               "type": "text",
-              "id": "off0txt0",
-              "content": "Mode Offline · Tetap aktif",
+              "id": "I9Mdg",
+              "x": 16,
+              "y": 32,
+              "name": "Pewacakan",
+              "fill": "$text-primary",
               "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$accent-gold"
+              "fontSize": 32,
+              "fontWeight": "600",
+              "content": "Pewacakan"
             },
             {
-              "type": "text",
-              "id": "off0txt1",
-              "content": "Status Offline & Data",
-              "fontFamily": "$font-sans",
-              "fontSize": "$heading-md",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt2",
-              "content": "Siap diakses tanpa internet",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt3",
-              "content": "Cek Pembaruan",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt4",
-              "content": "Fitur Aktif Offline",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt5",
-              "content": "Kalender Bali · Rainan · Dewasa Ayu",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt6",
-              "content": "Otonan · Pewacakan · Petemon",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt7",
-              "content": "Bayuh Oton · Salin Ringkasan",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt8",
-              "content": "Cetak PDF A4",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt9",
-              "content": "Data Profil Lokal",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt10",
-              "content": "Ekspor Profil (.json)    Impor Profil (.json)",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt11",
-              "content": "Pasang Aplikasi",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off0txt12",
-              "content": "Bagikan → Tambahkan ke Layar Utama",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
+              "id": "sST0E",
+              "type": "ref",
+              "ref": "y0mZYg",
+              "name": "Paweton input",
+              "x": 16,
+              "y": 96
             }
           ]
         },
         {
           "type": "frame",
-          "id": "off1",
-          "x": 50500,
-          "y": 0,
-          "name": "Offline / Wengi",
-          "width": 375,
-          "height": 540,
+          "id": "Tz7dP",
+          "x": 1600,
+          "y": 34000,
+          "name": "Paweton · 375 · Wengi",
           "theme": {
             "mode": "Wengi"
           },
-          "fill": "$bg-surface",
-          "padding": 24,
-          "gap": 16,
-          "layout": "vertical",
+          "width": 375,
+          "height": 1230,
+          "fill": "$bg-canvas",
+          "layout": "none",
           "children": [
             {
               "type": "text",
-              "id": "off1txt0",
-              "content": "Mode Offline · Tetap aktif",
+              "id": "n0lHxJ",
+              "x": 16,
+              "y": 32,
+              "name": "Pewacakan",
+              "fill": "$text-primary",
               "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$accent-gold"
+              "fontSize": 32,
+              "fontWeight": "600",
+              "content": "Pewacakan"
             },
             {
-              "type": "text",
-              "id": "off1txt1",
-              "content": "Status Offline & Data",
-              "fontFamily": "$font-sans",
-              "fontSize": "$heading-md",
-              "fill": "$text-primary"
-            },
+              "id": "a34Id",
+              "type": "ref",
+              "ref": "y0mZYg",
+              "name": "Paweton input",
+              "x": 16,
+              "y": 96,
+              "theme": {
+                "mode": "Wengi"
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ROxTq",
+          "x": 0,
+          "y": 35440,
+          "name": "Paweton · 1440 · Rahina",
+          "theme": {
+            "mode": "Rahina"
+          },
+          "width": 1440,
+          "height": 900,
+          "fill": "$bg-canvas",
+          "layout": "none",
+          "children": [
             {
               "type": "text",
-              "id": "off1txt2",
-              "content": "Siap diakses tanpa internet",
+              "id": "eKyJl",
+              "x": 64,
+              "y": 32,
+              "name": "Pewacakan",
+              "fill": "$text-primary",
               "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
+              "fontSize": 32,
+              "fontWeight": "600",
+              "content": "Pewacakan"
             },
             {
-              "type": "text",
-              "id": "off1txt3",
-              "content": "Cek Pembaruan",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
+              "id": "dPllT",
+              "type": "ref",
+              "ref": "Hu71U",
+              "name": "Paweton input",
+              "x": 64,
+              "y": 96
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "khIgV",
+          "x": 1600,
+          "y": 35440,
+          "name": "Paweton · 1440 · Wengi",
+          "theme": {
+            "mode": "Wengi"
+          },
+          "width": 1440,
+          "height": 900,
+          "fill": "$bg-canvas",
+          "layout": "none",
+          "children": [
             {
               "type": "text",
-              "id": "off1txt4",
-              "content": "Fitur Aktif Offline",
+              "id": "zS0e9",
+              "x": 64,
+              "y": 32,
+              "name": "Pewacakan",
+              "fill": "$text-primary",
               "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
+              "fontSize": 32,
+              "fontWeight": "600",
+              "content": "Pewacakan"
             },
             {
-              "type": "text",
-              "id": "off1txt5",
-              "content": "Kalender Bali · Rainan · Dewasa Ayu",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off1txt6",
-              "content": "Otonan · Pewacakan · Petemon",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off1txt7",
-              "content": "Bayuh Oton · Salin Ringkasan",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off1txt8",
-              "content": "Cetak PDF A4",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off1txt9",
-              "content": "Data Profil Lokal",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off1txt10",
-              "content": "Ekspor Profil (.json)    Impor Profil (.json)",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off1txt11",
-              "content": "Pasang Aplikasi",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
-            },
-            {
-              "type": "text",
-              "id": "off1txt12",
-              "content": "Bagikan → Tambahkan ke Layar Utama",
-              "fontFamily": "$font-sans",
-              "fontSize": "$caption-sm",
-              "fill": "$text-primary"
+              "id": "mGHJK",
+              "type": "ref",
+              "ref": "Hu71U",
+              "name": "Paweton input",
+              "x": 64,
+              "y": 96,
+              "theme": {
+                "mode": "Wengi"
+              }
             }
           ]
         }

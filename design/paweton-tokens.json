@@ -1,0 +1,306 @@
+{
+  "variables": {
+    "bg-canvas": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FAF7F2",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#121110",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "bg-surface": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FFFFFF",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#1C1A18",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "bg-elevated": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#F3EDE2",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#262320",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "text-primary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#1C1917",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#F5F2EB",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#57534E",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#A8A29E",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "border-subtle": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#E7E0D3",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#2E2A26",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "accent-gold": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#C59B27",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#D4AF37",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "accent-terracotta": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#B84A39",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#D96B59",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "accent-palm": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#2D5A27",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#4E8C46",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "focus-ring": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#795D12",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#D4AF37",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "scrim": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#1C191766",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#00000099",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "shadow-color": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#1C191726",
+          "theme": {
+            "mode": "Rahina"
+          }
+        },
+        {
+          "value": "#00000080",
+          "theme": {
+            "mode": "Wengi"
+          }
+        }
+      ]
+    },
+    "display-xl": {
+      "type": "number",
+      "value": 48
+    },
+    "display-lg": {
+      "type": "number",
+      "value": 32
+    },
+    "heading-md": {
+      "type": "number",
+      "value": 20
+    },
+    "body-md": {
+      "type": "number",
+      "value": 15
+    },
+    "caption-sm": {
+      "type": "number",
+      "value": 12
+    },
+    "radius-sm": {
+      "type": "number",
+      "value": 8
+    },
+    "radius-md": {
+      "type": "number",
+      "value": 14
+    },
+    "radius-lg": {
+      "type": "number",
+      "value": 20
+    },
+    "space-1": {
+      "type": "number",
+      "value": 4
+    },
+    "space-2": {
+      "type": "number",
+      "value": 8
+    },
+    "space-3": {
+      "type": "number",
+      "value": 12
+    },
+    "space-4": {
+      "type": "number",
+      "value": 16
+    },
+    "space-5": {
+      "type": "number",
+      "value": 20
+    },
+    "space-6": {
+      "type": "number",
+      "value": 24
+    },
+    "space-8": {
+      "type": "number",
+      "value": 32
+    },
+    "space-10": {
+      "type": "number",
+      "value": 40
+    },
+    "space-12": {
+      "type": "number",
+      "value": 48
+    },
+    "space-16": {
+      "type": "number",
+      "value": 64
+    },
+    "shadow-y": {
+      "type": "number",
+      "value": 12
+    },
+    "shadow-blur": {
+      "type": "number",
+      "value": 32
+    },
+    "font-display": {
+      "type": "string",
+      "value": "Cormorant Garamond"
+    },
+    "font-sans": {
+      "type": "string",
+      "value": "Plus Jakarta Sans"
+    },
+    "font-mono": {
+      "type": "string",
+      "value": "JetBrains Mono"
+    }
+  },
+  "themes": {
+    "mode": [
+      "Rahina",
+      "Wengi"
+    ]
+  }
+}

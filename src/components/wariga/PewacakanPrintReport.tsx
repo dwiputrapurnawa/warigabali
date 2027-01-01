@@ -1,3 +1,5 @@
+import {pawetonLabel} from "./PewacakanProfileHeader"
+import { PenebusanSheet } from "./Penebusan";
 import { SITE_AUTHOR, SITE_AUTHOR_URL } from "@/lib/app";
 import { PAL_SRI_SEDANA_SCORE_LEGEND } from "@/lib/wariga/pewacakan.datasets";
 import type { PetemonResult, PewacakanResult } from "@/lib/wariga/pewacakan.types";
@@ -13,8 +15,8 @@ function PrintChart({ reading, lang }: { reading: PewacakanResult; lang: Languag
   const step = 704 / brackets.length;
   return <section className="print-card">
     <h2>Pal Sri Sedana</h2>
-    <p>{lang === "id" ? "Batang gelap menunjukkan rentang usia aktif." : "The dark bar marks the active age bracket."}
-      {isWrappedCycle && (lang === "id" ? " Siklus telah berulang dari rentang pertama." : " The cycle has wrapped to its first bracket.")}</p>
+    {reading.ageYears!==null&&<p>{lang === "id" ? "Batang gelap menunjukkan rentang usia aktif." : "The dark bar marks the active age bracket."}
+      {isWrappedCycle && (lang === "id" ? " Siklus telah berulang dari rentang pertama." : " The cycle has wrapped to its first bracket.")}</p>}
     <svg className="print-score-chart" viewBox="0 0 720 200" role="img" aria-label="Pal Sri Sedana">
       <line x1="8" x2="712" y1="168" y2="168" stroke="#64748B" />
       {brackets.map(({ index, minAge, maxAge, score, isCurrentAge }) => {
@@ -42,7 +44,7 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
   petemon: PetemonResult | null;
 }) {
   const t = (id: string, en: string) => lang === "id" ? id : en;
-  const missing = t("Data tidak tersedia", "Data unavailable");
+  const missing = !reading.birthDateISO ? "— (Butuh tgl. Masehi)" : t("Data tidak tersedia", "Data unavailable");
   const date = (iso: string) => <time dateTime={iso}>{formatDate(civilDate(iso), lang, longDate)}</time>;
   const { birthDateISO, wuku, lintang, saka, baseElements, wewaran, kandaPat, palSriSedana, bayuhOton } = reading;
   const { pengiderIder, sasih } = baseElements;
@@ -63,17 +65,17 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
     <header className="print-report-header">
       <h1>Pewacakan</h1>
       {options.owner && <p className="print-report-owner">{options.owner}</p>}
-      <p><strong>{t("Kelahiran", "Birth")}</strong> · {date(birthDateISO)} <span> | </span>
+      <p><strong>{t("Kelahiran", "Birth")}</strong> · {birthDateISO ? date(birthDateISO) : pawetonLabel(reading)} <span> | </span>
         <strong>{t("Dicetak", "Printed")}</strong> · {date(today)} · WITA</p>
-      {reading.dauh.dauhLabel && <p>{birthLine(reading)}</p>}
+      {reading.dauh?.dauhLabel && <p>{birthLine(reading)}</p>}
       <p>{saka ? <>Saka {saka.year} · Sasih {saka.sasihName} {saka.isNampih && <span className="print-report-pill">Nampih</span>} · {phase} {saka.day}</> : missing}</p>
     </header>
 
     <dl className="print-report-grid print-report-four print-identity">
-      <div className="print-card"><dt>Wuku</dt><dd>{wuku.name}</dd></div>
+      <div className="print-card"><dt>Wuku</dt><dd>{wuku?.name ?? "—"}</dd></div>
       <div className="print-card"><dt>Lintang</dt><dd>{lintang.name}</dd></div>
       <div className="print-card"><dt>Total Urip</dt><dd>{reading.uripTotal}</dd>
-        <dd>{wewaran.saptawara.name} {reading.uripSaptawara} + {wewaran.pancawara.name} {reading.uripPancawara}</dd></div>
+        <dd>{reading.saptawara} {reading.uripSaptawara} + {reading.pancawara} {reading.uripPancawara}</dd></div>
       <div className="print-card" lang="id"><dt>Pengider-ider Pancawara</dt><dd>{pengiderIder.dewa}</dd><dd>{pengiderIder.arah} · {pengiderIder.warna}</dd></div>
     </dl>
 
@@ -90,14 +92,14 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
 
     <div className="print-report-grid print-report-two">
       <section className="print-card" lang="id">
-        <h2>Ikonografi Wuku · {wuku.name}</h2>
+        {wuku ? <><h2>Ikonografi Wuku · {wuku?.name ?? "—"}</h2>
         <dl className="print-report-facts">
           {([
-            ["Dewa", wuku.dewa], ["Kayu", wuku.kayu], ["Burung", wuku.burung], ["Gedong", wuku.profile.gedong],
-            ["Simbol", wuku.profile.simbol], ["Watak", wuku.profile.watak],
-            ["Pantangan", wuku.profile.pantangan], ["Catatan Tradisi", wuku.profile.catatanTradisi],
+            ["Dewa", wuku?.dewa], ["Kayu", wuku?.kayu], ["Burung", wuku?.burung], ["Gedong", wuku?.profile.gedong],
+            ["Simbol", wuku?.profile.simbol], ["Watak", wuku?.profile.watak],
+            ["Pantangan", wuku?.profile.pantangan], ["Catatan Tradisi", wuku?.profile.catatanTradisi],
           ]).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-        </dl>
+        </dl></> : <p>Ikonografi Wuku · Butuh Wuku</p>}
       </section>
       <section className="print-card">
         <h2>Palalintangan · {lintang.name}</h2>
@@ -117,8 +119,8 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
 
     {options.mode === "compact" ? <>
       <div className="print-card print-report-grid print-report-two">
-        <p><strong>Pal Sri Sedana</strong> · {t("Usia", "Age")} {reading.ageYears} · {active.score === null ? missing : `${active.score}/8 · ${PAL_SRI_SEDANA_SCORE_LEGEND[active.score][lang]}`}</p>
-        <p><strong>{nextLabel}</strong> · {date(next.isoDate)} {bayuhBadge}</p>
+        <p><strong>Pal Sri Sedana</strong> · {t("Usia", "Age")} {reading.ageYears ?? "—"} · {!active || active.score === null ? missing : `${active.score}/8 · ${PAL_SRI_SEDANA_SCORE_LEGEND[active.score][lang]}`}</p>
+        <p><strong>{nextLabel}</strong> · {next ? date(next.isoDate) : "Butuh Wuku"} {bayuhBadge}</p>
       </div>
       {footer}
     </> : <div className="print-report-page-two">
@@ -135,7 +137,7 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
         </section>
         <table className="print-card print-wewaran">
           <caption>Wewaran 1–10</caption>
-          <tbody>{Object.entries(wewaran).map(([name, item]) => <tr key={name}>
+          <tbody>{!wewaran && <tr><td>Butuh Wuku</td></tr>}{Object.entries(wewaran ?? {}).map(([name, item]) => <tr key={name}>
             <th scope="row">{name}</th><td>{item.name || "—"} · Urip {item.urip}</td>
           </tr>)}</tbody>
         </table>
@@ -150,7 +152,7 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
           {bayuhOton.contextApplied.hasNeverDoneBayuhOton && <p>{BAYUH_CONTEXT_LABELS.hasNeverDoneBayuhOton.label}</p>}
           {ritualLines(reading).map(line => <p key={line}>{line}</p>)}
         </div>
-        <p><strong>{nextLabel}</strong> · {date(next.isoDate)} · {next.daysFromReference} {t("hari lagi", "days away")}</p>
+        <p><strong>{nextLabel}</strong> · {next ? date(next.isoDate) : "Butuh Wuku"} · {next && `${next.daysFromReference} ${t("hari lagi", "days away")}`}</p>
         {pengelukatan && <p><strong>Pengelukatan · {pengelukatan.label}</strong> · {date(pengelukatan.isoDate)}</p>}
         <p lang="id"><strong>Desa Kala Patra</strong> · {bayuhOton.desaKalaPatraNote}</p>
         <p><strong>{kandaPat.name}</strong> · {kandaPat.overview[lang]} {kandaPat.birthSymbols.map((symbol) => symbol[lang]).join(", ")}.</p>
@@ -159,7 +161,7 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
       {options.includePetemon && petemon && <section className="print-card" lang="id">
         <h2>Petemon</h2>
         {comparisonLines(petemon).map(line => <p key={line}>{line}</p>)}
-        <p>{date(petemon.personA.dateISO)} &amp; {date(petemon.personB.dateISO)} · <strong>{petemon.combinedUrip} Urip · {petemon.overall.label}</strong></p>
+        <p>{petemon.personA.dateISO ? date(petemon.personA.dateISO) : "Paweton "+petemon.personA.lintangName} &amp; {petemon.personB.dateISO ? date(petemon.personB.dateISO) : "Paweton "+petemon.personB.lintangName} · <strong>{petemon.combinedUrip} Urip · {petemon.overall.label}</strong></p>
         <div className="print-report-grid print-report-three">
           {[petemon.bagi4, petemon.bagi5].map(({ divisor, remainder, entry }) => <div key={divisor}>
             <h3>Bagi {divisor}</h3><p>{entry.name} · Sisa {remainder}</p><p>{entry.shortMeaning}</p>
@@ -170,5 +172,6 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
       </section>}
       {footer}
     </div>}
+    {options.mode === "full" && options.includePenebusan && <PenebusanSheet data={bayuhOton.penebusan} />}
   </article>;
 }

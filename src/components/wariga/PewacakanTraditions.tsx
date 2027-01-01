@@ -1,8 +1,9 @@
+import { Penebusan } from "./Penebusan";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ritualLines } from "./KalpaCard";
-import { BAYUH_UPASAKSI_OUTLINE, BAYUH_CONTEXT_LABELS, type BayuhContextOptions } from "@/lib/wariga/bayuh-oton";
+import { BAYUH_CONTEXT_LABELS, type BayuhContextOptions } from "@/lib/wariga/bayuh-oton";
 import type { PewacakanResult } from "@/lib/wariga/pewacakan.types";
 import { civilDate, formatDate, longDate, type Language } from "./civil-date";
 
@@ -51,9 +52,9 @@ export function PewacakanTraditions({ reading, lang, onContextChange }: {
   return <>
     <Card className="pewacakan-panel">
       <h2>{t("Otonan berikutnya", "Next Otonan")}</h2>
-      <p><time dateTime={next.isoDate}>{formatDate(civilDate(next.isoDate), lang, longDate)}</time> · WITA</p>
+      {next && reading.wuku && reading.wewaran ? <><p><time dateTime={next.isoDate}>{formatDate(civilDate(next.isoDate), lang, longDate)}</time> · WITA</p>
       <p>{countdown(next.daysFromReference)} · Wuku {reading.wuku.name} · {reading.wewaran.saptawara.name} {reading.wewaran.pancawara.name}</p>
-      <Link className="ui-button justify-self-start" href="/otonan">{t("Lihat Otonan", "View Otonan schedule")}</Link>
+      <Link className="ui-button justify-self-start" href="/otonan">{t("Lihat Otonan", "View Otonan schedule")}</Link></> : <p>Pilih Wuku untuk melihat Otonan berikutnya.</p>}
     </Card>
     <section className="pewacakan-stack" aria-labelledby="bayuh-indication">
       <h2 id="bayuh-indication">{t("Indikasi Bayuh Oton (Tindak Lanjut Pewacakan)", "Bayuh Oton Indication (Pewacakan Follow-up)")}</h2>
@@ -96,16 +97,14 @@ export function PewacakanTraditions({ reading, lang, onContextChange }: {
       <Card className="pewacakan-panel">
         <h3>Wrhaspati Kalpa</h3>
         <div lang="id">{ritualLines(reading).map(line => <p key={line}>{line}</p>)}</div>
-        <details lang="id">
-          <summary className="cursor-pointer py-3 font-semibold">16 Sarana Upasaksi Pebayuhan</summary>
-          <ol className="list-decimal pl-6">{BAYUH_UPASAKSI_OUTLINE.map(item => <li key={item}>{item}</li>)}</ol>
-        </details>
+
       </Card>
       <Card className="pewacakan-panel">
         <h3>{t("Garis Besar Sarana", "Ceremonial Materials")}</h3>
-        <ul className="pewacakan-list" lang="id">{bayuhOton.upakaraOutline.filter(item => item.id !== "kala_gra").map(({ id, name, role }) =>
+        <ul className="pewacakan-list" lang="id">{bayuhOton.upakaraOutline.filter(item => item.id !== "kala_gra" && item.id !== "melik").map(({ id, name, role }) =>
           <li key={id}><strong>{name}</strong><p>{role}</p></li>)}</ul>
       </Card>
+      <Penebusan basis={reading.birthDateISO?"": ["Paweton",reading.saptawara,reading.pancawara,reading.wuku?.name,"(Tanpa Tanggal Masehi)",reading.specialBirthDays.isPurnama?"Purnama":reading.specialBirthDays.isTilem?"Tilem":""].filter(Boolean).join(" ")} data={bayuhOton.penebusan} />
       <Card className="pewacakan-panel">
         <h3>{t("Rekomendasi Waktu Pelaksanaan", "Recommended Dates")}</h3>
         <ul className="pewacakan-stack">{recommendedDates.map(({ isoDate, kind, label, reason, daysFromReference }) =>

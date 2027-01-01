@@ -1,5 +1,5 @@
+import { buildPenebusanPaweton, type PenebusanPawetonResult } from "./penebusan-paweton.dataset";
 import { WRHASPATI_KALPA_PANCAWARA, WRHASPATI_KALPA_SAPTAWARA, PENGELUKATAN_NOTE } from "./wrhaspati-kalpa.dataset"
-import { WUKU_PROFILES_DATASET } from "./wuku-profiles.dataset"
 
 export const BAYUH_UPASAKSI_OUTLINE = ["Pejati Surya","Pertiwi","Saraswati","Dewan Pancawara","Dewan Saptawara","Siwa","Brahma Gni","Penguntap Taksu","Ajuman pelinggih","Tataban Oton","Byakala","Toya Mumbul sesuai bilangan Pancawara","Bungkak Nyuh Gading","Segehan","Prayascita","Pakaian pengganti"] as const
 export const MELIK_OUTLINE = [
@@ -130,7 +130,7 @@ export interface BayuhCalendarDayProbe {
 }
 
 export interface BayuhOtonInput {
-  wuku: Pick<WukuProfileEntry, 'key' | 'name' | 'dewa' | 'pantangan'>;
+  wuku: Pick<WukuProfileEntry, 'key' | 'name' | 'dewa' | 'pantangan'> | null;
   saptawara: SaptawaraKey;
   pancawara: PancawaraKey;
   flags: BayuhBirthFlags;
@@ -145,6 +145,7 @@ export interface BayuhOtonInput {
 export interface BayuhOtonResult {
   pancawaraPengelukatan: typeof WRHASPATI_KALPA_PANCAWARA[PancawaraKey]["pengelukatan"];
   pengelukatanNote: string;
+  penebusan: PenebusanPawetonResult;
   penekGempel: number | null;
   melikOutline: readonly string[];
   level: BayuhRecommendationLevel;
@@ -177,7 +178,7 @@ export const BAYUH_CONTEXT_LABELS: Record<
   keyof BayuhContextOptions,
   { label: string; helper: string }
 > = {
-  isKelahiranMelik: { label: "Indikasi Kelahiran Melik (Kelahiran Bercahaya)", helper: "Berdasarkan tradisi keluarga." },
+  isKelahiranMelik: { label: "Kelahiran Melik / Kelahiran Bercahaya", helper: "Menambahkan Banten Paweweh Penglukatan Melik pada daftar penebusan." },
   isOtonMatemu: {
     label: 'Otonan bertemu (Oton Matemu)',
     helper: 'Hari lahir Pawukon sama dengan orang tua atau saudara sekandung.',
@@ -302,7 +303,7 @@ function collectTriggers(
   const { wuku, flags, ekajalaresi, rakam, pancasuda } = input;
 
   // --- TIER 1: WUKU WAYANG / SAPUH LEGER ---
-  const isWukuWayang = flags.isWukuWayang || wuku.key === ('WAYANG' as WukuKey);
+  const isWukuWayang = flags.isWukuWayang || wuku?.key === ('WAYANG' as WukuKey);
   const isTumpekWayang =
     flags.isTumpekWayang ??
     (isWukuWayang && input.saptawara === 'SANISCARA' && input.pancawara === 'KLIWON');
@@ -338,7 +339,7 @@ function collectTriggers(
     {
       active: flags.isTumpek && !isTumpekWayang,
       id: 'tumpek',
-      title: `Kelahiran Tumpek (${wuku.name})`,
+      title: `Kelahiran Tumpek (${wuku?.name ?? 'Wuku belum diketahui'})`,
       detail: 'Jatuh pada Saniscara Kliwon (Tumpek); tradisi menganjurkan penyelarasan otonan yang khidmat sesuai makna Tumpek terkait.',
     },
     {
@@ -482,7 +483,15 @@ export function evaluateBayuhOton(input: BayuhOtonInput): BayuhOtonResult {
   };
 
   const triggers = collectTriggers(input, contextApplied);
-  const penekGempel = input.flags.isPurnama ? WUKU_PROFILES_DATASET[input.wuku.key].urip : null;
+  const penebusan = buildPenebusanPaweton({
+    pancawara: input.pancawara,
+    saptawara: input.saptawara,
+    wukuKey: input.wuku?.key,
+    wukuName: input.wuku?.name,
+    isPurnama: input.flags.isPurnama && Boolean(input.wuku),
+    isKelahiranMelik: contextApplied.isKelahiranMelik,
+  });
+  const penekGempel = penebusan.kalaGra?.penekCount ?? null;
   if (penekGempel !== null) {
     triggers.push({ id: "kala_gra", title: "Sesayut Kala Gra", tier: 2, category: "RERAINAN",
       detail: "Paweton nemu Purnama, " + penekGempel + " penek gempel.", priority: "sedang" });
@@ -568,6 +577,7 @@ export function evaluateBayuhOton(input: BayuhOtonInput): BayuhOtonResult {
     upakaraOutline.push({ id: "melik", name: "Banten Paweweh Penglukatan Melik", requiredFor: "semua", role: melikOutline.join(", ") });
   }
   return {
+    penebusan,
     penekGempel, melikOutline,
     pancawaraPengelukatan: WRHASPATI_KALPA_PANCAWARA[input.pancawara].pengelukatan,
     pengelukatanNote: PENGELUKATAN_NOTE,
@@ -582,7 +592,7 @@ export function evaluateBayuhOton(input: BayuhOtonInput): BayuhOtonResult {
       dewa: pengider.dewa,
       arah: `${pengider.arah} (${pengider.arahSanskerta})`,
       warna: pengider.warna,
-      note: `Dalam pemujaan penyelarasan kelahiran ${input.wuku.name}, fokus pengayoman dikaitkan dengan ${input.wuku.dewa} serta unsur Pengider-ider ${pengider.dewa} (${pengider.arah}, warna ${pengider.warna}).`,
+      note: `Dalam pemujaan penyelarasan kelahiran ${input.wuku?.name ?? 'Wuku belum diketahui'}, fokus pengayoman dikaitkan dengan ${input.wuku?.dewa ?? 'belum diketahui'} serta unsur Pengider-ider ${pengider.dewa} (${pengider.arah}, warna ${pengider.warna}).`,
     },
     upakaraOutline,
     recommendedDates: input.recommendedDates ?? [],
