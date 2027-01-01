@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/layout/preferences";
 import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/Tabs";
 import { calculatePewacakan } from "@/lib/wariga/pewacakan.engine";
@@ -11,6 +11,10 @@ import { PalSriSedanaChart, PalSriSedanaHighlight } from "./PalSriSedanaChart";
 import { PengiderIderCard } from "./PengiderIderCard";
 import { PetemonTab } from "./PetemonTab";
 import { PewacakanProfileHeader } from "./PewacakanProfileHeader";
+import type { PetemonResult } from "@/lib/wariga/pewacakan.types";
+import { PewacakanPrintOptions, type PrintOptions } from "./PewacakanPrintOptions";
+import { PewacakanPrintReport } from "./PewacakanPrintReport";
+import { printPewacakan } from "./print-pewacakan";
 import { PewacakanTraditions } from "./PewacakanTraditions";
 import { PewacakanSymbols, WukuLintangCards } from "./WukuLintangCards";
 
@@ -19,6 +23,16 @@ export function PewacakanView() {
   const birth = useSelectedBirth();
   const today = useBaliToday();
   const [tab, setTab] = useState("summary");
+  const [petemonFirst, setPetemonFirst] = useState<string>();
+  const [petemonResult, setPetemonResult] = useState<PetemonResult | null>(null);
+  const [printSelection, setPrintSelection] = useState<{ birth: string; options: PrintOptions }>();
+  const printCleanup = useRef<() => void>(undefined);
+  useEffect(() => () => printCleanup.current?.(), []);
+
+  const petemon = petemonResult?.personA.dateISO === (petemonFirst ?? birth)
+    && [petemonResult.personA.dateISO, petemonResult.personB.dateISO].includes(birth) ? petemonResult : null;
+  const printOptions = printSelection?.birth === birth ? printSelection.options : undefined;
+
   const lifeTab = useRef<HTMLButtonElement>(null);
   const reading = today && birth && birth <= today ? calculatePewacakan(civilDate(birth), civilDate(today)) : null;
   const t = (id: string, en: string) => lang === "id" ? id : en;
@@ -31,13 +45,25 @@ export function PewacakanView() {
   ];
   const empty = <p className="pewacakan-notice">{t("Masukkan tanggal lahir atau pilih profil Otonan untuk melihat bacaan.", "Enter a birth date or select an Otonan profile to see your reading.")}</p>;
 
+  function handlePrint(options: PrintOptions) {
+    if (!reading) return;
+    printCleanup.current?.();
+    setPrintSelection({ birth, options });
+    // Wait for the report update and Radix dialog teardown before opening preview.
+    const frame = window.requestAnimationFrame(() => {
+      printCleanup.current = printPewacakan(options.owner, birth, reading.wuku.name);
+    });
+    printCleanup.current = () => window.cancelAnimationFrame(frame);
+  }
+
   return <div className="wariga-view pewacakan">
-    <header className="section-heading">
+    <header className="section-heading pewacakan-screen">
       <h1>Pewacakan</h1>
       <p className="section-description">{t("Kenali simbol kelahiran dalam tradisi Wariga Bali.", "Explore birth symbolism in the Balinese Wariga tradition.")}</p>
     </header>
-    <PewacakanProfileHeader birth={birth} today={today} reading={reading} lang={lang} />
-    <Tabs value={tab} onValueChange={setTab} className="pewacakan-stack">
+    <PewacakanProfileHeader birth={birth} today={today} reading={reading} lang={lang}
+      printAction={<PewacakanPrintOptions lang={lang} hasPetemon={Boolean(petemon)} onPrint={handlePrint} />} />
+    <Tabs value={tab} onValueChange={setTab} className="pewacakan-stack pewacakan-screen">
       <TabList className="pewacakan-tabs" aria-label={t("Bacaan Pewacakan", "Pewacakan readings")}>
         {tabs.map(([value, label]) => <Tab key={value} value={value} ref={value === "life" ? lifeTab : undefined}>{label}</Tab>)}
       </TabList>
@@ -62,14 +88,16 @@ export function PewacakanView() {
         {reading ? <PewacakanTraditions reading={reading} today={today} lang={lang} /> : empty}
       </TabPanel>
       <TabPanel value="petemon" forceMount className="pewacakan-stack" hidden={tab !== "petemon"}>
-        <PetemonTab today={today} lang={lang} />
+        <PetemonTab today={today} lang={lang} first={petemonFirst} setFirst={setPetemonFirst}
+          result={petemonResult} setResult={setPetemonResult} />
       </TabPanel>
     </Tabs>
-    <aside className="pewacakan-notice" aria-label={t("Konteks budaya", "Cultural context")}>
+    <aside className="pewacakan-notice pewacakan-screen" aria-label={t("Konteks budaya", "Cultural context")}>
       {t(
         "Pewacakan disajikan untuk mengenal warisan budaya Bali dan sebagai bahan refleksi pribadi. Tafsirnya tidak menggantikan nasihat medis atau menentukan jalan hidup.",
         "Pewacakan offers a way to explore Balinese cultural heritage and reflect. Its interpretations do not replace medical advice or determine life outcomes.",
       )}
     </aside>
+    {reading && printOptions && <PewacakanPrintReport reading={reading} today={today} lang={lang} options={printOptions} petemon={petemon} />}
   </div>;
 }

@@ -70279,6 +70279,2351 @@
               "textGrowth": "fixed-width"
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "z8cFKZ",
+          "x": 0,
+          "y": 9820,
+          "name": "Pewacakan Print Options Rahina",
+          "theme": {
+            "mode": "Rahina"
+          },
+          "width": 358,
+          "fill": "$bg-surface",
+          "cornerRadius": "$radius-md",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "bZ1qN",
+              "name": "Cetak / Simpan PDF",
+              "width": "fill_container",
+              "fill": "$text-primary",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 26,
+              "fontWeight": "normal",
+              "content": "Cetak / Simpan PDF",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "ToaCg",
+              "name": "Nama Pemilik Profil",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "fill": "$bg-elevated",
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "SiG2s",
+                  "name": "Nama Pemilik Profil",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "content": "Nama Pemilik Profil",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "xawtt",
+                  "name": "Opsional",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "content": "Opsional",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XFo9f",
+              "name": "Tata letak",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "fill": "$bg-elevated",
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "K5bhC",
+                  "name": "Tata letak",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "content": "Tata letak",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "Y9NLri",
+                  "name": "◉ Lengkap (2 Halaman A4)   ○ Ringkas (1 Halaman A4)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "content": "◉ Lengkap (2 Halaman A4)   ○ Ringkas (1 Halaman A4)",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "J6kd7",
+              "name": "☑ Sertakan Analisis Petemon",
+              "width": "fill_container",
+              "fill": "$text-primary",
+              "fontFamily": "Plus Jakarta Sans",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "☑ Sertakan Analisis Petemon",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "WBvy7",
+              "name": "Batal     Cetak / Simpan PDF",
+              "width": "fill_container",
+              "fill": "$text-primary",
+              "fontFamily": "Plus Jakarta Sans",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "Batal     Cetak / Simpan PDF",
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "F4WPHd",
+          "x": 380,
+          "y": 9820,
+          "name": "Pewacakan Print Options Wengi",
+          "theme": {
+            "mode": "Wengi"
+          },
+          "width": 358,
+          "fill": "$bg-surface",
+          "cornerRadius": "$radius-md",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "KXz5A",
+              "name": "Cetak / Simpan PDF",
+              "width": "fill_container",
+              "fill": "$text-primary",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 26,
+              "fontWeight": "normal",
+              "content": "Cetak / Simpan PDF",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "jVmcH",
+              "name": "Nama Pemilik Profil",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "fill": "$bg-elevated",
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "zCC4n",
+                  "name": "Nama Pemilik Profil",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "content": "Nama Pemilik Profil",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "yvx9F",
+                  "name": "Opsional",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "content": "Opsional",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RIDen",
+              "name": "Tata letak",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "fill": "$bg-elevated",
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "x4mehb",
+                  "name": "Tata letak",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "content": "Tata letak",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "kooU2",
+                  "name": "◉ Lengkap (2 Halaman A4)   ○ Ringkas (1 Halaman A4)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "content": "◉ Lengkap (2 Halaman A4)   ○ Ringkas (1 Halaman A4)",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "TjGv1",
+              "name": "☑ Sertakan Analisis Petemon",
+              "width": "fill_container",
+              "fill": "$text-primary",
+              "fontFamily": "Plus Jakarta Sans",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "☑ Sertakan Analisis Petemon",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "z7IKPG",
+              "name": "Batal     Cetak / Simpan PDF",
+              "width": "fill_container",
+              "fill": "$text-primary",
+              "fontFamily": "Plus Jakarta Sans",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "Batal     Cetak / Simpan PDF",
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "k0Zg1R",
+          "x": 780,
+          "y": 9820,
+          "name": "A4 Lengkap • 1",
+          "width": 794,
+          "height": 1123,
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": [
+            45,
+            53
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "text",
+              "id": "B7QCG",
+              "name": "Pewacakan",
+              "width": "fill_container",
+              "fill": "#1E293B",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 40,
+              "fontWeight": "normal",
+              "content": "Pewacakan",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "d6cBNX",
+              "name": "Nama Pemilik Profil",
+              "width": "fill_container",
+              "fill": "#1E293B",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 24,
+              "fontWeight": "normal",
+              "content": "Nama Pemilik Profil",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "ww7Pw",
+              "name": "Tanggal lahir · Saka · Sasih · Penanggal / Pangelong     |     Tanggal cetak",
+              "width": "fill_container",
+              "fill": "#334155",
+              "fontFamily": "Plus Jakarta Sans",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "Tanggal lahir · Saka · Sasih · Penanggal / Pangelong     |     Tanggal cetak",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "gnj7K",
+              "name": "Wuku / Lintang / Total Urip / Pengider-ider",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "K5cfzT",
+                  "name": "Wuku",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "YqL3D",
+                      "name": "Wuku",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Wuku",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "EoikL",
+                      "name": "Wayang",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Wayang",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "VRgIv",
+                  "name": "Lintang",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "RS8FO",
+                      "name": "Lintang",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Lintang",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lRPeQ",
+                      "name": "Pagelangan",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Pagelangan",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gTUUA",
+                  "name": "Total Urip",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "wDeWs",
+                      "name": "Total Urip",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Total Urip",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Y0FrRz",
+                      "name": "17 · 9 + 8",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "17 · 9 + 8",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "j9e0Z2",
+                  "name": "Pengider-ider",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SJEQO",
+                      "name": "Pengider-ider",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Pengider-ider",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dLIkZ",
+                      "name": "Dewa · Arah · Warna",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Dewa · Arah · Warna",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "lTi0k",
+              "name": "Delapan Atribut Klasik",
+              "width": "fill_container",
+              "fill": "#1E293B",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 24,
+              "fontWeight": "normal",
+              "content": "Delapan Atribut Klasik",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "CKzJg",
+              "name": "Pararasan / Pancasuda / Rakam / Ekajalaresi",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oD1NV",
+                  "name": "Pararasan",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QpAli",
+                      "name": "Pararasan",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Pararasan",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XSVyw",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zFNlE",
+                  "name": "Pancasuda",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yeczM",
+                      "name": "Pancasuda",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Pancasuda",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "K0GjXc",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kzOXk",
+                  "name": "Rakam",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "BggsB",
+                      "name": "Rakam",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Rakam",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "CyuzZ",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BmePm",
+                  "name": "Ekajalaresi",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "gaZlI",
+                      "name": "Ekajalaresi",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Ekajalaresi",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XlEE9",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Fhawg",
+              "name": "Watek Alit / Watek Madya / Ingkel / Pratiti",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "RbRjx",
+                  "name": "Watek Alit",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HKAYt",
+                      "name": "Watek Alit",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Watek Alit",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "i37OCC",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o75X8",
+                  "name": "Watek Madya",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "o0iklq",
+                      "name": "Watek Madya",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Watek Madya",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "iHPBM",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "g592IZ",
+                  "name": "Ingkel",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "y1JYe",
+                      "name": "Ingkel",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Ingkel",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "MMLb9",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dEBDa",
+                  "name": "Pratiti",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DCnXF",
+                      "name": "Pratiti",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Pratiti",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "mo5dp",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XmyN2",
+              "name": "Ikonografi Wuku / Palalintangan",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "iMzMK",
+                  "name": "Ikonografi Wuku",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "i0J2yI",
+                      "name": "Ikonografi Wuku",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Ikonografi Wuku",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "M7vgZN",
+                      "name": "Dewa · Kayu · Burung · Gedong\nSimbol · Watak · Pantangan · Catatan tradisi",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Dewa · Kayu · Burung · Gedong\nSimbol · Watak · Pantangan · Catatan tradisi",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gSC1T",
+                  "name": "Palalintangan",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "v19zC",
+                      "name": "Palalintangan",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Palalintangan",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "YjjkL",
+                      "name": "Ringkasan · Kekuatan · Tantangan\nGaya hubungan · Kecenderungan karier",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Ringkasan · Kekuatan · Tantangan\nGaya hubungan · Kecenderungan karier",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sAhgl",
+          "x": 1595,
+          "y": 9820,
+          "name": "A4 Ringkas",
+          "width": 794,
+          "height": 1123,
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": [
+            45,
+            53
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "text",
+              "id": "uOBzr",
+              "name": "Pewacakan",
+              "width": "fill_container",
+              "fill": "#1E293B",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 40,
+              "fontWeight": "normal",
+              "content": "Pewacakan",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "QFoK0",
+              "name": "Nama Pemilik Profil",
+              "width": "fill_container",
+              "fill": "#1E293B",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 24,
+              "fontWeight": "normal",
+              "content": "Nama Pemilik Profil",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "dKvBR",
+              "name": "Tanggal lahir · Saka · Sasih · Penanggal / Pangelong     |     Tanggal cetak",
+              "width": "fill_container",
+              "fill": "#334155",
+              "fontFamily": "Plus Jakarta Sans",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "Tanggal lahir · Saka · Sasih · Penanggal / Pangelong     |     Tanggal cetak",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "ddCRz",
+              "name": "Wuku / Lintang / Total Urip / Pengider-ider",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "zpumM",
+                  "name": "Wuku",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ARUvS",
+                      "name": "Wuku",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Wuku",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "EXs4X",
+                      "name": "Wayang",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Wayang",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qoNd6",
+                  "name": "Lintang",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "F7wRb",
+                      "name": "Lintang",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Lintang",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qisTu",
+                      "name": "Pagelangan",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Pagelangan",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Pn0jN",
+                  "name": "Total Urip",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "flmhB",
+                      "name": "Total Urip",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Total Urip",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "YWX6E",
+                      "name": "17 · 9 + 8",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "17 · 9 + 8",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "HEaUJ",
+                  "name": "Pengider-ider",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "l7v643",
+                      "name": "Pengider-ider",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Pengider-ider",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "a0zK1i",
+                      "name": "Dewa · Arah · Warna",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Dewa · Arah · Warna",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "h92FNm",
+              "name": "Delapan Atribut Klasik",
+              "width": "fill_container",
+              "fill": "#1E293B",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 24,
+              "fontWeight": "normal",
+              "content": "Delapan Atribut Klasik",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "XRkDj",
+              "name": "Pararasan / Pancasuda / Rakam / Ekajalaresi",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oPYMV",
+                  "name": "Pararasan",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "z2v0F",
+                      "name": "Pararasan",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Pararasan",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Y4RwO",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "E0T82",
+                  "name": "Pancasuda",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "S61De",
+                      "name": "Pancasuda",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Pancasuda",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "M77fOr",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "J7PT9u",
+                  "name": "Rakam",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "iIpEI",
+                      "name": "Rakam",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Rakam",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lqHJ2",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "WjS75",
+                  "name": "Ekajalaresi",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ydEjN",
+                      "name": "Ekajalaresi",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Ekajalaresi",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "JKipx",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Zc0SB",
+              "name": "Watek Alit / Watek Madya / Ingkel / Pratiti",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "VA6JZ",
+                  "name": "Watek Alit",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "wxi29",
+                      "name": "Watek Alit",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Watek Alit",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "yti5V",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "D5bgyx",
+                  "name": "Watek Madya",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "zYRRC",
+                      "name": "Watek Madya",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Watek Madya",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "KKaJ9",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ad74Y",
+                  "name": "Ingkel",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "juvQT",
+                      "name": "Ingkel",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Ingkel",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "wRZNL",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o0Sey9",
+                  "name": "Pratiti",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "G47bn",
+                      "name": "Pratiti",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Pratiti",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "VPG6S",
+                      "name": "Nama · Nada\nMakna ringkas",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Nada\nMakna ringkas",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nqNFE",
+              "name": "Ikonografi Wuku / Palalintangan",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "biCHA",
+                  "name": "Ikonografi Wuku",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vj7BD",
+                      "name": "Ikonografi Wuku",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Ikonografi Wuku",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "wHdXR",
+                      "name": "Dewa · Kayu · Burung · Gedong\nSimbol · Watak · Pantangan · Catatan tradisi",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Dewa · Kayu · Burung · Gedong\nSimbol · Watak · Pantangan · Catatan tradisi",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PygMN",
+                  "name": "Palalintangan",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "xoefV",
+                      "name": "Palalintangan",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Palalintangan",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "gPj1E",
+                      "name": "Ringkasan · Kekuatan · Tantangan\nGaya hubungan · Kecenderungan karier",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Ringkasan · Kekuatan · Tantangan\nGaya hubungan · Kecenderungan karier",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "p1oSo7",
+              "name": "Pal Sri Sedana / Otonan berikutnya",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "FH8um",
+                  "name": "Pal Sri Sedana",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "NTzd1",
+                      "name": "Pal Sri Sedana",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Pal Sri Sedana",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "iglcC",
+                      "name": "Usia aktif · skor / 8",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Usia aktif · skor / 8",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BueIV",
+                  "name": "Otonan berikutnya",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "GKE1S",
+                      "name": "Otonan berikutnya",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Otonan berikutnya",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HrMpF",
+                      "name": "Tanggal · WITA",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Tanggal · WITA",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "L4LFpB",
+              "name": "Warisan budaya Bali dan refleksi pribadi.",
+              "width": "fill_container",
+              "fill": "#334155",
+              "fontFamily": "Plus Jakarta Sans",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "Warisan budaya Bali dan refleksi pribadi.",
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "T5hiIn",
+          "x": 2410,
+          "y": 9820,
+          "name": "A4 Lengkap • 2",
+          "width": 794,
+          "height": 1123,
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": [
+            45,
+            53
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "text",
+              "id": "OeENe",
+              "name": "Pal Sri Sedana",
+              "width": "fill_container",
+              "fill": "#1E293B",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 32,
+              "fontWeight": "normal",
+              "content": "Pal Sri Sedana",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "J99Di",
+              "name": "Skor siklus",
+              "width": "fill_container",
+              "height": 165,
+              "gap": 8,
+              "alignItems": "end",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "OEV0z",
+                  "name": "Skor 2",
+                  "width": "fill_container",
+                  "height": 51,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pXvOD",
+                      "name": "2",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "2",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zmJDa",
+                  "name": "Skor 5",
+                  "width": "fill_container",
+                  "height": 96,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UtAEs",
+                      "name": "5",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "5",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "axU3b",
+                  "name": "Skor 4",
+                  "width": "fill_container",
+                  "height": 81,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "RWlDD",
+                      "name": "4",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "4",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "NA9Im",
+                  "name": "Skor 7",
+                  "width": "fill_container",
+                  "height": 126,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "LA163",
+                      "name": "7",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "7",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zcHwg",
+                  "name": "Skor 3",
+                  "width": "fill_container",
+                  "height": 66,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "rwun4",
+                      "name": "3",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "3",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "wCFUF",
+                  "name": "Skor 8",
+                  "width": "fill_container",
+                  "height": 141,
+                  "fill": "#475569",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ELO3u",
+                      "name": "8",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "8",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "HgXPI",
+                  "name": "Skor 1",
+                  "width": "fill_container",
+                  "height": 36,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "eu0AA",
+                      "name": "1",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "1",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Vcn2U",
+                  "name": "Skor 5",
+                  "width": "fill_container",
+                  "height": 96,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ALfcH",
+                      "name": "5",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "5",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "S7hR1h",
+                  "name": "Skor 7",
+                  "width": "fill_container",
+                  "height": 126,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MihVk",
+                      "name": "7",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "7",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vvdCa",
+                  "name": "Skor 4",
+                  "width": "fill_container",
+                  "height": 81,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tJlXk",
+                      "name": "4",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "4",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pgN9L",
+                  "name": "Skor 3",
+                  "width": "fill_container",
+                  "height": 66,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HMyLR",
+                      "name": "3",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "3",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "q8SCCF",
+                  "name": "Skor 6",
+                  "width": "fill_container",
+                  "height": 111,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "LIb82",
+                      "name": "6",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "6",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "f9FJlc",
+                  "name": "Skor 5",
+                  "width": "fill_container",
+                  "height": 96,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "R9IN6",
+                      "name": "5",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "5",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "FCkDd",
+                  "name": "Skor 6",
+                  "width": "fill_container",
+                  "height": 111,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "G9gll",
+                      "name": "6",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "6",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lJOVx",
+                  "name": "Skor 7",
+                  "width": "fill_container",
+                  "height": 126,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "lkO0O",
+                      "name": "7",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "7",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "nM5tO",
+                  "name": "Skor 3",
+                  "width": "fill_container",
+                  "height": 66,
+                  "fill": "#CBD5E1",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sBgsb",
+                      "name": "3",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "3",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MeEff",
+                  "name": "Skor 8",
+                  "width": "fill_container",
+                  "height": 141,
+                  "fill": "#475569",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "B6Gdol",
+                      "name": "8",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "8",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "Tq5pI",
+              "name": "Legenda skor 0–8 · Rentang usia aktif",
+              "width": "fill_container",
+              "fill": "#334155",
+              "fontFamily": "Plus Jakarta Sans",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "Legenda skor 0–8 · Rentang usia aktif",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "vojfP",
+              "name": "Elemen Dasar / Wewaran 1–10",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "yMfmk",
+                  "name": "Elemen Dasar",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "X1krQ",
+                      "name": "Elemen Dasar",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Elemen Dasar",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Ts5dn",
+                      "name": "Saptawara · Pancawara · Sasih · Fase bulan",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Saptawara · Pancawara · Sasih · Fase bulan",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZpQ21",
+                  "name": "Wewaran 1–10",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "S5zfh",
+                      "name": "Wewaran 1–10",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Wewaran 1–10",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "sQpml",
+                      "name": "Ekawara · Dwiwara · Triwara · Caturwara · Pancawara\nSadwara · Saptawara · Astawara · Sangawara · Dasawara",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Ekawara · Dwiwara · Triwara · Caturwara · Pancawara\nSadwara · Saptawara · Astawara · Sangawara · Dasawara",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GiSLZ",
+              "name": "Otonan & Tradisi Khusus",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oBhJX",
+                  "name": "Otonan & Tradisi Khusus",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "F4aKD",
+                      "name": "Otonan & Tradisi Khusus",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Otonan & Tradisi Khusus",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "V8ZbxX",
+                      "name": "Otonan berikutnya · Wuku Wayang — Sapuh Leger · Kanda Pat",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Otonan berikutnya · Wuku Wayang — Sapuh Leger · Kanda Pat",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "wt3YN",
+              "name": "Petemon · Total Urip · Tingkat keselarasan",
+              "width": "fill_container",
+              "fill": "#1E293B",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 24,
+              "fontWeight": "normal",
+              "content": "Petemon · Total Urip · Tingkat keselarasan",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "fDEYk",
+              "name": "Bagi 4 / Bagi 5 / Pengider-ider",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "N4RfN",
+                  "name": "Bagi 4",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZrqJj",
+                      "name": "Bagi 4",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Bagi 4",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "YwarE",
+                      "name": "Nama · Sisa",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Sisa",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pIT4B",
+                  "name": "Bagi 5",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "W82bb1",
+                      "name": "Bagi 5",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Bagi 5",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "jLAyf",
+                      "name": "Nama · Sisa",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Nama · Sisa",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "oYEGF",
+                  "name": "Pengider-ider",
+                  "width": "fill_container",
+                  "stroke": "#CBD5E1",
+                  "fill": "#F8FAFC",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TfXf5",
+                      "name": "Pengider-ider",
+                      "width": "fill_container",
+                      "fill": "#1E293B",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Pengider-ider",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "iqizr",
+                      "name": "Arah · Elemen",
+                      "width": "fill_container",
+                      "fill": "#334155",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Arah · Elemen",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "aErXX",
+              "name": "Warisan budaya Bali dan refleksi pribadi.",
+              "width": "fill_container",
+              "fill": "#334155",
+              "fontFamily": "Plus Jakarta Sans",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "Warisan budaya Bali dan refleksi pribadi.",
+              "textGrowth": "fixed-width"
+            }
+          ]
         }
       ]
     }

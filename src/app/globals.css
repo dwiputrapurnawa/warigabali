@@ -880,3 +880,216 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
   .pewacakan-tabs .ui-tab, .pewacakan-brackets li { font-size: 11px; }
   .pewacakan-brackets li { overflow-wrap: anywhere; }
 }
+
+.pewacakan-print-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--scrim);
+}
+
+.pewacakan-print-dialog {
+  position: fixed;
+  z-index: 51;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(358px, calc(100% - 2 * var(--space-4)));
+  max-height: calc(100dvh - 2 * var(--space-4));
+  overflow: auto;
+  padding: var(--space-5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--elevation-overlay);
+}
+
+.pewacakan-print-dialog h2 {
+  font: 600 26px/1.1 var(--font-display);
+}
+
+.pewacakan-print-dialog p {
+  margin-block: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--caption-sm);
+}
+
+.pewacakan-print-dialog form {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.pewacakan-print-dialog fieldset {
+  padding-inline: var(--space-3);
+  padding-bottom: var(--space-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.pewacakan-print-dialog legend {
+  padding-inline: var(--space-1);
+  font-weight: 600;
+}
+
+.pewacakan-print-dialog label:has(input:is([type="radio"], [type="checkbox"])) {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 32px;
+}
+
+.pewacakan-print-dialog input {
+  accent-color: var(--focus-ring);
+}
+
+.pewacakan-print-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+@page pewacakan {
+  size: A4 portrait;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html:has(.pewacakan-print-report),
+  body:has(.pewacakan-print-report) {
+    display: block;
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+    background: white;
+    color-scheme: light;
+  }
+
+  body:has(.pewacakan-print-report) :is(.shell-header, .mobile-navigation, .shell-footer, .skip-link, nextjs-portal) {
+    display: none !important;
+  }
+
+  .pewacakan:has(.pewacakan-print-report) > .pewacakan-screen { display: none; }
+
+  .shell-main:has(.pewacakan-print-report),
+  .pewacakan:has(.pewacakan-print-report) {
+    display: block;
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    position: static;
+    overflow: visible;
+  }
+
+  .pewacakan-print-report {
+    display: block !important;
+    page: pewacakan;
+    background: #fff;
+    color: #1e293b;
+    font: 8.5pt/1.28 var(--font-sans);
+    overflow-wrap: anywhere;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .pewacakan-print-report :is(h1, h2) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.06;
+  }
+
+  .pewacakan-print-report h1 { font-size: 30pt; }
+  .pewacakan-print-report h2 { font-size: 15pt; margin-bottom: 1.5mm; }
+  .pewacakan-print-report h3 { font-weight: 700; margin-bottom: 0.5mm; }
+
+  .print-report-header {
+    padding-bottom: 2.5mm;
+    border-bottom: 1px solid #64748b;
+    break-inside: avoid;
+  }
+
+  .print-report-header p { margin-top: 1mm; }
+  .print-report-owner { font: 700 19pt/1.05 var(--font-display); }
+  .print-report-header > p > span:not(.print-report-pill) { margin-inline: 1.5mm; }
+
+  .print-report-grid { display: grid; gap: 2mm; break-inside: avoid; }
+  .print-report-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .print-report-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .print-report-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .pewacakan-print-report > * + *,
+  .print-report-page-two > * + * { margin-top: 2.5mm; }
+
+  .print-card {
+    min-width: 0;
+    padding: 2mm;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .print-card p + p { margin-top: 1mm; }
+  .print-identity .print-card { background: #f8fafc; }
+  .print-identity dt { color: #334155; font-weight: 600; }
+  .print-identity dd:first-of-type { font-size: 11pt; font-weight: 700; }
+
+  .print-report-pill {
+    display: inline-block;
+    padding: 0 1mm;
+    border: 1px solid #cbd5e1;
+    border-radius: 1mm;
+    background: #f8fafc;
+    font-size: 8pt;
+    font-weight: 600;
+  }
+
+  .print-report-pill[data-tone="positif"] { background: #edf4ed; }
+  .print-report-pill[data-tone="waspada"] { background: #f7eeea; }
+
+  .print-report-facts { margin-block: 1mm; }
+  .print-report-facts div + div { margin-top: 0.8mm; }
+  .print-report-facts dt { display: inline; font-weight: 700; }
+  .print-report-facts dd { display: inline; }
+  .print-report-facts dd::before { content: " · "; }
+
+  .print-lintang-lists, .print-careers { margin-block: 1.5mm; }
+  .print-lintang-lists ul { list-style: disc; padding-left: 3.4mm; }
+  .print-careers, .print-score-legend { display: flex; flex-wrap: wrap; gap: 1mm 2mm; }
+  .print-careers { margin-bottom: 0; }
+  .print-pillars { break-inside: avoid; }
+  .print-pillars p + p { margin-top: 1mm; }
+
+  .print-report-page-two { break-before: page; margin-top: 0; }
+
+  .print-score-chart { display: block; width: 100%; height: auto; break-inside: avoid; }
+  .print-score-chart text { font: 600 11px var(--font-sans); text-anchor: middle; fill: #1e293b; }
+  .print-score-bar { fill: #cbd5e1; stroke: #64748b; }
+  [data-current-age] .print-score-bar { fill: #334155; stroke: #1e293b; stroke-width: 2; }
+  .print-score-chart [data-current-age] text { font-weight: 800; }
+  .print-score-legend { font-size: 8pt; }
+
+  .print-wewaran { width: 100%; background: #fff; border-collapse: collapse; }
+  .print-wewaran caption {
+    padding: 1mm 2mm;
+    border: 1px solid #cbd5e1;
+    border-bottom: 0;
+    font: 700 15pt/1.06 var(--font-display);
+    text-align: left;
+  }
+  .print-wewaran :is(th, td) { padding: 0.35mm 2mm; text-align: left; }
+  .print-wewaran th { text-transform: capitalize; }
+  .print-wewaran tr:nth-child(odd) { background: #f8fafc; }
+
+  .print-report-footer {
+    padding-top: 1.5mm;
+    border-top: 1px solid #cbd5e1;
+    color: #334155;
+    break-inside: avoid;
+  }
+}

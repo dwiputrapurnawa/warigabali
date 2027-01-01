@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Copy } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { DatePicker } from "@/components/ui/DatePicker";
@@ -20,7 +20,7 @@ function sakaLabel(reading: PewacakanResult) {
   return `${saka.phase === "PENANGGAL" ? "Penanggal" : "Pangelong"} ${saka.day} · Sasih ${saka.sasihName} · Saka ${saka.year}`;
 }
 
-function CopyPewacakanSummary({ reading, lang }: { reading: PewacakanResult; lang: Language }) {
+function CopyPewacakanSummary({ reading, lang, printAction }: { reading: PewacakanResult; lang: Language; printAction: ReactNode }) {
   const [status, setStatus] = useState<"copied" | "manual">();
   const { birthDateISO, wuku, lintang, ageYears, palSriSedana, baseElements } = reading;
   const bracket = palSriSedana.brackets[palSriSedana.currentBracketIndex];
@@ -62,6 +62,7 @@ function CopyPewacakanSummary({ reading, lang }: { reading: PewacakanResult; lan
     <div className="pewacakan-actions">
       <Button type="button" onClick={copy}><Copy size={16} aria-hidden />{t("Salin Ringkasan Lengkap", "Copy full summary")}</Button>
       <Link className="ui-button" href="/otonan">{t("Lihat Otonan", "View Otonan schedule")}<ArrowRight size={16} aria-hidden /></Link>
+      {printAction}
       <p role="status">{status === "copied" ? t("Ringkasan disalin.", "Summary copied.")
         : status === "manual" ? t("Pilih teks ringkasan untuk menyalinnya.", "Select the summary text to copy it.") : ""}</p>
     </div>
@@ -72,10 +73,11 @@ function CopyPewacakanSummary({ reading, lang }: { reading: PewacakanResult; lan
   </>;
 }
 
-export function PewacakanProfileHeader({ birth, today, reading, lang }: {
+export function PewacakanProfileHeader({ birth, today, reading, lang, printAction }: {
   birth: string;
   today: string;
   reading: PewacakanResult | null;
+  printAction: ReactNode;
   lang: Language;
 }) {
   const [editedDate, setEditedDate] = useState<{ selection: string; value: string }>();
@@ -94,7 +96,7 @@ export function PewacakanProfileHeader({ birth, today, reading, lang }: {
   }
 
   return (
-    <Card className="pewacakan-panel">
+    <Card className="pewacakan-panel pewacakan-screen">
       <form className="pewacakan-controls" noValidate onSubmit={(event) => {
         event.preventDefault();
         calculate(draft);
@@ -131,7 +133,7 @@ export function PewacakanProfileHeader({ birth, today, reading, lang }: {
         <div><dt>Total Urip</dt><dd className="font-mono">{reading.uripTotal}</dd></div>
         <div><dt>Pengider-ider Pancawara</dt><dd><PengiderIderChip entry={reading.baseElements.pengiderIder} /></dd></div>
       </dl>
-        <CopyPewacakanSummary key={birth} reading={reading} lang={lang} />
+        <CopyPewacakanSummary key={birth} reading={reading} lang={lang} printAction={printAction} />
       </>}
     </Card>
   );

@@ -13,13 +13,18 @@ import { attributeTones } from "./ClassicalAttributesGrid";
 import { birthError, birthErrorMessage, useBirthProfiles, useSelectedBirth } from "./birth-profiles";
 import { civilDate, formatDayFirst, todayInBali, type Language } from "./civil-date";
 
-export function PetemonTab({ today, lang }: { today: string; lang: Language }) {
+export function PetemonTab({ today, lang, first, setFirst, result, setResult }: {
+  today: string;
+  lang: Language;
+  first: string | undefined;
+  setFirst: (date: string | undefined) => void;
+  result: PetemonResult | null;
+  setResult: (result: PetemonResult | null) => void;
+}) {
   const birth = useSelectedBirth();
   const profiles = useBirthProfiles().filter((profile) => !birthError(profile.birth, today));
-  const [first, setFirst] = useState<string>();
   const [second, setSecond] = useState("");
   const [errors, setErrors] = useState<[ReturnType<typeof birthError>, ReturnType<typeof birthError>]>([null, null]);
-  const [result, setResult] = useState<PetemonResult | null>(null);
   const t = (id: string, en: string) => lang === "id" ? id : en;
   const firstDate = first ?? birth;
   const labels = [t("Orang A", "First person"), t("Orang B", "Second person")];

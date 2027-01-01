@@ -257,3 +257,61 @@ test("production serves page metadata, social artwork and the favicon", async ({
   expect(favicon.ok()).toBe(true);
   expect(favicon.headers()["content-type"]).toContain("image/svg+xml");
 });
+
+for (const theme of ["rahina", "wengi"] as const) {
+  test(`Pewacakan A4 pagination in ${theme}`, async ({ page }) => {
+    const problems = browserProblems(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.clock.setFixedTime(new Date("2026-02-27T16:00:00Z"));
+    await page.addInitScript((value) => {
+      localStorage.setItem("wariga.theme", value);
+      window.print = () => {
+        document.body.dataset.printTitle = document.title;
+        window.dispatchEvent(new Event("afterprint"));
+      };
+    }, theme);
+    await page.goto("/pewacakan");
+    await page.getByLabel("Tanggal lahir", { exact: true }).fill("2024-06-21");
+    await page.getByRole("button", { name: "Hitung", exact: true }).click();
+    await page.getByRole("tab", { name: "Petemon" }).click();
+    await page.getByLabel("Orang B", { exact: true }).fill("2024-06-22");
+    await page.getByRole("button", { name: "Hitung Petemon" }).click();
+    const originalTitle = await page.title();
+    const report = page.locator(".pewacakan-print-report");
+
+    for (const [mode, pages] of [["Lengkap", 2], ["Ringkas", 1]] as const) {
+      await page.getByRole("button", { name: "Cetak / Simpan PDF" }).click();
+      const dialog = page.getByRole("dialog", { name: "Cetak / Simpan PDF" });
+      await expect(dialog).toHaveCSS("background-color", theme === "rahina" ? "rgb(255, 255, 255)" : "rgb(28, 26, 24)");
+      const box = await dialog.boundingBox();
+      expect(box?.x).toBeGreaterThanOrEqual(0);
+      expect(box && box.x + box.width).toBeLessThanOrEqual(390);
+      expect(await accessibilityProblems(page)).toEqual([]);
+      await dialog.getByLabel("Nama Pemilik Profil").fill("Made Élina");
+      await dialog.getByRole("radio", { name: new RegExp(mode) }).check();
+      await dialog.getByRole("button", { name: "Cetak / Simpan PDF" }).click();
+      await expect(page.locator("body")).toHaveAttribute("data-print-title", "Pewacakan-Made-Elina-Wayang");
+      await page.evaluate(() => delete document.body.dataset.printTitle);
+      await expect(page).toHaveTitle(originalTitle);
+      await expect(report).toBeHidden();
+      await page.emulateMedia({ media: "print" });
+      await expect(report).toBeVisible();
+      await expect(report).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(report.getByRole("heading", { name: "Petemon", exact: true })).toHaveCount(pages === 2 ? 1 : 0);
+      await expect(page.locator(".shell-header")).toBeHidden();
+      await expect(page.getByRole("tablist")).toBeHidden();
+
+      const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+      const structure = pdf.toString("latin1");
+      expect([...structure.matchAll(/\/Type\s*\/Page\b/g)]).toHaveLength(pages);
+      const dimensions = [...structure.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)];
+      expect(dimensions).toHaveLength(pages);
+      for (const [, width, height] of dimensions) {
+        expect(Math.abs(Number(width) - 595.28)).toBeLessThan(1);
+        expect(Math.abs(Number(height) - 841.89)).toBeLessThan(1);
+      }
+      await page.emulateMedia({ media: "screen" });
+    }
+    expect(problems).toEqual([]);
+  });
+}

@@ -16,6 +16,8 @@ Open `/pewacakan` and enter a birth date or choose a saved Otonan profile. The h
 
 The interface supports Rahina and Wengi and follows the app language preference. Expanded reference passages supplied in Indonesian retain their original wording. Birth dates earlier than 6 January 2000 still have Pawukon readings. Saka-dependent sections indicate when the source chronology does not cover the date. These readings support cultural learning and personal reflection.
 
+Choose **Cetak / Simpan PDF** in the birth profile header to print or save an A4 PDF from your browser. Add an optional owner name, then choose **Lengkap** for all eight layers across two pages or **Ringkas** for a one-page summary with the active Pal Sri Sedana score and next Otonan. If you have evaluated a Petemon pair that includes the active profile, the full report includes its summary by default. Both layouts use a light print palette in either screen theme.
+
 ## Development
 
 Use Node.js 24 LTS and npm.

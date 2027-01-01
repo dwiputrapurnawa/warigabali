@@ -277,3 +277,7 @@ Extend the pure WITA engine in eight layers. Preserve existing result fields thr
 - [x] Cover the shared Otonan selection, all five panels, the Wewaran disclosure, 7- and 18-bracket cycles and wrapping, Sapuh Leger, and Petemon validation and results in tests.
 - [x] Exercise keyboard tabs, axe accessibility, console and hydration checks, and layout fit at 390, 768, and 1440 pixels in Rahina and Wengi and in ID and EN. Verify the production regression flows for the other Wariga routes.
 - [x] Pass strict typecheck, ESLint, Vitest, and the production build. Document the complete module in `README.md`.
+
+### Tahap C — A4 Print / Save as PDF
+
+The birth profile header opens native print options in Rahina and Wengi. An optional name appears in the report heading and suggested PDF filename. The default Lengkap layout prints all eight layers across two A4 pages. Ringkas prints the identity, eight pillars, Wuku and Lintang, active Pal Sri Sedana score, and next Otonan on one A4 page. The full layout offers a Petemon strip when the active profile is part of an evaluated pair. The report uses a light paper palette, native browser printing, and a static vector chart.
