@@ -100,7 +100,7 @@ export function Penebusan({ data,basis="" }: { data: PenebusanPawetonResult;basi
           {group.heading.startsWith("Sesayut") && <mark className="ml-2 rounded-full bg-elevated px-2 text-foreground">{group.facts[0]}</mark>}
         </summary>
         <div className="grid gap-2 pb-3">
-          <div className="flex flex-wrap gap-2">{group.facts.map(fact =>
+          <div className="offering-facts flex flex-wrap gap-2">{group.facts.map(fact =>
             <span key={fact} className="rounded-xl bg-elevated px-3 py-1 text-sm">{fact}</span>)}</div>
           {group.note && <p>{group.note}</p>}
           {group.highlights.length > 0 && <div className="rounded-xl bg-elevated p-3 font-semibold">

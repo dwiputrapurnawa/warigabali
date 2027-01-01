@@ -35,7 +35,7 @@ export function PewacakanPrintOptions({ lang, hasPetemon, onPrint }: {
     <Dialog.Portal>
       <Dialog.Overlay className="pewacakan-print-overlay print:hidden!" />
       <Dialog.Content className="pewacakan-print-dialog print:hidden!">
-        <Dialog.Title>{title}</Dialog.Title>
+        <div className="sheet-heading"><Dialog.Title>{title}</Dialog.Title><Dialog.Close className="sm:hidden" aria-label={t("Tutup", "Close")}>×</Dialog.Close></div>
         <Dialog.Description>{t("Pilih isi laporan A4.", "Choose what to include in the A4 report.")}</Dialog.Description>
         <form onSubmit={(event) => {
           event.preventDefault();

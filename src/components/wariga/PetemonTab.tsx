@@ -127,7 +127,7 @@ export function PetemonTab({ initialPair,birth, today, lang, first, setFirst, re
         <h2>Siklus 5 Tahunan Pernikahan</h2>
         <ol className="pewacakan-pair">
           {current.fiveYearCycle.map(period => <li className="pewacakan-notice" key={period.start}>
-            <strong>{period.start}–{period.end} tahun · {period.name}</strong>
+            <strong><span>{period.start}–{period.end} tahun</span> <span className="period-position">· {period.name}</span></strong>
             <p>{period.current} ÷ 5 = {period.quotient} · Sisa {period.remainder}</p>
             <p>{period.meaning}</p>
           </li>)}

@@ -1233,3 +1233,131 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
   .paweton-fields > .pewacakan-actions:first-child .ui-button:first-child { min-width: 11.25rem; }
   .paweton-fields > .pewacakan-actions:first-child .ui-button:last-child { min-width: 16.875rem; }
 }
+
+@media screen and (max-width: 959px) {
+  body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .header-inner { height: 56px; min-height: 56px; gap: 4px; }
+  .brand { white-space: nowrap; }
+  .shell-main, .shell-main :where(.grid, .flex, .ui-field, .ui-card, fieldset, input, select),
+  .pewacakan-screen :where(div, section, form, dl, li) { min-width: 0; }
+  .shell-main { overflow-wrap: anywhere; }
+  .wariga-view, .wariga-rainan, .wariga-rainan-tools { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  body :is(input, select, textarea, .ui-input):not([type=checkbox],[type=radio]) { font-size: 16px; max-width: 100%; }
+  .shell-main :is(.ui-button, .ui-tab, select, summary), .offline-ui button, .sheet-heading button {
+    min-height: 44px;
+  }
+  .offline-ui > .fixed { inset-inline: 1rem; bottom: calc(4.75rem + env(safe-area-inset-bottom)); max-width: none; width: auto; }
+  .pewacakan-tabs, .wariga-tags:has(.wariga-filter), .dewasa-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 4px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .pewacakan-tabs .ui-tab, .wariga-filter, .dewasa-chips button {
+    flex: none;
+    white-space: nowrap;
+    scroll-snap-align: center;
+    padding-inline: 12px;
+  }
+  .wariga-tags:has(.wariga-filter) { width: 100%; }
+}
+
+@media screen and (max-width: 639px) {
+  body :is(.pewacakan-print-dialog, .offline-ui[role=dialog], .ui-dialog[data-variant]) {
+    inset: auto 0 0;
+    translate: none;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    max-height: 85dvh;
+    overflow-y: auto;
+    border-radius: 1rem 1rem 0 0;
+    padding: 0 16px calc(20px + env(safe-area-inset-bottom));
+  }
+  .sheet-heading, .offline-ui[role=dialog] > div:first-child, .ui-dialog-heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bg-surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 8px;
+  }
+  .sheet-heading button, .offline-ui [aria-label] { min-width: 44px; }
+  .pewacakan-print-dialog label:has(input:is([type=radio],[type=checkbox])), .bayuh-option label { display: flex; align-items: center; min-height: 44px; }
+  .paweton-fields, .pewacakan-screen { row-gap: 12px; }
+  .paweton-fields > .pewacakan-actions:first-child, .pewacakan .pewacakan-profile-values,
+  .profile-actions, .pewacakan .pewacakan-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .paweton-fields > .pewacakan-actions:first-child .ui-button {
+    justify-content: center;
+    padding-inline: 4px;
+    white-space: normal;
+    font-size: 14px;
+  }
+  .pewacakan .pewacakan-profile-values > :last-child { grid-column: auto; }
+  .pewacakan-profile-values .pewacakan-direction-chip { white-space: normal; border: 1px solid currentColor; }
+  .profile-actions > :nth-child(3) { grid-area: 1 / 1 / 2 / -1; }
+  .pewacakan-actions [role=status] { grid-column: 1 / -1; }
+  .pewacakan-actions [role=status]:empty { display: none; }
+  .pewacakan .ui-button { white-space: normal; padding-inline: 8px; }
+  .pewacakan-controls > :is(button, .ui-field:has(select)) { grid-column: 1 / -1; }
+  .pewacakan .pewacakan-attributes, .pewacakan .pewacakan-comparison { grid-template-columns: minmax(0, 1fr); }
+  .pewacakan .pewacakan-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pewacakan-facts dt { color: var(--text-secondary); font-size: 13px; }
+  .pewacakan-disclosure :is(td, th) { padding-inline: 3px; font-size: 13px; }
+  .pewacakan-disclosure td:last-child { text-align: right; }
+  .pewacakan-bars { min-width: 560px; }
+  .pewacakan-stack { gap: 16px; }
+  .bayuh-option { padding-block: 6px; border-top: 1px solid var(--border-subtle); }
+  .bayuh-option input { margin-top: 13px; }
+  .bayuh-date { padding: 12px; border-radius: 12px; background: var(--bg-elevated); }
+  .bayuh-date > p:first-child { display: flex; justify-content: space-between; gap: 6px; }
+  .bayuh-date a { display: grid; align-items: center; justify-items: end; min-height: 44px; }
+  .mobile-fold summary { cursor: pointer; font-weight: 700; padding-block: 10px; }
+  .pewacakan-swap { justify-self: center; border-radius: 2rem; }
+  .otonan-family .otonan-row, .otonan-form { display: grid; grid-template-columns: minmax(0,1fr); }
+}
+@media screen and (max-width: 379px) {
+  .pewacakan .pewacakan-controls { grid-template-columns: minmax(0,1fr); }
+}
+@media screen and (max-width: 639px) {
+  .offering-facts:has(:nth-child(3)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .profile-actions .ui-button { font-size: 14px; }
+  .pewacakan .pewacakan-controls > .ui-field:has(select) { order: -1; }
+  .pewacakan .pewacakan-controls > button { width: 100%; }
+  .pewacakan-panel > [aria-live] .pewacakan-notice { background: var(--bg-elevated); border-inline-start: 3px solid var(--focus-ring); }
+  .pewacakan-disclosure summary { padding-block: 10px; }
+  .pewacakan .pewacakan-tabs { scroll-padding-inline: 10px; }
+  .pewacakan .pewacakan-tabs .ui-tab { width: auto; max-width: none; }
+  .pewacakan .pewacakan-tabs .ui-tab[data-state=active] { color: var(--text-primary); font-weight: 700; }
+  .pewacakan .pewacakan-panel .pewacakan-panel { padding: 0; border: 0; box-shadow: none; }
+  .pewacakan-notice:has(.period-position) > strong {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .period-position {
+    padding: 4px 10px;
+    background: var(--bg-elevated);
+    border-radius: 2rem;
+    font-size: 14px;
+  }
+  .wariga-days { gap: 4px; }
+  .wariga-days .wariga-day { min-height: 56px; padding-inline: 2px; }
+  .pewacakan-print-dialog-actions { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .pewacakan-print-dialog-actions button { min-height: 44px; white-space: normal; }
+}

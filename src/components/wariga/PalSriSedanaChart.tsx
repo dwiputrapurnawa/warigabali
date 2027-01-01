@@ -67,6 +67,7 @@ export function PalSriSedanaChart({ reading, lang }: Props) {
     {isWrappedCycle && <p className="pewacakan-notice"><Badge tone="gold">{t("Siklus berulang", "Cycle repeats")}</Badge>{" "}
       {t("Siklus utama telah berulang dari rentang usia pertama.", "The primary cycle has repeated from its first age bracket.")}</p>}
     {showScores ? <>
+      <p className="wariga-muted sm:hidden">{t("Geser grafik ke kanan →", "Swipe right to explore →")}</p>
       <div className="pewacakan-chart">
         <div className="pewacakan-axis" aria-hidden>{[8, 6, 4, 2, 0].map((tick) => <span key={tick}>{tick}</span>)}</div>
         <div className="pewacakan-chart-scroll" ref={viewport}>

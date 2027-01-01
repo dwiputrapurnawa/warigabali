@@ -81,8 +81,8 @@ function CopyPewacakanSummary({ reading, lang, printAction, petemon }: SummaryPr
   }
 
   return <>
-    <div className="pewacakan-actions">
-      <Button type="button" onClick={copy}><Copy size={16} aria-hidden />{t("Salin Ringkasan Lengkap", "Copy full summary")}</Button>
+    <div className="pewacakan-actions profile-actions">
+      <Button type="button" onClick={copy}><Copy size={16} aria-hidden />{t("Salin Ringkasan", "Copy full summary")}</Button>
       <Link className="ui-button" href="/otonan">{t("Lihat Otonan", "View Otonan schedule")}<ArrowRight size={16} aria-hidden /></Link>
       {printAction}
       <p role="status">{status === "copied" ? t("Ringkasan disalin.", "Summary copied.")

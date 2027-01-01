@@ -79,7 +79,9 @@ export function PewacakanView() {
       printAction={<PewacakanPrintOptions lang={lang} hasPetemon={Boolean(petemon)} onPrint={handlePrint} />} />
     <Tabs value={tab} onValueChange={setTab} className="pewacakan-stack pewacakan-screen">
       <TabList className="pewacakan-tabs" aria-label={t("Bacaan Pewacakan", "Pewacakan readings")}>
-        {tabs.map(([value, label]) => <Tab key={value} value={value} ref={value === "life" ? lifeTab : undefined}>{label}</Tab>)}
+        {tabs.map(([value, label]) => <Tab onFocus={event => {
+          if (window.innerWidth < 960) event.currentTarget.scrollIntoView?.({ inline: "center", block: "nearest" });
+        }} key={value} value={value} ref={value === "life" ? lifeTab : undefined}>{label}</Tab>)}
       </TabList>
       <TabPanel value="summary" className="pewacakan-stack">
         {reading ? <>

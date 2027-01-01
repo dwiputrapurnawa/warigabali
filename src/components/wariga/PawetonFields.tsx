@@ -1,3 +1,4 @@
+import { MobileDisclosure } from "./MobileDisclosure";
 import { useState, useSyncExternalStore } from "react";
 import { SAPTAWARA_KEYS, PANCAWARA_KEYS } from "@/lib/wariga/pewacakan.datasets";
 import { getValidWukusForPair, findGregorianCandidatesByPaweton } from "@/lib/wariga/paweton-lookup";
@@ -45,12 +46,13 @@ export function PawetonFields({ value, onChange, onPick, today, lang }: {
  {!selected && <section className="pewacakan-stack"><h3>6 {t("Kemungkinan Wuku untuk", "possible Wuku for")} {name(pair.saptawara)} {name(pair.pancawara)}</h3>
  <div className="paweton-wukus">{choices.map(x => <button className="ui-button min-h-12" type="button" key={x.wuku} onClick={() => onChange({ ...pair, wuku: x.wuku })}>{name(x.wuku)}</button>)}</div></section>}
  {onPick && <>
+ <MobileDisclosure title={t("Perkiraan Usia & Ingatan Hari Bulan", "Approximate age & moon phase")}>
  <div className="paweton-memory">
  <label className="ui-field">{t("Perkiraan Usia (tahun)", "Approximate age (years)")}
  <input className="ui-input min-h-12" type="number" min={0} max={150} placeholder="65" value={pair.approxAge ?? ""} onChange={e => onChange({ ...pair, approxAge: e.target.value && e.target.validity.valid ? e.target.valueAsNumber : null })}/>
  {t("Opsional, untuk menandai periode usia saat ini di grafik Pal Sri Sedana", "Optional, highlights your current age on the chart")}</label>
  <fieldset className="pewacakan-actions"><legend>{t("Ingatan Hari Bulan", "Remembered moon phase")}</legend>
- {(["unknown", "purnama", "tilem"] as const).map(k => <button type="button" className="ui-button" key={k} aria-pressed={(pair.lunarMemory ?? "unknown") === k} onClick={() => onChange({ ...pair, lunarMemory: k })}>{k === "unknown" ? t("Tidak tahu", "Unknown") : k === "purnama" ? "Purnama" : "Tilem"}</button>)}</fieldset></div>
+ {(["unknown", "purnama", "tilem"] as const).map(k => <button type="button" className="ui-button" key={k} aria-pressed={(pair.lunarMemory ?? "unknown") === k} onClick={() => onChange({ ...pair, lunarMemory: k })}>{k === "unknown" ? t("Tidak tahu", "Unknown") : k === "purnama" ? "Purnama" : "Tilem"}</button>)}</fieldset></div></MobileDisclosure>
  {selected && <details><summary className="ui-button min-h-12 max-w-full whitespace-normal">{t("Bantu Lacak Perkiraan Tanggal Masehi", "Find possible birth dates")}</summary>
  <div className="pewacakan-controls">{[startYear, endYear].map((y, i) => <label key={i} className="ui-field">{i ? t("Tahun akhir", "End year") : t("Tahun awal", "Start year")}<input className="ui-input min-h-12" type="number" value={y || ""} onChange={e => setRange(i ? [startYear, +e.target.value] : [+e.target.value, endYear])}/></label>)}</div>
  {!valid ? t("Pilih rentang 1–25 tahun.", "Choose 1–25 years.") : !matches.length ? t("Belum ada tanggal yang cocok.", "No matching dates.") : matches.map(m => <p className="pewacakan-actions py-2" key={m.dateISO}>{formatDayFirst(m.dateISO)} · {m.saka?.sasihName ?? t("Data bulan belum tersedia", "Moon data unavailable")} {m.isPurnama ? "Purnama" : m.isTilem ? "Tilem" : ""}

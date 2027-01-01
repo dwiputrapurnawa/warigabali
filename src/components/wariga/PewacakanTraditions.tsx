@@ -1,3 +1,4 @@
+import { MobileDisclosure } from "./MobileDisclosure";
 import { Penebusan } from "./Penebusan";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
@@ -121,10 +122,11 @@ export function PewacakanTraditions({ reading, lang, onContextChange }: {
       </aside>
     </section>
     <Card className="pewacakan-panel">
-      <h2>{kandaPat.name}</h2>
+      <MobileDisclosure heading={kandaPat.name} title={`${kandaPat.name} (${kandaPat.birthSymbols.length})`}>
       <p>{kandaPat.overview[lang]}</p>
       <ul className="pewacakan-list">{kandaPat.birthSymbols.map((symbol) => <li key={symbol.id}>{symbol[lang]}</li>)}</ul>
       <p><a className="underline" href={kandaPat.source.url}>{kandaPat.source.title}</a></p>
+      </MobileDisclosure>
     </Card>
   </>;
 }

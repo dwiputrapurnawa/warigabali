@@ -239,7 +239,7 @@ export function OfflineControls() {
     }}><Download size={15} />{t("Pasang Aplikasi", "Install App")}</button>
   );
 
-  const position = "fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex w-fit max-w-[94vw] flex-col items-center gap-2 md:bottom-5 print:hidden";
+  const position = "fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex w-fit max-w-[94vw] flex-col items-center gap-2 min-[960px]:bottom-5 print:hidden";
   return (
     <div className="offline-ui flex flex-wrap justify-center gap-x-5 text-xs print:hidden">
       <button className="print:hidden" onClick={() => open("status")}>{offline ? "Status Offline" : "Status Online"}</button>
@@ -261,7 +261,7 @@ export function OfflineControls() {
           <Dialog.Content aria-describedby={undefined} onCloseAutoFocus={event => {
             event.preventDefault();
             opener.current?.focus();
-          }} className="offline-ui fixed left-1/2 top-1/2 z-50 max-h-[88dvh] w-[min(92vw,26rem)] -translate-1/2 overflow-auto rounded-2xl bg-surface p-5 text-sm text-foreground shadow-xl print:hidden">
+          }} className="offline-ui fixed sm:left-1/2 sm:top-1/2 z-50 max-h-[88dvh] w-[min(92vw,26rem)] sm:-translate-1/2 overflow-auto rounded-2xl bg-surface p-5 text-sm text-foreground shadow-xl print:hidden">
             <div className="flex items-center justify-between gap-2">
               <Dialog.Title className="text-xl font-semibold">{panel === "ios" ? t("Pasang Aplikasi", "Install App") : t("Status Offline & Data", "Offline status & data")}</Dialog.Title>
               <Dialog.Close aria-label={t("Tutup", "Close")}><X size={18} /></Dialog.Close>
