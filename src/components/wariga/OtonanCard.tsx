@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { ArrowRight, Bookmark, Copy, Download } from "lucide-react";
 import { useLanguage } from "@/components/layout/preferences";
 import { Button } from "@/components/ui/Button";
@@ -10,74 +11,23 @@ import { Input } from "@/components/ui/Input";
 import { createIcs } from "@/lib/utils/ics";
 import { getNextOtonanDates, getOtonanProfile } from "@/lib/wariga/otonan";
 import { WewaranGrid } from "./WewaranGrid";
-import { civilDate, civilISO, daysBetween, formatDate, formatDayFirst, longDate, todayInBali } from "./civil-date";
-
-const storageKey = "wariga.otonan.profiles";
-type Profile = { name: string; birth: string };
-
-function validBirth(value: unknown): value is string {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value < "0001-01-01") return false;
-  const date = civilDate(value);
-  return Number.isFinite(date.getTime()) && civilISO(date) === value;
-}
-
-function readProfiles() {
-  try {
-    return window.localStorage.getItem(storageKey);
-  } catch {
-    return null;
-  }
-}
-
-function parseProfiles(raw: string | null): Profile[] {
-  try {
-    const data: unknown = JSON.parse(raw ?? "[]");
-    if (Array.isArray(data)) {
-      return data.filter((item): item is Profile =>
-        item && typeof item.name === "string" && item.name.trim() && validBirth(item.birth));
-    }
-  } catch {
-    // Ignore malformed saved data so the calculator remains usable.
-  }
-  return [];
-}
-
-function subscribeProfiles(refresh: () => void) {
-  function onStorage(event: StorageEvent) {
-    if (event.key === storageKey || event.key === null) refresh();
-  }
-  window.addEventListener("storage", onStorage);
-  window.addEventListener(storageKey, refresh);
-  return () => {
-    window.removeEventListener("storage", onStorage);
-    window.removeEventListener(storageKey, refresh);
-  };
-}
+import { civilDate, daysBetween, formatDate, formatDayFirst, longDate } from "./civil-date";
+import { birthError, birthErrorMessage, getBirthProfiles, selectBirth, useBaliToday, useBirthProfiles, useSelectedBirth, writeBirthProfiles, type BirthProfile } from "./birth-profiles";
 
 export function OtonanCard() {
   const lang = useLanguage();
   const t = (id: string, en: string) => lang === "id" ? id : en;
-  const [draft, setDraft] = useState("");
-  const [birth, setBirth] = useState("");
-  const [today, setToday] = useState("");
+  const birth = useSelectedBirth();
+  const today = useBaliToday();
+  const [editedDate, setEditedDate] = useState<{ selection: string; value: string }>();
+  const draft = editedDate?.selection === birth ? editedDate.value : birth;
   const [name, setName] = useState("");
   const [error, setError] = useState<"invalid" | "future" | null>(null);
   const [notice, setNotice] = useState("");
   const [manualCopy, setManualCopy] = useState(false);
-  const rawProfiles = useSyncExternalStore(subscribeProfiles, readProfiles, () => null);
-  const profiles = parseProfiles(rawProfiles);
+  const profiles = useBirthProfiles();
 
-  useEffect(() => {
-    const update = () => setToday(todayInBali());
-    const timer = window.setInterval(update, 1000);
-    window.addEventListener("focus", update);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener("focus", update);
-    };
-  }, []);
-
-  const profile = birth ? getOtonanProfile(civilDate(birth)) : null;
+  const profile = birth && today ? getOtonanProfile(civilDate(birth)) : null;
   const dates = profile ? getNextOtonanDates(civilDate(birth), civilDate(today)) : [];
   const dayLabel = (iso: string) => formatDate(civilDate(iso), lang, longDate);
   const combination = profile ? [profile.wewaran.saptawara.name, profile.wewaran.pancawara.name, profile.wuku.name].join(" · ") : "";
@@ -90,23 +40,21 @@ export function OtonanCard() {
   ].join("\n") : "";
 
   function calculate(value: string) {
-    const reference = todayInBali();
-    if (!validBirth(value) || value > reference) {
-      setError(validBirth(value) ? "future" : "invalid");
+    const issue = birthError(value);
+    if (issue) {
+      setError(issue);
       return;
     }
-    setToday(reference);
-    setBirth(value);
-    setDraft(value);
+    selectBirth(value);
+    setEditedDate(undefined);
     setError(null);
     setNotice("");
     setManualCopy(false);
   }
 
-  function updateProfiles(next: Profile[]) {
+  function updateProfiles(next: BirthProfile[]) {
     try {
-      window.localStorage.setItem(storageKey, JSON.stringify(next));
-      window.dispatchEvent(new Event(storageKey));
+      writeBirthProfiles(next);
       return true;
     } catch {
       setNotice(t("Profil tidak dapat disimpan di perangkat ini.", "Profiles could not be updated on this device."));
@@ -118,7 +66,7 @@ export function OtonanCard() {
     event.preventDefault();
     const trimmed = name.trim();
     if (!birth || !trimmed) return;
-    const current = parseProfiles(readProfiles());
+    const current = getBirthProfiles();
     if (current.some((entry) => entry.name === trimmed && entry.birth === birth)) {
       setNotice(t("Profil ini sudah tersimpan.", "This profile is already saved."));
       return;
@@ -129,8 +77,8 @@ export function OtonanCard() {
     }
   }
 
-  function remove(entry: Profile) {
-    const current = parseProfiles(readProfiles());
+  function remove(entry: BirthProfile) {
+    const current = getBirthProfiles();
     if (updateProfiles(current.filter((item) => item.name !== entry.name || item.birth !== entry.birth))) {
       setNotice(t("Profil dihapus.", "Profile removed."));
     }
@@ -177,12 +125,12 @@ export function OtonanCard() {
             lang={t("id-ID", "en-GB")}
             required min="0001-01-01" max={today || undefined} value={draft}
             displayValue={formatDayFirst(draft)}
-            onChange={(event) => { setDraft(event.target.value); setError(null); }}
-            error={error === "future" ? t("Tanggal lahir tidak boleh melewati hari ini (WITA).", "Birth date cannot be after today in Bali.")
-              : error ? t("Masukkan tanggal lahir yang valid.", "Enter a valid birth date.") : undefined}
+            onChange={(event) => { setEditedDate({ selection: birth, value: event.target.value }); setError(null); }}
+            error={birthErrorMessage(error, lang)}
           />
           <Button type="submit" variant="primary"><ArrowRight size={16} aria-hidden />{t("Hitung", "Calculate")}</Button>
         </form>
+        <Link className="ui-button justify-self-start" href="/pewacakan">{t("Lihat Pewacakan", "View Pewacakan")}<ArrowRight size={16} aria-hidden /></Link>
       </Card>
       {profile && <div className="otonan-stack otonan-results">
         <Card className="otonan-panel">

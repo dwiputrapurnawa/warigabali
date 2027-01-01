@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:3109";
+const port = Number(process.env.WARIGA_E2E_PORT ?? 3109);
+const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: "./src/tests",
@@ -11,8 +12,8 @@ export default defineConfig({
     channel: process.env.WARIGA_BROWSER_CHANNEL || undefined,
     timezoneId: "America/Los_Angeles",
   },
-  webServer: {
-    command: "npm run start -- --hostname 127.0.0.1 --port 3109",
+  webServer: process.env.WARIGA_E2E_EXTERNAL_SERVER === "1" ? undefined : {
+    command: `npm run start -- --hostname 127.0.0.1 --port ${port}`,
     url: baseURL,
   },
 });

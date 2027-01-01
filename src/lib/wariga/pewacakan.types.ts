@@ -19,6 +19,14 @@ export interface LintangEntry {
   summary: BilingualText;
 }
 
+export interface LintangProfileEntry extends Omit<LintangEntry, "summary"> {
+  summary: string;
+  strengths: readonly string[];
+  challenges: readonly string[];
+  relationshipStyle: string;
+  careerTendencies: readonly string[];
+}
+
 export interface WarigaAttributeEntry {
   id: string;
   name: string;
@@ -28,6 +36,49 @@ export interface WarigaAttributeEntry {
 
 export interface WukuBirthProfile extends WukuInfo {
   gedong: BilingualText;
+  profile: WukuProfileEntry;
+}
+
+export type WukuKey =
+  | 'SINTA'
+  | 'LANDEP'
+  | 'UKIR'
+  | 'KULANTIR'
+  | 'TOLU'
+  | 'GUMBREG'
+  | 'WARIGA'
+  | 'WARIGADEAN'
+  | 'JULUNGWANGI'
+  | 'SUNGSANG'
+  | 'DUNGULAN'
+  | 'KUNINGAN'
+  | 'LANGKIR'
+  | 'MEDANGSIA'
+  | 'PUJUT'
+  | 'PAHANG'
+  | 'KRULUT'
+  | 'MERAKIH'
+  | 'TAMBIR'
+  | 'MEDANGKUNGAN'
+  | 'MATAL'
+  | 'UYE'
+  | 'MENAIL'
+  | 'PRANGBAKAT'
+  | 'BALA'
+  | 'UGU'
+  | 'WAYANG'
+  | 'KELAWU'
+  | 'DUKUT'
+  | 'WATUGUNUNG';
+
+export interface WukuProfileEntry extends Omit<WukuInfo, "watak"> {
+  key: WukuKey;
+  gedong: string;
+  simbol: string;
+  watak: string;
+  pantangan: string;
+  catatanTradisi: string;
+  hasSpecialTradition?: boolean;
 }
 
 export type PalSriSedanaScore = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
@@ -52,7 +103,7 @@ export interface PewacakanResult {
   uripPancawara: number;
   uripTotal: UripTotal;
   wuku: WukuBirthProfile;
-  lintang: LintangEntry;
+  lintang: LintangEntry & { profile: LintangProfileEntry };
   pararasan: WarigaAttributeEntry;
   pancasuda: WarigaAttributeEntry;
   rakam: WarigaAttributeEntry;
@@ -61,6 +112,7 @@ export interface PewacakanResult {
   palSriSedana: {
     uripTotal: UripTotal;
     currentBracketIndex: number;
+    isWrappedCycle: boolean;
     hasVerifiedData: boolean;
     brackets: PalSriSedanaBracket[];
   };

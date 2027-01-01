@@ -79,20 +79,19 @@ export const PARARASAN = [
   attribute("Laku Surya", "Laku yang dilambangkan dengan matahari.", "Conduct symbolized by the sun."),
   attribute("Laku Air", "Laku yang dilambangkan dengan air.", "Conduct symbolized by water."),
   attribute("Laku Bumi", "Laku yang dilambangkan dengan bumi.", "Conduct symbolized by earth."),
-  attribute("Laku Geni", "Laku yang dilambangkan dengan api.", "Conduct symbolized by fire."),
+  attribute("Laku Api", "Laku yang dilambangkan dengan api.", "Conduct symbolized by fire."),
   attribute("Laku Angin", "Laku yang dilambangkan dengan angin.", "Conduct symbolized by wind."),
 ] as const;
 
-// The feature plan assigns 5 to Bumi Kepetak and 6 to Satria Wirang.
-// The legacy calendar and the published 2026-06-29 and 2026-07-14 entries swap them.
+// Use the same remainder order and readings as the calendar engine.
 export const PANCASUDA = [
-  attribute("Lebu Katiub Angin", "Simbol debu tertiup angin.", "The image of dust scattered by wind.", "waspada"),
+  attribute("Lebu Katiup Angin", "Simbol debu tertiup angin.", "The image of dust scattered by wind.", "waspada"),
   attribute("Wisesa Segara", "Simbol keluasan samudra.", "The image of the vast sea.", "positif"),
   attribute("Tunggak Semi", "Simbol tunggul yang bertunas kembali.", "A stump putting out new shoots.", "positif"),
   attribute("Satria Wibawa", "Simbol kesatria yang berwibawa.", "The image of a respected warrior.", "positif"),
   attribute("Sumur Sinaba", "Simbol sumur yang didatangi.", "The image of a well people visit.", "positif"),
-  attribute("Bumi Kepetak", "Simbol bumi dalam klasifikasi Pancasuda.", "An earth symbol in the Pancasuda classification."),
   attribute("Satria Wirang", "Simbol kesatria yang menghadapi rasa malu.", "The image of a warrior facing disgrace.", "waspada"),
+  attribute("Bumi Kapetak", "Simbol bumi dalam klasifikasi Pancasuda.", "An earth symbol in the Pancasuda classification."),
 ] as const;
 
 export const RAKAM = [
@@ -193,24 +192,35 @@ export const EKAJALARESI_CATALOG: Record<EkajalaresiKey, WarigaAttributeEntry> =
 
 export { EKAJALARESI_210_TABLE };
 
-export const PAL_SRI_SEDANA_BRACKET_COUNT = 14;
-type PalSriSedanaRow = readonly (PalSriSedanaScore | null)[];
+export const PAL_SRI_SEDANA_BRACKETS = Array.from({ length: 18 }, (_, index) => {
+  const minAge = index === 0 ? 0 : index * 6 + 1;
+  const maxAge = (index + 1) * 6;
+  return { index, minAge, maxAge, label: `${minAge}–${maxAge} th` };
+});
 
-function unverifiedRow(): PalSriSedanaRow {
-  return Object.freeze(Array<null>(PAL_SRI_SEDANA_BRACKET_COUNT).fill(null));
-}
+export const PAL_SRI_SEDANA_SCORE_LEGEND: Readonly<Record<PalSriSedanaScore, BilingualText>> = {
+  0: { id: "Sangat rendah", en: "Very low" },
+  1: { id: "Sangat rendah", en: "Very low" },
+  2: { id: "Rendah", en: "Low" },
+  3: { id: "Rendah", en: "Low" },
+  4: { id: "Sedang", en: "Moderate" },
+  5: { id: "Sedang", en: "Moderate" },
+  6: { id: "Baik", en: "Good" },
+  7: { id: "Baik", en: "Good" },
+  8: { id: "Sangat baik", en: "Very good" },
+};
 
-export const PAL_SRI_SEDANA_MATRIX: Readonly<Record<UripTotal, PalSriSedanaRow>> = Object.freeze({
-  7: unverifiedRow(),
-  8: unverifiedRow(),
-  9: unverifiedRow(),
-  10: unverifiedRow(),
-  11: unverifiedRow(),
-  12: unverifiedRow(),
-  13: unverifiedRow(),
-  14: unverifiedRow(),
-  15: unverifiedRow(),
-  16: unverifiedRow(),
-  17: unverifiedRow(),
-  18: unverifiedRow(),
+export const PAL_SRI_SEDANA_MATRIX: Readonly<Record<UripTotal, readonly PalSriSedanaScore[]>> = Object.freeze({
+  7: [4, 1, 4, 1, 0, 2, 0],
+  8: [4, 1, 0, 1, 0, 3, 0, 7],
+  9: [2, 2, 1, 0, 4, 1, 4, 0, 7],
+  10: [1, 0, 4, 1, 1, 3, 0, 0, 4, 4],
+  11: [2, 4, 1, 1, 8, 1, 0, 1, 2, 0, 2],
+  12: [0, 5, 1, 0, 4, 0, 1, 0, 1, 4, 4, 0],
+  13: [0, 1, 0, 5, 0, 1, 1, 5, 2, 0, 1, 2, 5],
+  14: [1, 0, 1, 4, 4, 0, 1, 4, 1, 4, 4, 1, 1, 0],
+  15: [2, 0, 1, 1, 5, 2, 0, 1, 2, 5, 5, 1, 0, 4, 4],
+  16: [0, 3, 1, 2, 0, 1, 3, 1, 2, 1, 2, 0, 1, 1, 0, 2],
+  17: [1, 1, 0, 5, 0, 1, 1, 5, 2, 0, 1, 2, 5, 5, 1, 0, 4],
+  18: [2, 5, 1, 0, 5, 1, 4, 0, 1, 4, 4, 0, 0, 2, 1, 4, 0, 0],
 });

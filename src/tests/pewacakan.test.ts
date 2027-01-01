@@ -1,7 +1,11 @@
 import { describe, expect, test } from "vitest";
-import { getPawukon } from "@/lib/wariga";
+import { getPawukon, getSaka } from "@/lib/wariga";
+import { LINTANG_DATASET } from "@/lib/wariga/lintang-profiles.dataset";
+import { WUKU_ORDER, WUKU_PROFILES_DATASET } from "@/lib/wariga/wuku-profiles.dataset";
+import { getIngkelByWukuIndex, getPratitiForDate } from "@/lib/wariga/pewacakan-elements.dataset";
 import {
-  EKAJALARESI_210_TABLE, EKAJALARESI_CATALOG, LINTANG_BY_WEWARAN, PAL_SRI_SEDANA_MATRIX,
+  EKAJALARESI_210_TABLE, EKAJALARESI_CATALOG, LINTANG_BY_WEWARAN, PAL_SRI_SEDANA_BRACKETS,
+  PAL_SRI_SEDANA_MATRIX, PAL_SRI_SEDANA_SCORE_LEGEND,
 } from "@/lib/wariga/pewacakan.datasets";
 import { calculatePalSriSedana, calculatePetemon, calculatePewacakan } from "@/lib/wariga/pewacakan.engine";
 
@@ -13,7 +17,7 @@ describe("Pewacakan birth profiles", () => {
   test.each([
     ["2026-05-24", 49, "Warigadean", "REDITE_UMANIS", 10, "Kala Sungsang", "Laku Pandita Sakti", "Sumur Sinaba", "Macan Katawan", "Bahu Putra"],
     ["2026-06-14", 70, "Dungulan", "REDITE_PAING", 14, "Gajah", "Laku Bulan", "Wisesa Segara", "Nuju Pati", "Luwih Bagia"],
-    ["2026-06-17", 73, "Dungulan", "BUDA_KLIWON", 15, "Tiwa-tiwa", "Laku Surya", "Lebu Katiub Angin", "Kala Tinantang", "Buat Suka"],
+    ["2026-06-17", 73, "Dungulan", "BUDA_KLIWON", 15, "Tiwa-tiwa", "Laku Surya", "Lebu Katiup Angin", "Kala Tinantang", "Buat Suka"],
     ["2026-06-27", 83, "Kuningan", "SANISCARA_KLIWON", 17, "Pagelangan", "Laku Bumi", "Tunggak Semi", "Sanggar Waringin", "Werdhi Putra"],
     ["2026-07-29", 115, "Krulut", "BUDA_PAING", 16, "Gajah Mina", "Laku Air", "Wisesa Segara", "Sanggar Waringin", "Buat Suka"],
     ["2026-08-12", 129, "Tambir", "BUDA_UMANIS", 12, "Tangis", "Aras Kembang", "Sumur Sinaba", "Demang Kandhuruwan", "Kinasihan Jana"],
@@ -26,10 +30,9 @@ describe("Pewacakan birth profiles", () => {
     expect(result.ekajalaresi?.name ?? null).toBe(ekajalaresi);
   });
 
-  test("uses the feature plan's Pancasuda remainders five and six", () => {
-    // The legacy calendar assigns these two labels in the opposite order.
-    expect(reading("2026-07-14").pancasuda.name).toBe("Bumi Kepetak");
-    expect(reading("2026-06-29").pancasuda.name).toBe("Satria Wirang");
+  test("uses the reference Pancasuda remainders five and six", () => {
+    expect(reading("2026-07-14").pancasuda.name).toBe("Satria Wirang");
+    expect(reading("2026-06-29").pancasuda.name).toBe("Bumi Kapetak");
   });
 
   test("covers every Pararasan, Pancasuda and Rakam remainder", () => {
@@ -39,13 +42,13 @@ describe("Pewacakan birth profiles", () => {
         ["2023-12-25", "Aras Kembang"], ["2023-12-21", "Laku Bintang"],
         ["2023-12-17", "Laku Bulan"], ["2023-12-20", "Laku Surya"],
         ["2023-12-23", "Laku Air"], ["2023-12-19", "Laku Bumi"],
-        ["2023-12-26", "Laku Geni"], ["2023-12-24", "Laku Angin"],
+        ["2023-12-26", "Laku Api"], ["2023-12-24", "Laku Angin"],
       ],
       pancasuda: [
-        ["2023-12-19", "Lebu Katiub Angin"], ["2023-12-17", "Wisesa Segara"],
+        ["2023-12-19", "Lebu Katiup Angin"], ["2023-12-17", "Wisesa Segara"],
         ["2023-12-22", "Tunggak Semi"], ["2023-12-21", "Satria Wibawa"],
-        ["2023-12-18", "Sumur Sinaba"], ["2023-12-25", "Bumi Kepetak"],
-        ["2024-01-01", "Satria Wirang"],
+        ["2023-12-18", "Sumur Sinaba"], ["2023-12-25", "Satria Wirang"],
+        ["2024-01-01", "Bumi Kapetak"],
       ],
       rakam: [
         ["2023-12-17", "Nuju Pati"], ["2023-12-20", "Kala Tinantang"],
@@ -70,15 +73,16 @@ describe("Pewacakan birth profiles", () => {
       const pawukon = getPawukon(birth);
       const result = calculatePewacakan(birth, birth);
       const { wuku, lintang, pewatekan } = result;
-      const { gedong, ...baseWuku } = wuku;
+      const { gedong, profile, ...baseWuku } = wuku;
       expect(baseWuku).toEqual(pawukon.wuku);
+      expect(profile).toEqual(WUKU_PROFILES_DATASET[WUKU_ORDER[pawukon.wuku.index]]);
       expect([wuku.dewa, wuku.kayu, wuku.burung, gedong.id, gedong.en, wuku.watak.id, wuku.watak.en].every(Boolean)).toBe(true);
       expect(result.uripTotal).toBe(pawukon.totalUrip);
       expect(result.uripSaptawara).toBe(pawukon.wewaran.saptawara.urip);
       expect(result.uripPancawara).toBe(pawukon.wewaran.pancawara.urip);
       expect(pewatekan).toEqual({ alit: pawukon.watekAlit, madya: pawukon.watekMadya });
       expect(lintang.key).toBe(`${pawukon.wewaran.saptawara.name.toUpperCase()}_${pawukon.wewaran.pancawara.name.toUpperCase()}`);
-      expect(lintang).toEqual(LINTANG_BY_WEWARAN[lintang.key]);
+      expect(lintang).toEqual({ ...LINTANG_BY_WEWARAN[lintang.key], profile: LINTANG_DATASET[lintang.key] });
       expect(lintang.summary.id && lintang.summary.en).toBeTruthy();
       keys.add(lintang.key);
       names.add(wuku.name);
@@ -99,9 +103,30 @@ describe("Pewacakan birth profiles", () => {
   test("covers all 210 Pawukon days with catalog entries", () => {
     expect(Object.keys(EKAJALARESI_CATALOG)).toHaveLength(28);
     expect(EKAJALARESI_210_TABLE).toHaveLength(210);
+    expect(new Set(EKAJALARESI_210_TABLE)).toEqual(new Set(Object.keys(EKAJALARESI_CATALOG)));
     for (const key of EKAJALARESI_210_TABLE) {
       expect(Object.hasOwn(EKAJALARESI_CATALOG, key)).toBe(true);
       expect(EKAJALARESI_CATALOG[key].description.id.trim()).not.toBe("");
+    }
+  });
+
+  test("covers all 30 Wuku reference profiles in Pawukon order", () => {
+    expect(new Set(WUKU_ORDER)).toEqual(new Set(Object.keys(WUKU_PROFILES_DATASET)));
+    expect(WUKU_ORDER).toHaveLength(30);
+    WUKU_ORDER.forEach((key, index) => expect(WUKU_PROFILES_DATASET[key]).toMatchObject({ key, index }));
+  });
+
+  test("has all 35 expanded Lintang profiles with their original descriptions", () => {
+    expect(Object.keys(LINTANG_DATASET)).toHaveLength(35);
+    expect(Object.keys(LINTANG_DATASET).sort()).toEqual(Object.keys(LINTANG_BY_WEWARAN).sort());
+    for (const { key, saptawara, pancawara, summary, strengths, challenges, relationshipStyle, careerTendencies } of Object.values(LINTANG_DATASET)) {
+      expect(key).toBe(`${saptawara}_${pancawara}`);
+      expect(summary.trim()).not.toBe("");
+      expect(relationshipStyle.trim()).not.toBe("");
+      for (const descriptions of [strengths, challenges, careerTendencies]) {
+        expect(descriptions.length).toBeGreaterThan(0);
+        expect(descriptions.every((description) => description.trim())).toBe(true);
+      }
     }
   });
 
@@ -131,7 +156,42 @@ describe("Pewacakan birth profiles", () => {
   });
 });
 
+describe("Calendar reference anchors from balinese-date-js-lib 0.4.3", () => {
+  test.each([
+    ["2024-01-09", "PANGELONG", 13, true, "Aras Tuding", "Sumur Sinaba", "Nuju Pati", "Depat", "Lembu", "Gajah", "Manuk", "JATI"],
+    ["2024-01-10", "PANGELONG", 15, false, "Aras Kembang", "Sumur Sinaba", "Demang Kandhuruwan", "Tangis", "Lintah", "Watu", "Manuk", "BHAWA"],
+    ["2024-01-11", "PENANGGAL", 1, false, "Laku Bumi", "Lebu Katiup Angin", "Mantri Sinaroja", "Salah Ukur", "Uler", "Watu", "Manuk", "WIJNANA"],
+    ["2024-01-25", "PENANGGAL", 15, false, "Laku Bintang", "Satria Wibawa", "Sanggar Waringin", "Sangka Tikel", "Uler", "Buta", "Buku", "WIJNANA"],
+    ["2024-01-26", "PANGELONG", 1, false, "Laku Surya", "Tunggak Semi", "Mantri Sinaroja", "Bubu Bolong", "Lembu", "Wong", "Buku", "WIJNANA"],
+  ] as const)("matches UTC noon on %s", (iso, phase, day, isNgunaratri, pararasan, pancasuda, rakam, lintang, alit, madya, ingkel, pratiti) => {
+    const birth = new Date(`${iso}T12:00:00Z`);
+    const pawukon = getPawukon(birth);
+    expect(getSaka(birth)).toMatchObject({ phase, day, isNgunaratri });
+    expect(pawukon).toMatchObject({ pararasan, pancasuda, rakam, lintang, watekAlit: alit, watekMadya: madya, ingkel });
+    expect(calculatePewacakan(birth, birth)).toMatchObject({
+      pararasan: { name: pararasan }, pancasuda: { name: pancasuda }, rakam: { name: rakam }, pewatekan: { alit, madya },
+    });
+    expect(getIngkelByWukuIndex(pawukon.wuku.index).name).toBe(ingkel);
+    expect(getPratitiForDate(birth).key).toBe(pratiti);
+  });
+
+  test.each([
+    ["2024-09-17", "BHAWA"],
+    ["2025-05-27", "WEDANA"],
+  ] as const)("handles Nguna Ratri at a phase boundary on %s", (iso, key) => {
+    const birth = new Date(`${iso}T12:00:00Z`);
+    expect(getSaka(birth).isNgunaratri).toBe(true);
+    expect(getPratitiForDate(birth).key).toBe(key);
+  });
+});
+
 describe("WITA birthday and Pal Sri Sedana", () => {
+  test("defines all age labels and score meanings", () => {
+    expect(PAL_SRI_SEDANA_BRACKETS).toHaveLength(18);
+    expect(PAL_SRI_SEDANA_BRACKETS[0].label).toBe("0–6 th");
+    expect(PAL_SRI_SEDANA_BRACKETS[17].label).toBe("103–108 th");
+    expect(Object.keys(PAL_SRI_SEDANA_SCORE_LEGEND)).toEqual(["0", "1", "2", "3", "4", "5", "6", "7", "8"]);
+  });
   test.each([
     ["2024-02-29", "2024-02-29", 0],
     ["2024-02-29", "2025-02-28", 0],
@@ -145,30 +205,40 @@ describe("WITA birthday and Pal Sri Sedana", () => {
     expect(reading(birth, reference).ageYears).toBe(age);
   });
 
-  test("advances an age bracket at WITA midnight on the sixth birthday", () => {
+  test("advances an age bracket at WITA midnight on the seventh birthday", () => {
     const birth = new Date("2019-08-11T16:00:00Z");
-    const before = calculatePewacakan(birth, new Date("2025-08-11T15:59:59.999Z"));
-    const after = calculatePewacakan(birth, new Date("2025-08-11T16:00:00Z"));
-    expect(before).toMatchObject({ birthDateISO: "2019-08-12", ageYears: 5, palSriSedana: { currentBracketIndex: 0 } });
-    expect(after).toMatchObject({ birthDateISO: "2019-08-12", ageYears: 6, palSriSedana: { currentBracketIndex: 1 } });
+    const before = calculatePewacakan(birth, new Date("2026-08-11T15:59:59.999Z"));
+    const after = calculatePewacakan(birth, new Date("2026-08-11T16:00:00Z"));
+    expect(before).toMatchObject({ birthDateISO: "2019-08-12", ageYears: 6, palSriSedana: { currentBracketIndex: 0 } });
+    expect(after).toMatchObject({ birthDateISO: "2019-08-12", ageYears: 7, palSriSedana: { currentBracketIndex: 1 } });
     expect(birth.toISOString()).toBe("2019-08-11T16:00:00.000Z");
   });
 
-  test("includes all 14 brackets and keeps the final bracket active after age 84", () => {
-    const { brackets, hasVerifiedData } = calculatePalSriSedana(15, 84);
-    expect(hasVerifiedData).toBe(false);
-    expect(brackets.map(({ label }) => label)).toEqual([
-      "0–6", "6–12", "12–18", "18–24", "24–30", "30–36", "36–42", "42–48",
-      "48–54", "54–60", "60–66", "66–72", "72–78", "78–84+",
+  test.each([7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] as const)(
+    "uses %i verified scores and wraps after the last full bracket",
+    (urip) => {
+      const scores = PAL_SRI_SEDANA_MATRIX[urip];
+      expect(scores).toHaveLength(urip);
+      expect(scores.every((score) => Number.isInteger(score) && score >= 0 && score <= 8)).toBe(true);
+      const last = calculatePalSriSedana(urip, urip * 6);
+      expect(last).toMatchObject({ currentBracketIndex: urip - 1, hasVerifiedData: true, isWrappedCycle: false });
+      expect(last.brackets.map(({ score }) => score)).toEqual(scores);
+      expect(last.brackets[urip - 1].label).toBe(`${urip * 6 - 5}–${urip * 6} th`);
+      expect(calculatePalSriSedana(urip, urip * 6 + 1)).toMatchObject({ currentBracketIndex: 0, isWrappedCycle: true });
+      expect(calculatePalSriSedana(urip, urip * 12 + 7)).toMatchObject({ currentBracketIndex: 1, isWrappedCycle: true });
+    },
+  );
+
+  test.each([
+    [6, 0, "0–6 th", 1],
+    [7, 1, "7–12 th", 0],
+    [30, 4, "25–30 th", 4],
+  ])("maps age %i to the expected Urip 14 bracket", (age, index, label, score) => {
+    const result = calculatePalSriSedana(14, age);
+    expect(result.currentBracketIndex).toBe(index);
+    expect(result.brackets.filter(({ isCurrentAge }) => isCurrentAge)).toEqual([
+      expect.objectContaining({ index, label, score }),
     ]);
-    expect(brackets.filter(({ isCurrentAge }) => isCurrentAge)).toEqual([
-      { index: 13, minAge: 78, maxAge: 84, label: "78–84+", score: null, level: "belum_terisi", isCurrentAge: true },
-    ]);
-    for (let i = 0; i < 14; i++) expect(calculatePalSriSedana(15, i * 6).currentBracketIndex).toBe(i);
-    expect(calculatePalSriSedana(15, 77).currentBracketIndex).toBe(12);
-    expect(calculatePalSriSedana(15, 102).currentBracketIndex).toBe(13);
-    expect(brackets.every(({ score, level }) => score === null && level === "belum_terisi")).toBe(true);
-    expect(Object.values(PAL_SRI_SEDANA_MATRIX)).toEqual(Array.from({ length: 12 }, () => Array<null>(14).fill(null)));
   });
 
   test("rejects invalid timestamps, later births and invalid bracket ages", () => {
@@ -201,5 +271,13 @@ describe("Petemon", () => {
       combinedUrip: 28,
     });
     expect(() => calculatePetemon(a, new Date(NaN))).toThrow(RangeError);
+    expect(() => calculatePetemon(new Date(NaN), b)).toThrow(RangeError);
+  });
+
+  test("counts both people when they share the same civil birth date", () => {
+    const birth = date("2024-02-28");
+    const result = calculatePetemon(birth, birth);
+    expect(result.personA).toEqual(result.personB);
+    expect(result).toMatchObject({ combinedUrip: 30, cycleMod4: { index: 2, name: "Dana" } });
   });
 });

@@ -14,7 +14,7 @@
    * **35 Lintang** & **Pararasan (`uripTotal % 10`)**: Deterministic and fully specified in Section 3.
    * **Pancasuda (`% 7`) & Rakam (`% 6`)**: Keep *Urip* weight tables isolated in `pewacakan.datasets.ts` so they can be verified against anchor dates in unit tests.
    * **Ekajalaresi**: **NEVER** compute via `pawukonDay % 28`. Use the verified 210-day lookup array (`0 = Redite Paing Sinta` .. `209 = Saniscara Umanis Watugunung`).
-   * **Pal Sri Sedana**: **NEVER** invent or randomize missing scores. If any cell in the 12×14 matrix is `null`, render a graceful fallback/placeholder state in the chart UI until verified reference numbers are populated.
+   * **Pal Sri Sedana**: **NEVER** invent or randomize missing scores. Use the verified triangular matrix and retain a graceful fallback for unverified data.
 4. **Cultural Literacy Disclaimer:** Display a subtle, respectful banner noting that *Pewacakan* is presented for Balinese cultural heritage and personal reflection, not absolute fortune-telling.
 5. **Verification Gate:** Run `npm run typecheck && npm run test && npm run build` after every major step.
 
@@ -34,7 +34,7 @@
 | Themes and primitives | `design/wariga-system.pen`, `design/wariga-tokens.css`, and `src/app/globals.css` define the Rahina/Wengi palette and layout scales. The root layout imports `globals.css`, which loads the three fonts from Fontsource. Preferences live in `src/components/layout/preferences.ts` and `src/components/layout/initialize-preferences.ts`, with controls in `ThemeToggle.tsx` and `LangToggle.tsx` in that directory. Reuse `Button.tsx`, `Card.tsx`, `DatePicker.tsx`, `Input.tsx`, `Badge.tsx`, `MetadataChip.tsx`, and `Tabs.tsx` under `src/components/ui/`. |
 | Tests | Calendar and engine baselines are `src/tests/pawukon.test.ts`, `src/tests/saka.test.ts`, `src/tests/otonan.test.ts`, and `src/tests/dewasa.test.ts`. Otonan integration is covered by `src/tests/otonan-tools.test.tsx`, with primitive tests in `src/tests/ui-primitives.test.tsx` and browser coverage in `src/tests/release.e2e.ts`. |
 
-Existing classification tables contain spelling and ordering differences from Section 3. Keep the Pawukon engine unchanged and validate the Pewacakan-specific mappings against the plan's reference anchors.
+The Pawukon engine supplies WITA civil dates, cycle positions, and standard Urip. Section 3 records the reference classification order. The expanded Indonesian profile text is preserved alongside the existing bilingual display fields.
 
 ```text
 src/
@@ -53,6 +53,9 @@ src/
 ├── lib/
 │   └── wariga/
 │       ├── ekajalaresi-210.generated.ts  # Verified Ekajalaresi lookup and name map
+│       ├── wuku-profiles.dataset.ts      # 30 indexed Wuku profiles
+│       ├── pewacakan-elements.dataset.ts # Pengider-Ider, Ingkel, Watek, Sasih, Pratiti
+│       ├── lintang-profiles.dataset.ts  # 35 keyed Palalintangan profiles
 │       ├── pewacakan.types.ts            # NEW: Strict TypeScript interfaces for Pewacakan & Petemon
 │       ├── pewacakan.datasets.ts         # NEW: 35 Lintang, Pararasan, Pancasuda, Rakam, Ekajalaresi, Pal Sri Sedana
 │       └── pewacakan.engine.ts           # NEW: Pure deterministic functions (`calculatePewacakan`, `calculatePetemon`)
@@ -103,10 +106,10 @@ export interface WarigaAttributeEntry {
 }
 
 export interface PalSriSedanaBracket {
-  index: number;          // 0..13
-  minAge: number;         // 0, 6, 12, ...
+  index: number;          // 0..17, limited by Urip
+  minAge: number;         // 0, 7, 13, ...
   maxAge: number;         // 6, 12, 18, ...
-  label: string;          // "0–6", "6–12", ...
+  label: string;          // "0–6 th", "7–12 th", ...
   score: number | null;   // 0..8 (null if unpopulated)
   level: 'sangat_rendah' | 'rendah' | 'sedang' | 'baik' | 'sangat_baik' | 'belum_terisi';
   isCurrentAge: boolean;
@@ -129,6 +132,7 @@ export interface PewacakanResult {
   palSriSedana: {
     uripTotal: UripTotal;
     currentBracketIndex: number;
+    isWrappedCycle: boolean;
     hasVerifiedData: boolean;
     brackets: PalSriSedanaBracket[];
   };
@@ -162,10 +166,10 @@ export interface PetemonResult {
 
 ### 3.3 Pararasan (`uripTotal % 10`)
 * `0`: Laku Pandita Sakti | `1`: Aras Tuding | `2`: Aras Kembang | `3`: Laku Bintang | `4`: Laku Bulan
-* `5`: Laku Surya | `6`: Laku Air | `7`: Laku Bumi | `8`: Laku Geni | `9`: Laku Angin
+* `5`: Laku Surya | `6`: Laku Air | `7`: Laku Bumi | `8`: Laku Api | `9`: Laku Angin
 
 ### 3.4 Pancasuda (`% 7`) & Rakam (`% 6`)
-* **Pancasuda (`% 7`):** `1` Wisesa Segara, `2` Tunggak Semi, `3` Satria Wibawa, `4` Sumur Sinaba, `5` Bumi Kepetak, `6` Satria Wirang, `0` Lebu Katiub Angin.
+* **Pancasuda (`% 7`):** `1` Wisesa Segara, `2` Tunggak Semi, `3` Satria Wibawa, `4` Sumur Sinaba, `5` Satria Wirang, `6` Bumi Kapetak, `0` Lebu Katiup Angin.
 * **Rakam (`% 6`):** `1` Kala Tinantang, `2` Demang Kandhuruwan, `3` Sanggar Waringin, `4` Mantri Sinaroja, `5` Macan Katawan, `0` Nuju Pati.
 * *Verification Note:* Isolate Saptawara Kerta weights (`REDITE: 6, SOMA: 4, ANGGARA: 3, BUDA: 6, WRASPATI: 5, SUKRA: 7, SANISCARA: 8`) in `pewacakan.datasets.ts` and validate against 5 concrete anchor dates from the primary Balinese Calendar reference.
 
@@ -181,9 +185,10 @@ export interface PetemonResult {
 | 209 | 2024-07-13 | Saniscara Umanis Watugunung (Saraswati) | Manggih Suka |
 
 ### 3.6 Pal Sri Sedana (6-Year Life-Cycle Matrix)
-* 14 brackets: `0–6`, `6–12`, `12–18`, ..., `78–84` years.
-* Current age bracket: `Math.floor(ageYears / 6) % 14`.
-* Matrix shape: `Record<UripTotal, readonly (number | null)[]>` (12 rows × 14 columns, scores `0..8`).
+* Up to 18 brackets: `0–6 th`, `7–12 th`, `13–18 th`, ..., `103–108 th`.
+* Current age bracket: `(ageYears <= 6 ? 0 : Math.floor((ageYears - 1) / 6)) % scores.length`.
+* The verified matrix has one row per Urip from 7 through 18. Each row contains as many integer scores as its Urip, with values from 0 through 8.
+* `isWrappedCycle` becomes true after age `uripTotal * 6`. For Urip 14, age 30 selects index 4 and score 4, age 84 selects index 13, and age 85 returns to index 0. The existing chart reads the bilingual `PAL_SRI_SEDANA_SCORE_LEGEND` for scores 0 through 8.
 
 ### 3.7 Petemon (Two-Date Compatibility)
 * Compute `combinedUrip = personA.uripTotal + personB.uripTotal`.
@@ -199,18 +204,18 @@ export interface PetemonResult {
   2. **Tab Switcher:** `Pewacakan Kelahiran` (default) | `Petemon (Kecocokan)`.
   3. **Wuku & Lintang Hero Cards:** 2-column grid (1-column on mobile) displaying *Wuku* mythology (*Dewa, Kayu, Burung, Watak*) and *Lintang* character summary.
   4. **Classical Wariga Attributes Grid:** Compact cards/badges for *Pararasan*, *Pancasuda*, *Rakam*, *Ekajalaresi*, *Pewatekan Alit*, and *Pewatekan Madya* with tone indicators.
-  5. **Pal Sri Sedana Interactive Chart:** Lightweight responsive SVG bar/area chart (14 age brackets, Y-axis `0–8`) highlighting `isCurrentAge` in `--accent-gold`, with hover/tap readout and graceful fallback banner if matrix values are `null`.
+  5. **Pal Sri Sedana Interactive Chart:** Responsive SVG bar chart (7–18 age brackets, Y-axis `0–8`) highlighting `isCurrentAge` in `--accent-gold`, with a bilingual score readout on hover, focus, or tap.
   6. **Actions & Disclaimer:** "Copy Summary" button + subtle cultural literacy disclaimer footer.
 
 ### Step 8.1 canvas handoff
 
-The **Screens** page in `design/wariga-system.pen` has the `08_Pewacakan` desktop (1440 × 900) and mobile (390 × 844) frames in Rahina and Wengi. Each has a birth reading and a Petemon state. The mobile `_Chart` frames show the continuation of the same vertically scrolling page above the fixed navigation. The chart templates show the 0–8 score axis and the current-age band in gold. Use verified scores for the bars and show the bracket and score on focus, hover, or tap. On narrow screens, keep the active bracket in view and expose all 14 brackets through horizontal scrolling when the verified chart renders. The fallback shows all 14 brackets in two rows on mobile, preserves the current-age marker, and omits the plot. Values in the birth and Petemon frames are illustrative design fixtures.
+The **Screens** page in `design/wariga-system.pen` has the `08_Pewacakan` desktop (1440 × 900) and mobile (390 × 844) frames in Rahina and Wengi. Each has a birth reading and a Petemon state. The mobile `_Chart` frames show the continuation of the same vertically scrolling page above the fixed navigation. The chart templates show the 0–8 score axis and the current-age band in gold. Use verified scores for the bars and show the bracket and score on focus, hover, or tap. When the chart exceeds its available width, keep the active bracket in view and make the full cycle accessible through horizontal scrolling. Values in the birth and Petemon frames are illustrative design fixtures.
 
 ---
 
-## 5. Step-by-Step AI Agent Execution Prompts
+## 5. Existing Two-Tab Release
 
-Execute these 4 prompts sequentially on branch `feat/pewacakan` (1 prompt per fresh context, committing after each Verification Gate).
+These steps record the original two-tab implementation and its release checks.
 
 ### Step 1 — Codebase Audit & `pen.dev` Design
 > "Read `AGENTS.md`, `PLAN.md`, and `PEWACAKAN_PLAN.md`. Inspect the existing `src/lib/wariga/` engine, `Otonan` state/storage, `Navbar`, and `globals.css`. Using `pen.dev`, design Desktop (1440×900) and Mobile (390×844) frames for `/pewacakan` in both *Rahina* and *Wengi* themes matching Section 4 of `PEWACAKAN_PLAN.md`. Do NOT write application code yet. Report inspected paths and designed frames."
@@ -223,3 +228,45 @@ Execute these 4 prompts sequentially on branch `feat/pewacakan` (1 prompt per fr
 
 ### Step 4 — Final QA & Regression Audit
 > "Read `AGENTS.md` and `PEWACAKAN_PLAN.md`. Audit `/pewacakan` across `390px`, `768px`, and `1440px` in both *Rahina* (Light) and *Wengi* (Dark) modes and `ID`/`EN` languages. Verify zero regressions in `/`, `/calendar`, `/rainan`, `/dewasa-ayu`, `/otonan`, and `/pustaka`. Run `npm run typecheck && npm run test && npm run build` and report exact outputs."
+
+- [x] Compare the populated birth and Petemon views with the pen.dev frame structure and exported tokens. Check both themes and languages at 390, 768, and 1440 pixels for contrast, label fit, and horizontal overflow.
+- [x] Check Lintang, Pararasan, Pancasuda, and Rakam on sample dates. The 24 May 2026 sample yields Kala Sungsang, Laku Pandita Sakti, Sumur Sinaba, and Macan Katawan. [Kalender Bali Digital](https://m.kalenderbali.org/?bl=5&tg=24&th=2026), [Wariga Bali](https://warigabali.com/tanggal/2026-05-24).
+- [x] Verify Pal Sri Sedana's WITA birthday boundaries, Urip-specific cycle wrap, and live score readouts.
+- [x] Verify Petemon's four outcomes, invalid inputs, and identical dates. Two instances of 28 February 2024 produce 30 Urip and Dana.
+- [x] Document Pewacakan and the release checks in `README.md`.
+- [x] Verify the Dashboard, Kalender Bali, Rainan, Dewasa Ayu, Otonan, and Pustaka regression flows. The browser checks recorded zero console errors or warnings, including hydration warnings.
+- [x] Pass the final verification gate. Strict typecheck, ESLint, and the clean production build exited 0. Vitest passed 108 tests across 11 files. Playwright passed 29 tests against the production build.
+
+## 6. Pre-Tahap A Reference Baseline
+
+| Dataset | Verified structure and integration |
+| --- | --- |
+| `ekajalaresi-210.generated.ts` | All 210 Pawukon positions resolve through the 28-entry typed catalog. See the cycle anchors in Section 3.5. |
+| `wuku-profiles.dataset.ts` | All 30 profiles follow Pawukon order. The existing bilingual reading exposes the Indonesian reference under `wuku.profile`. |
+| `lintang-profiles.dataset.ts` | All 35 Saptawara–Pancawara keys carry strengths, challenges, relationship style, and career tendencies. `lintang.profile` provides these fields while `LintangEntry` retains its existing name and bilingual summary. |
+| `pewacakan-elements.dataset.ts` | Provides Pengider-Ider, Ingkel, Watek Alit/Madya, Sasih profiles, and Pratiti. Pewacakan uses its Watek helpers. `getPratitiForDate` uses the supported WITA Saka chronology. |
+
+The temporary `balinese-date-js-lib` 0.4.3 audit used UTC noon dates. It checked the entire Pawukon cycle for Ekajalaresi, Lintang classification, Pancasuda, Rakam, Pararasan, both Watek, and Ingkel, and compared Pratiti indices daily from 2000-01-06 through 2030-12-31. Lintang display spellings and Pratiti transliterations retain their existing catalog forms. Reference data and test fixtures remain local after removal of the package and script.
+
+Watek Madya uses remainder order Wong, Gajah, Watu, Buta, Suku. Pratiti steps backward from the base Sasih using separate Penanggal and Pangelong rules. On Nguna Ratri it uses the second tithi and accounts for a change of base Sasih after a doubled Tilem. Permanent fixtures cover 2024-01-09 (Nguna Ratri), 2024-01-10 (Tilem), 2024-01-11 (Penanggal 1), 2024-01-25 (Purnama), and 2024-01-26 (Pangelong 1).
+
+## 7. Upcoming Tahap A and Tahap B
+
+### Tahap A — Eight-layer engine
+
+Extend the pure WITA engine in eight layers. Preserve existing result fields throughout the upgrade.
+
+1. Birth date, Pawukon and Saka context, Wewaran, and Urip.
+2. Wuku and expanded Lintang profiles.
+3. Pararasan, Pancasuda, Rakam, and Ekajalaresi.
+4. Pengider-Ider, Ingkel, Watek Alit, and Watek Madya.
+5. Sasih birth profile and Pratiti.
+6. Pal Sri Sedana scores and active cycle.
+7. Special birth-day flags derived from verified calendar markers, with independent flags when observances coincide.
+8. Kanda Pat readings backed by a documented source.
+
+Extend Petemon from the existing Sri–Dana–Lara–Pati cycle to multiple independently sourced methods. Report the input weights, arithmetic, and outcome for each method. Require a source and anchor tests for additional Petemon methods, special birth interpretations, and Kanda Pat before implementing those rules. Preserve Pawukon-only readings for births before the supported Saka era. Run typecheck, Vitest, ESLint, and the production build before starting Tahap B.
+
+### Tahap B — Five-tab Pewacakan
+
+Design and inspect the five tabs in `design/wariga-system.pen` before implementation. The proposed tabs are Profil Kelahiran, Unsur Wariga, Pal Sri Sedana, Petemon, and Kanda Pat. Keep the shared birth-date picker and Otonan profile integration available across tabs. Verify keyboard navigation, Rahina and Wengi, Indonesian and English, and responsive layouts at 390, 768, and 1440 pixels. Run the full verification gate and production browser checks.

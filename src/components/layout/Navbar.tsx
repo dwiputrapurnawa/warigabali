@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, BookOpen, Cake, CalendarDays, Sparkles } from "lucide-react";
+import { Bell, BookOpen, Cake, CalendarDays, Compass, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LangToggle } from "./LangToggle";
@@ -12,6 +12,7 @@ const links = [
   { href: "/rainan", id: "Rainan", en: "Rainan", icon: Bell },
   { href: "/dewasa-ayu", id: "Dewasa", en: "Dewasa", icon: Sparkles },
   { href: "/otonan", id: "Otonan", en: "Otonan", icon: Cake },
+  { href: "/pewacakan", id: "Pewacakan", en: "Pewacakan", icon: Compass },
   { href: "/pustaka", id: "Pustaka", en: "Pustaka", icon: BookOpen },
 ];
 
@@ -62,4 +63,3 @@ function NavigationLinks({ mobile = false }: { mobile?: boolean }) {
 export function MobileNavigation() {
   return <NavigationLinks mobile />;
 }
-

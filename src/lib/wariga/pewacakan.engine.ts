@@ -1,6 +1,9 @@
 import { dayNumberToISO, getPawukon, witaDayNumber } from "./pawukon";
+import { LINTANG_DATASET } from "./lintang-profiles.dataset";
+import { getWatekAlitByUrip, getWatekMadyaByUrip } from "./pewacakan-elements.dataset";
+import { getWukuProfileByIndex } from "./wuku-profiles.dataset";
 import {
-  EKAJALARESI_210_TABLE, EKAJALARESI_CATALOG, LINTANG_BY_WEWARAN, PAL_SRI_SEDANA_BRACKET_COUNT,
+  EKAJALARESI_210_TABLE, EKAJALARESI_CATALOG, LINTANG_BY_WEWARAN, PAL_SRI_SEDANA_BRACKETS,
   PAL_SRI_SEDANA_MATRIX, PANCASUDA, PANCASUDA_SAPTAWARA_WEIGHTS, PANCAWARA_KEYS, PARARASAN,
   PETEMON_CYCLE, RAKAM, RAKAM_PANCAWARA_WEIGHTS, RAKAM_SAPTAWARA_WEIGHTS, SAPTAWARA_KEYS,
   WUKU_GEDONG_BY_NAME,
@@ -37,27 +40,21 @@ export function calculatePalSriSedana(uripTotal: UripTotal, ageYears: number): P
     throw new RangeError("Age must be a non-negative whole number of years");
   }
 
-  const lastBracketIndex = PAL_SRI_SEDANA_BRACKET_COUNT - 1;
-  const currentBracketIndex = Math.min(Math.floor(ageYears / 6), lastBracketIndex);
-  const row = PAL_SRI_SEDANA_MATRIX[uripTotal];
-  const brackets = Array.from({ length: PAL_SRI_SEDANA_BRACKET_COUNT }, (_, index): PalSriSedanaBracket => {
-    const score = row[index] ?? null;
-    const minAge = index * 6;
-    const maxAge = minAge + 6;
-    return {
-      index, minAge, maxAge, score,
-      label: `${minAge}–${maxAge}${index === lastBracketIndex ? "+" : ""}`,
-      level: score === null ? "belum_terisi" : scoreLevels[Math.floor(score / 2)],
-      isCurrentAge: index === currentBracketIndex,
-    };
-  });
+  const scores = PAL_SRI_SEDANA_MATRIX[uripTotal];
+  const ageBracketIndex = ageYears <= 6 ? 0 : Math.floor((ageYears - 1) / 6);
+  const currentBracketIndex = ageBracketIndex % scores.length;
+  const brackets = scores.map((score, index): PalSriSedanaBracket => ({
+    ...PAL_SRI_SEDANA_BRACKETS[index],
+    score,
+    level: scoreLevels[Math.floor(score / 2)],
+    isCurrentAge: index === currentBracketIndex,
+  }));
 
   return {
     uripTotal,
     currentBracketIndex,
-    hasVerifiedData: Object.values(PAL_SRI_SEDANA_MATRIX).every((scores) =>
-      scores.length === PAL_SRI_SEDANA_BRACKET_COUNT &&
-      Array.from(scores).every((score) => score !== null && score !== undefined)),
+    isWrappedCycle: ageYears > uripTotal * 6,
+    hasVerifiedData: scores.length === uripTotal,
     brackets,
   };
 }
@@ -74,6 +71,7 @@ export function calculatePewacakan(birthDate: Date, referenceDate: Date): Pewaca
   const pancasudaIndex = (PANCASUDA_SAPTAWARA_WEIGHTS[saptawara.index] + pancawara.urip) % 7;
   const rakamIndex = (RAKAM_SAPTAWARA_WEIGHTS[saptawara.index] + RAKAM_PANCAWARA_WEIGHTS[pancawara.index]) % 6;
   const ekajalaresiKey = EKAJALARESI_210_TABLE[pawukon.pawukonDay];
+  const profile = LINTANG_DATASET[lintang.key];
   return {
     birthDateISO: pawukon.dateISO,
     ageYears,
@@ -83,13 +81,22 @@ export function calculatePewacakan(birthDate: Date, referenceDate: Date): Pewaca
     uripSaptawara: saptawara.urip,
     uripPancawara: pancawara.urip,
     uripTotal: urip,
-    wuku: { ...pawukon.wuku, gedong: { ...gedong } },
-    lintang: { ...lintang, summary: { ...lintang.summary } },
+    wuku: { ...pawukon.wuku, gedong: { ...gedong }, profile: { ...getWukuProfileByIndex(pawukon.wuku.index) } },
+    lintang: {
+      ...lintang,
+      summary: { ...lintang.summary },
+      profile: {
+        ...profile,
+        strengths: [...profile.strengths],
+        challenges: [...profile.challenges],
+        careerTendencies: [...profile.careerTendencies],
+      },
+    },
     pararasan: copyAttribute(PARARASAN[urip % 10]),
     pancasuda: copyAttribute(PANCASUDA[pancasudaIndex]),
     rakam: copyAttribute(RAKAM[rakamIndex]),
     ekajalaresi: ekajalaresiKey ? copyAttribute(EKAJALARESI_CATALOG[ekajalaresiKey]) : null,
-    pewatekan: { alit: pawukon.watekAlit, madya: pawukon.watekMadya },
+    pewatekan: { alit: getWatekAlitByUrip(urip).name, madya: getWatekMadyaByUrip(urip).name },
     palSriSedana: calculatePalSriSedana(urip, ageYears),
   };
 }

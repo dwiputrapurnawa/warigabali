@@ -78,6 +78,60 @@ for (const viewport of viewports) {
   }
 }
 
+for (const viewport of viewports) {
+  for (const theme of ["rahina", "wengi"]) {
+    test(`${viewport.width}px Pewacakan · ${theme} · ID and EN`, async ({ page }, testInfo) => {
+      const problems = browserProblems(page);
+      await page.setViewportSize(viewport);
+      await page.clock.setFixedTime(new Date("2026-02-27T16:00:00Z"));
+      await page.addInitScript((value) => localStorage.setItem("wariga.theme", value), theme);
+      expect((await page.goto("/pewacakan"))?.status()).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+
+      for (const lang of ["id", "en"]) {
+        const t = (id: string, en: string) => lang === "id" ? id : en;
+        if (lang === "en") await page.getByRole("button", { name: /Ganti bahasa ke Inggris/ }).click();
+        await expect(page.locator("html")).toHaveAttribute("lang", lang);
+        await page.getByRole("tab", { name: t("Pewacakan Kelahiran", "Birth reading") }).click();
+        await page.getByLabel(t("Tanggal lahir", "Birth date")).fill("2024-03-16");
+        await page.getByRole("button", { name: t("Hitung", "Calculate"), exact: true }).click();
+        const chart = page.getByRole("group", { name: t("Skor menurut rentang usia", "Scores by age bracket") });
+        const brackets = chart.getByRole("button");
+        await expect(brackets).toHaveCount(18);
+        await expect(chart.locator("[aria-current]")).toContainText("0–6");
+        await expect(page.getByText(t("Skor belum tersedia", "Scores unavailable"))).toHaveCount(0);
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+        expect(await brackets.evaluateAll((items) => items.every((item) => {
+          const text = item.querySelector("span")!.getBoundingClientRect();
+          const cell = item.getBoundingClientRect();
+          return text.left >= cell.left && text.right <= cell.right;
+        }))).toBe(true);
+        await brackets.last().click();
+        await expect(page.getByRole("status").filter({ hasText: "103–108" })).toContainText(t("Skor 0/8", "Score 0/8"));
+        await page.screenshot({ path: testInfo.outputPath(`${lang}-birth.png`), fullPage: true, animations: "disabled" });
+        expect.soft(await accessibilityProblems(page), `${lang} birth reading`).toEqual([]);
+
+        await page.getByLabel(t("Tanggal lahir", "Birth date")).fill("2024-02-27");
+        await page.getByRole("button", { name: t("Hitung", "Calculate"), exact: true }).click();
+        await expect(brackets).toHaveCount(7);
+        await expect(page.getByRole("status").filter({ hasText: "0–6" })).toContainText(t("Sedang", "Moderate"));
+
+        await page.getByRole("tab", { name: /Petemon/ }).click();
+        await page.getByLabel(t("Orang pertama", "First person")).fill("2024-02-28");
+        await page.getByLabel(t("Orang kedua", "Second person")).fill("2024-02-28");
+        await page.getByRole("button", { name: t("Hitung Petemon", "Calculate Petemon") }).click();
+        await expect(page.getByText("Dana", { exact: true })).toBeVisible();
+        await expect(page.getByText(/15 \+ 15 = 30/)).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+        await page.screenshot({ path: testInfo.outputPath(`${lang}-petemon.png`), fullPage: true, animations: "disabled" });
+        expect.soft(await accessibilityProblems(page), `${lang} Petemon`).toEqual([]);
+      }
+      expect(problems).toEqual([]);
+    });
+  }
+}
+
 test("Calendar and Rainan agree on Galungan and the drawer restores keyboard focus", async ({ page }) => {
   const problems = browserProblems(page);
   await page.goto("/rainan");
