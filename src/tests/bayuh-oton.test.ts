@@ -38,7 +38,7 @@ describe("Bayuh Oton levels", () => {
     const result = evaluateBayuhOton({ ...input, flags: { ...flags, [flag]: true } });
     expect(result.level).toBe("BAYUH_KHUSUS");
     expect(result.triggers[0].tier).toBe(2);
-    expect(result.upakaraOutline).toHaveLength(3);
+    expect(result.upakaraOutline).toHaveLength(flag === "isPurnama" ? 4 : 3);
   });
 
   test.each(["ekajalaresi", "rakam", "pancasuda"] as const)("uses Bayuh Penyeimbang for waspada %s", (attribute) => {
@@ -110,3 +110,22 @@ test("finds Banyu Pinaruh after Saraswati through the calendar adapter", () => {
     kind: "BANYU_PINARUH", isoDate: "2024-07-14", daysFromReference: 1,
   });
 });
+
+test.each(Object.values(WUKU_PROFILES_DATASET))("Kala Gra follows $key", (wuku) => {
+  const result = evaluateBayuhOton({ ...input, wuku, flags: { ...flags, isPurnama: true } })
+  expect(result.penekGempel).toBe(wuku.urip)
+  expect(result.triggers.filter(t => t.title === "Sesayut Kala Gra")).toHaveLength(1)
+  expect(result.upakaraOutline.find(item => item.id === "kala_gra")?.role).toContain(wuku.urip + " penek gempel")
+})
+
+test("Melik raises the minimum and respects Sapuh Leger", () => {
+  const contextOptions = { isKelahiranMelik: true }
+  const regular = evaluateBayuhOton(input)
+  expect(regular.penekGempel).toBeNull()
+  expect(regular.melikOutline).toHaveLength(0)
+  const melik = evaluateBayuhOton({ ...input, contextOptions })
+  expect(melik.level).toBe("BAYUH_KHUSUS")
+  expect(melik.melikOutline).toHaveLength(8)
+  expect(evaluateBayuhOton({ ...input, contextOptions, wuku: WUKU_PROFILES_DATASET.WAYANG,
+    flags: { ...flags, isWukuWayang: true } }).level).toBe("SAPUH_LEGER")
+})

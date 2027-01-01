@@ -1,3 +1,4 @@
+import { getPawukon } from './pawukon'
 import {
   PENGIDER_IDER_PANCAWARA,
   type PengiderIderEntry,
@@ -51,10 +52,15 @@ export interface PetemonPersonInput {
 }
 
 export interface PetemonPersonSummary extends PetemonPersonInput {
+  sadwara: string
+  uripSadwara: number
+  totalTriPremana: number
   pengiderIder: PengiderIderEntry;
 }
 
 export interface PetemonResult {
+  triPremana: ReturnType<typeof calculateTriPremana>
+  fiveYearCycle: ReturnType<typeof calculateFiveYearCycle>
   personA: PetemonPersonSummary;
   personB: PetemonPersonSummary;
   /** Rentang pasti: 14 (7 + 7) hingga 36 (18 + 18) */
@@ -346,6 +352,8 @@ export function evaluatePetemon(
   personA: PetemonPersonInput,
   personB: PetemonPersonInput
 ): PetemonResult {
+  const a = withSadwara(personA)
+  const b = withSadwara(personB)
   const pengiderA = PENGIDER_IDER_PANCAWARA[personA.pancawara];
   const pengiderB = PENGIDER_IDER_PANCAWARA[personB.pancawara];
 
@@ -369,8 +377,10 @@ export function evaluatePetemon(
   ]);
 
   return {
-    personA: { ...personA, pengiderIder: pengiderA },
-    personB: { ...personB, pengiderIder: pengiderB },
+    triPremana: calculateTriPremana(a.totalTriPremana + b.totalTriPremana),
+    fiveYearCycle: calculateFiveYearCycle(combinedUrip),
+    personA: { ...a, pengiderIder: pengiderA },
+    personB: { ...b, pengiderIder: pengiderB },
     combinedUrip,
     bagi4: {
       divisor: 4,
@@ -390,4 +400,138 @@ export function evaluatePetemon(
     overall,
     disclaimer: PETEMON_CULTURAL_DISCLAIMER,
   };
+}
+export const TRI_PREMANA = [
+  {
+    name: "Temu Sogo",
+    tone: "waspada",
+    meaning: "Tantangan kecukupan sandang pangan",
+    pengelukatan: "Matahari terbit di halaman, 10 mata air, Sasayut Abang"
+  },
+  {
+    name: "Durbala",
+    tone: "waspada",
+    meaning: "Ujian materi & keharmonisan relasi",
+    pengelukatan: "Tengah sawah, 3 mata air, Sasayut Ireng"
+  },
+  {
+    name: "Tigama",
+    tone: "waspada",
+    meaning: "Rentan perselisihan berulang",
+    pengelukatan: "Halaman rumah, 4 mata air, Sasayut Petak"
+  },
+  {
+    name: "Tukaran",
+    tone: "waspada",
+    meaning: "Sering berbeda pendapat / cekcok",
+    pengelukatan: "Sanggah/Merajan menghadap Timur, sarana melukat lengkap"
+  },
+  {
+    name: "Rahayu",
+    tone: "positif",
+    meaning: "Berbahagia & tenteram",
+    pengelukatan: "Jalan besar, 5 mata air, Sasayut Merah"
+  },
+  {
+    name: "Ala Dahat",
+    tone: "waspada",
+    meaning: "Ujian kesehatan & ketenangan batin",
+    pengelukatan: "Halaman rumah menghadap Timur Laut, 6 mata air, Sasayut Biru"
+  },
+  {
+    name: "Werdhi",
+    tone: "positif",
+    meaning: "Keturunan berbakti & harmonis",
+    pengelukatan: "Halaman rumah menghadap Barat, 7 mata air, Sasayut Nagasari"
+  },
+  {
+    name: "Ala",
+    tone: "waspada",
+    meaning: "Pengingat kewaspadaan & keselamatan",
+    pengelukatan: "Halaman rumah menghadap Barat Daya, 8 mata air, Sasayut Petak"
+  },
+  {
+    name: "Nemu Lara",
+    tone: "waspada",
+    meaning: "Rangkaian ujian kesabaran & musibah",
+    pengelukatan: "Halaman rumah menghadap Selatan, 9 mata air, Sasayut Bang"
+  },
+  {
+    name: "Temudasa",
+    tone: "positif",
+    meaning: "Suka, bahagia, dan disegani",
+    pengelukatan: "Jalan besar, 5 mata air, Sasayut Bang"
+  },
+  {
+    name: "Dahat Werdhi",
+    tone: "positif",
+    meaning: "Sangat bahagia & berkembang",
+    pengelukatan: "Halaman rumah, 8 mata air, Sasayut Bang"
+  },
+  {
+    name: "Rahayu",
+    tone: "positif",
+    meaning: "Kesetiaan & keharmonisan pasangan",
+    pengelukatan: "Sasayut Biru (ayam brumbun)"
+  },
+  {
+    name: "Laba",
+    tone: "positif",
+    meaning: "Potensi kemajuan & kemakmuran cepat",
+    pengelukatan: "Halaman rumah, 3 mata air, Sasayut Putih"
+  },
+  {
+    name: "Ala Dahat",
+    tone: "waspada",
+    meaning: "Tantangan relasi dengan keluarga besar",
+    pengelukatan: "Halaman rumah, 10 mata air, Sasayut Nagasari"
+  },
+  {
+    name: "Ala-Ayu",
+    tone: "netral",
+    meaning: "Ujian di awal, berangsur bahagia",
+    pengelukatan: "Jalan besar, 5 mata air, Sasayut Bang"
+  },
+  {
+    name: "Kurang Pangan",
+    tone: "waspada",
+    meaning: "Perlu kerja keras & disiplin rezeki",
+    pengelukatan: "Jalan besar, 6 mata air, Sasayut Biru"
+  }
+] as const
+
+export function calculateTriPremana(combinedTriPremana: number) {
+  if (!Number.isSafeInteger(combinedTriPremana) || combinedTriPremana < 1) throw new RangeError("Invalid Tri Premana")
+  const sisa16 = ((combinedTriPremana - 1) % 16) + 1
+  return { combinedTriPremana, sisa16, ...TRI_PREMANA[sisa16 - 1] }
+}
+
+// TODO: Clarify Lungguh (5) in the manuscript. Modulo 5 yields Sama for zero.
+const periods = [
+  ["Sama", "positif", "Kecukupan dan kesejahteraan"],
+  ["Sri", "positif", "Kesejahteraan dan kebahagiaan"],
+  ["Gedong", "positif", "Kecukupan sandang pangan"],
+  ["Pete", "waspada", "Ruang untuk bersabar saat berbeda pendapat"],
+  ["Pati", "waspada", "Masa untuk berhati-hati dan menjaga keselarasan"],
+] as const
+
+export function calculateFiveYearCycle(total: number) {
+  if (!Number.isSafeInteger(total) || total < 0) throw new RangeError("Invalid Urip")
+  const timeline = []
+  let current = total
+  for (let start = 0; start < 40 && current >= 5; start += 5) {
+    const quotient = Math.floor(current / 5)
+    const remainder = current % 5
+    const next = current - quotient
+    const [name, tone, meaning] = periods[remainder]
+    timeline.push({ start, end: start + 5, current, quotient, remainder, next, name, tone, meaning })
+    current = next
+  }
+  return timeline
+}
+
+function withSadwara(person: PetemonPersonInput) {
+  const { sadwara } = getPawukon(new Date(person.birthDateISO + "T12:00:00Z")).wewaran
+  return { ...person, sadwara: sadwara.name.toUpperCase(), uripSadwara: sadwara.urip,
+    totalTriPremana: person.uripSaptawara + person.uripPancawara + sadwara.urip }
 }

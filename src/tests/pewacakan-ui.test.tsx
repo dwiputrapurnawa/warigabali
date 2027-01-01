@@ -31,6 +31,26 @@ function enterDate(label: string, value: string) {
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 }
 
+test("updates Dauh across sunrise and exposes Kalpa and Melik references", () => {
+  render(<PewacakanPage />);
+  enterDate("Birth date", "2024-03-01");
+  fireEvent.click(screen.getByRole("button", { name: "Calculate" }));
+  const time = screen.getByLabelText(/Birth time/);
+  fireEvent.change(time, { target: { value: "05:59" } });
+  expect(screen.getByText(/previous day/).textContent).toContain("2024-02-29");
+  fireEvent.change(time, { target: { value: "06:00" } });
+  expect(screen.queryByText(/previous day/)).toBeNull();
+  expect(screen.getByText(/Dauh 1 Rahina/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("tab", { name: "Character & Symbols" }));
+  expect(screen.getByText("Pawatekan Wrhaspati Kalpa")).toBeTruthy();
+  fireEvent.click(screen.getByRole("tab", { name: "Otonan & Bayuh" }));
+  const details = screen.getByText(/16 Sarana/).closest("details");
+  expect(details?.open).toBe(false);
+  expect(details?.querySelectorAll("li")).toHaveLength(16);
+  fireEvent.click(screen.getByRole("checkbox", { name: /Kelahiran Melik/ }));
+  expect(screen.getByText(/Banten Paweweh/)).toBeTruthy();
+});
+
 test("renders the Wuku, Lintang, classical attributes, and cultural context for a birth date", () => {
   render(<PewacakanPage />);
   expect(screen.getByRole("heading", { name: "Pewacakan" })).toBeTruthy();
@@ -89,6 +109,8 @@ test("validates both Petemon dates against WITA today and reveals each Urip cont
   expect(screen.getByRole("heading", { name: "Urip breakdown" })).toBeTruthy();
   expect(screen.getByText(/Buda \(7\) \+ Kliwon \(8\)/i)).toBeTruthy();
   expect(screen.getByText(/Wraspati \(8\) \+ Umanis \(5\)/i)).toBeTruthy();
+  expect(screen.getByText(/Tenung Tri Premana/)).toBeTruthy();
+  expect(screen.getByText(/Siklus 5 Tahunan/)).toBeTruthy();
   expect(screen.getByText("15 + 13 = 28 Urip")).toBeTruthy();
   for (const name of ["Tenung Urip Bagi 4", "Tenung Urip Bagi 5", "Pengider-ider Pancawara Harmony"]) {
     expect(screen.getByRole("heading", { name })).toBeTruthy();
@@ -188,7 +210,7 @@ test("updates Bayuh context live and copies the active reading", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Calculate" }));
   fireEvent.click(screen.getByRole("tab", { name: "Otonan & Bayuh" }));
   const panel = within(screen.getByRole("tabpanel", { name: "Otonan & Bayuh" }));
-  expect(panel.getAllByRole("checkbox")).toHaveLength(4);
+  expect(panel.getAllByRole("checkbox")).toHaveLength(5);
   expect(panel.getByText("Otonan Reguler")).toBeTruthy();
   expect(panel.queryByText("Byakala & Prayascita")).toBeNull();
 

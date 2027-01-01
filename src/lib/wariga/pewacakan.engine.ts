@@ -1,3 +1,5 @@
+import { resolveBirthDauh } from "./padewasan-dauh"
+import { WRHASPATI_KALPA_PANCAWARA, WRHASPATI_KALPA_SAPTAWARA } from "./wrhaspati-kalpa.dataset"
 import { DEFAULT_BAYUH_CONTEXT_OPTIONS, evaluateBayuhOton, findRecommendedBayuhDates, type BayuhContextOptions, type BayuhCalendarDayProbe, type BayuhBirthFlags } from "./bayuh-oton";
 import { getNextOtonanDates } from "./otonan";
 import { getRainan } from "./rainan";
@@ -107,9 +109,13 @@ export function calculatePewacakan(
   birthDate: Date,
   referenceDate: Date,
   bayuhContext: Partial<BayuhContextOptions> = DEFAULT_BAYUH_CONTEXT_OPTIONS,
+  birthTimeHHmm?: string | null,
 ): PewacakanResult {
+  const birthDateISO = dayNumberToISO(witaDayNumber(birthDate))
+  const dauh = resolveBirthDauh(birthDateISO, birthTimeHHmm)
+  birthDate = new Date(dauh.effectiveWarigaDateISO + "T12:00:00Z")
   const { pawukon, saptawara, pancawara, urip, lintang } = getBirthClassification(birthDate);
-  const ageYears = completedYears(pawukon.dateISO, dayNumberToISO(witaDayNumber(referenceDate)));
+  const ageYears = completedYears(birthDateISO, dayNumberToISO(witaDayNumber(referenceDate)));
   const gedong = WUKU_GEDONG_BY_NAME[pawukon.wuku.name];
   if (!gedong) throw new RangeError(`Missing Gedong reference for Wuku ${pawukon.wuku.name}`);
   const pancasudaIndex = (PANCASUDA_SAPTAWARA_WEIGHTS[saptawara.index] + pancawara.urip) % 7;
@@ -147,7 +153,11 @@ export function calculatePewacakan(
     }),
   });
   return {
-    birthDateISO: pawukon.dateISO,
+    birthDateISO, ...(birthTimeHHmm && { birthTimeHHmm }), dauh,
+    wrhaspatiKalpa: {
+      pancawara: WRHASPATI_KALPA_PANCAWARA[lintang.pancawara],
+      saptawara: WRHASPATI_KALPA_SAPTAWARA[lintang.saptawara],
+    },
     ageYears,
     bayuhOton,
     saptawara: lintang.saptawara,

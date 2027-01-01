@@ -1,4 +1,6 @@
 "use client";
+import { OfflineControls } from "./Offline";
+
 
 import { Bell, BookOpen, Cake, CalendarDays, Compass, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -66,9 +68,12 @@ export function SiteFooter() {
   const today = useBaliToday();
   const language = useLanguage();
   return (
-    <footer className="shell-width shell-footer print:hidden">
-      © {today.slice(0, 4)} Wariga Bali · {language === "id" ? "Dibuat oleh" : "Created by"} <a href={SITE_AUTHOR_URL}>{SITE_AUTHOR}</a>
-    </footer>
+    <>
+      <OfflineControls />
+      <footer className="shell-width shell-footer print:hidden">
+        © {today.slice(0, 4)} Wariga Bali · {language === "id" ? "Dibuat oleh" : "Created by"} <a href={SITE_AUTHOR_URL}>{SITE_AUTHOR}</a>
+      </footer>
+    </>
   );
 }
 

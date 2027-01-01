@@ -6,6 +6,8 @@ import { classicalAttributes } from "./ClassicalAttributesGrid";
 import { civilDate, formatDate, longDate, type Language } from "./civil-date";
 import type { PrintOptions } from "./PewacakanPrintOptions";
 
+import { birthLine, ritualLines, comparisonLines, kalpaSource } from "./KalpaCard";
+
 function PrintChart({ reading, lang }: { reading: PewacakanResult; lang: Language }) {
   const { brackets, isWrappedCycle } = reading.palSriSedana;
   const step = 704 / brackets.length;
@@ -53,6 +55,7 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
     "Pewacakan disajikan untuk mengenal warisan budaya Bali dan sebagai bahan refleksi pribadi. Tafsirnya tidak menggantikan nasihat medis atau menentukan jalan hidup.",
     "Pewacakan offers a way to explore Balinese cultural heritage and reflect. Its interpretations do not replace medical advice or determine life outcomes.",
   )}
+    <p lang="id">{kalpaSource}</p>
     <div>© {today.slice(0, 4)} Wariga Bali · <a href={SITE_AUTHOR_URL}>{SITE_AUTHOR}</a></div>
   </footer>;
 
@@ -62,6 +65,7 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
       {options.owner && <p className="print-report-owner">{options.owner}</p>}
       <p><strong>{t("Kelahiran", "Birth")}</strong> · {date(birthDateISO)} <span> | </span>
         <strong>{t("Dicetak", "Printed")}</strong> · {date(today)} · WITA</p>
+      {reading.dauh.dauhLabel && <p>{birthLine(reading)}</p>}
       <p>{saka ? <>Saka {saka.year} · Sasih {saka.sasihName} {saka.isNampih && <span className="print-report-pill">Nampih</span>} · {phase} {saka.day}</> : missing}</p>
     </header>
 
@@ -144,7 +148,7 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
             {bayuhOton.triggers.map(({ id, title }) => <li key={id}>{title}</li>)}
           </ul>}
           {bayuhOton.contextApplied.hasNeverDoneBayuhOton && <p>{BAYUH_CONTEXT_LABELS.hasNeverDoneBayuhOton.label}</p>}
-          <p><strong>Sesayut</strong> · {bayuhOton.sesayutRef.primarySesayut}</p>
+          {ritualLines(reading).map(line => <p key={line}>{line}</p>)}
         </div>
         <p><strong>{nextLabel}</strong> · {date(next.isoDate)} · {next.daysFromReference} {t("hari lagi", "days away")}</p>
         {pengelukatan && <p><strong>Pengelukatan · {pengelukatan.label}</strong> · {date(pengelukatan.isoDate)}</p>}
@@ -154,6 +158,7 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
       </section>
       {options.includePetemon && petemon && <section className="print-card" lang="id">
         <h2>Petemon</h2>
+        {comparisonLines(petemon).map(line => <p key={line}>{line}</p>)}
         <p>{date(petemon.personA.dateISO)} &amp; {date(petemon.personB.dateISO)} · <strong>{petemon.combinedUrip} Urip · {petemon.overall.label}</strong></p>
         <div className="print-report-grid print-report-three">
           {[petemon.bagi4, petemon.bagi5].map(({ divisor, remainder, entry }) => <div key={divisor}>

@@ -84,6 +84,10 @@ test("offers evaluated Petemon by default, permits opting out, and disables it a
   fireEvent.click(dialog.getByRole("button", { name: printLabel }));
   await waitFor(() => expect(print).toHaveBeenCalledTimes(1));
   const report = () => container.querySelector(".pewacakan-print-report")?.textContent;
+  expect(report()).toContain("Tri Premana");
+  expect(report()).toContain("10–15 th");
+  expect(report()).not.toContain("15–20 th");
+  expect(report()).toContain("Ida Bagus Warsaka");
   expect(report()).toContain("Bagi 4");
   expect(report()).toContain("Bagi 5");
 
@@ -91,6 +95,7 @@ test("offers evaluated Petemon by default, permits opting out, and disables it a
   fireEvent.click(check());
   fireEvent.click(dialog.getByRole("button", { name: printLabel }));
   await waitFor(() => expect(print).toHaveBeenCalledTimes(2));
+  expect(report()).not.toContain("Tri Premana");
   expect(report()).not.toContain("Bagi 4");
 
   fireEvent.click(screen.getByRole("tab", { name: "Petemon" }));
@@ -115,13 +120,26 @@ test.each([["2024-02-27", 7], ["2024-03-16", 18]] as const)("prints the %s full 
   }
 });
 
+test("prints the civil birth time and shifted Purnama on the correct pages", () => {
+  const reading = calculatePewacakan(civilDate("2024-01-26"), civilDate(today), {}, "05:59");
+  const options = { owner: "", mode: "full", includePetemon: false } as const;
+  const { container } = render(<PewacakanPrintReport reading={reading} today={today} lang="id"
+    options={options} petemon={null} />);
+  const header = container.querySelector(".print-report-header")?.textContent;
+  expect(header).toContain("05:59 WITA");
+  expect(header).toContain("2024-01-25");
+  const page = container.querySelector(".print-report-page-two")?.textContent;
+  expect(page).toContain("Sesayut Kala Gra");
+  expect(page).toContain(reading.bayuhOton.pancawaraPengelukatan.namaPuja);
+});
+
 test("prints Sapuh Leger and omits the second page and owner in compact mode", () => {
   const reading = calculatePewacakan(civilDate("2024-06-22"), civilDate(today), { isOtonMatemu: true, hasNeverDoneBayuhOton: true });
   const options = { owner: "", mode: "full", includePetemon: false } as const;
   const { container, rerender } = render(<PewacakanPrintReport reading={reading} today={today} lang="id"
     options={options} petemon={null} />);
   expect(reading.bayuhOton.level).toBe("SAPUH_LEGER");
-  for (const text of ["Tumpek Wayang", "Oton Matemu", "Belum pernah melaksanakan Bayuh Oton", "Sesayut Lara Melarad", "Desa Kala Patra"]) {
+  for (const text of ["Tumpek Wayang", "Oton Matemu", "Belum pernah melaksanakan Bayuh Oton", "Sesayut Kusuma Yuda", "Desa Kala Patra"]) {
     expect(container.querySelector(".print-report-page-two")?.textContent).toContain(text);
   }
   rerender(<PewacakanPrintReport reading={reading} today={today} lang="id"

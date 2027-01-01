@@ -14,13 +14,18 @@ import { classicalAttributes } from "./ClassicalAttributesGrid";
 import { PengiderIderChip } from "./PengiderIderCard";
 import { traditionNotes } from "./PewacakanTraditions";
 
+import { birthLine, ritualLines, kalpaSource, comparisonLines } from "./KalpaCard";
+import type { PetemonResult } from "@/lib/wariga/pewacakan.types";
+
+type SummaryProps = { petemon: PetemonResult | null };
+
 function sakaLabel(reading: PewacakanResult) {
   const { saka } = reading;
   if (!saka) return null;
   return `${saka.phase === "PENANGGAL" ? "Penanggal" : "Pangelong"} ${saka.day} · Sasih ${saka.sasihName} · Saka ${saka.year}`;
 }
 
-function CopyPewacakanSummary({ reading, lang, printAction }: { reading: PewacakanResult; lang: Language; printAction: ReactNode }) {
+function CopyPewacakanSummary({ reading, lang, printAction, petemon }: SummaryProps & { reading: PewacakanResult; lang: Language; printAction: ReactNode }) {
   const [status, setStatus] = useState<"copied" | "manual">();
   const { birthDateISO, wuku, lintang, ageYears, palSriSedana, baseElements, bayuhOton } = reading;
   const bracket = palSriSedana.brackets[palSriSedana.currentBracketIndex];
@@ -29,6 +34,7 @@ function CopyPewacakanSummary({ reading, lang, printAction }: { reading: Pewacak
   const summary = [
     "Identitas Kelahiran",
     formatDate(civilDate(birthDateISO), "id", longDate),
+    birthLine(reading),
     sakaLabel(reading) ?? "Data Saka tidak tersedia untuk tanggal ini.",
     `Total Urip ${reading.uripTotal} (${reading.uripSaptawara} + ${reading.uripPancawara})`,
     `Pengider-ider Pancawara · ${dewa} · ${arah} · ${warna}`,
@@ -55,7 +61,11 @@ function CopyPewacakanSummary({ reading, lang, printAction }: { reading: Pewacak
     ...bayuhOton.recommendedDates.slice(0, 2).map(({ label, isoDate }) =>
       `${label} · ${formatDate(civilDate(isoDate), "id", longDate)} · WITA`),
     `Desa Kala Patra · ${bayuhOton.desaKalaPatraNote}`,
-  ].join("\n");
+    ...ritualLines(reading),
+    ...bayuhOton.melikOutline,
+    ...(petemon ? comparisonLines(petemon) : []),
+    kalpaSource,
+  ].filter(Boolean).join("\n");
   const t = (id: string, en: string) => lang === "id" ? id : en;
 
   async function copy() {
@@ -82,7 +92,9 @@ function CopyPewacakanSummary({ reading, lang, printAction }: { reading: Pewacak
   </>;
 }
 
-export function PewacakanProfileHeader({ birth, today, reading, lang, printAction }: {
+export function PewacakanProfileHeader({ birth, today, reading, lang, printAction, birthTime, onTimeChange, petemon }: SummaryProps & {
+  birthTime: string;
+  onTimeChange: (value: string) => void;
   birth: string;
   today: string;
   reading: PewacakanResult | null;
@@ -118,14 +130,13 @@ export function PewacakanProfileHeader({ birth, today, reading, lang, printActio
             setSavedProfile("");
             setError(null);
           }} />
-        <Button type="submit" variant="primary">{t("Hitung", "Calculate")}</Button>
         <label className="ui-field">
           <span>{t("Profil Otonan tersimpan", "Saved Otonan profile")}</span>
           <select className="ui-input" value={profiles.some((profile) => profile.birth === birth && JSON.stringify(profile) === savedProfile) ? savedProfile : ""}
             disabled={profiles.length === 0} onChange={(event) => {
               const profile = profiles.find((entry) => JSON.stringify(entry) === event.target.value);
               setSavedProfile(event.target.value);
-              if (profile) calculate(profile.birth);
+              if (profile) { onTimeChange(""); calculate(profile.birth); }
             }}>
             <option value="">{profiles.length ? t("Pilih profil", "Choose a profile") : t("Belum ada profil", "No saved profiles")}</option>
             {profiles.map((profile) => <option key={JSON.stringify(profile)} value={JSON.stringify(profile)}>
@@ -133,7 +144,19 @@ export function PewacakanProfileHeader({ birth, today, reading, lang, printActio
             </option>)}
           </select>
         </label>
+        <label className="ui-field">
+          <span>{t("Jam lahir (opsional)", "Birth time (optional)")} · WITA</span>
+          <input className="ui-input" type="time" value={birthTime}
+            onChange={(event) => onTimeChange(event.target.value)} />
+        </label>
+        <Button type="submit" variant="primary">{t("Hitung", "Calculate")}</Button>
       </form>
+      <div aria-live="polite" className="empty:hidden">
+        {reading?.dauh.dauhLabel && <strong className="inline-block rounded-full bg-elevated px-3 py-1">{reading.dauh.dauhLabel}</strong>}
+        {reading?.dauh.isShiftedToPreviousDay && <p className="pewacakan-notice">
+          {t("Lahir Dina Wengi sebelum 06:00 WITA. Wariga menggunakan hari sebelumnya", "Born during Dina Wengi before 06:00 WITA. Wariga uses the previous day")} · {reading.dauh.effectiveWarigaDateISO}
+        </p>}
+      </div>
       {reading && <><dl className="pewacakan-profile-values">
         <div><dt>{t("Tanggal kelahiran", "Date of birth")}</dt><dd><time dateTime={birth}>{formatDate(civilDate(birth), lang, longDate)}</time></dd>
           <dd className="wariga-muted">{sakaLabel(reading) ?? t("Data Saka tidak tersedia.", "Saka data unavailable.")}</dd></div>
@@ -142,7 +165,7 @@ export function PewacakanProfileHeader({ birth, today, reading, lang, printActio
         <div><dt>Total Urip</dt><dd className="font-mono">{reading.uripTotal}</dd></div>
         <div><dt>Pengider-ider Pancawara</dt><dd><PengiderIderChip entry={reading.baseElements.pengiderIder} /></dd></div>
       </dl>
-        <CopyPewacakanSummary key={birth} reading={reading} lang={lang} printAction={printAction} />
+        <CopyPewacakanSummary petemon={petemon} key={birth + birthTime} reading={reading} lang={lang} printAction={printAction} />
       </>}
     </Card>
   );

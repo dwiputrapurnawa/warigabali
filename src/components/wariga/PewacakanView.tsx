@@ -17,11 +17,14 @@ import { PewacakanPrintOptions, type PrintOptions } from "./PewacakanPrintOption
 import { PewacakanPrintReport } from "./PewacakanPrintReport";
 import { printPewacakan } from "./print-pewacakan";
 import { PewacakanTraditions } from "./PewacakanTraditions";
+import { KalpaCard, kalpaSource } from "./KalpaCard";
 import { PewacakanSymbols, WukuLintangCards } from "./WukuLintangCards";
 
 export function PewacakanView() {
   const lang = useLanguage();
   const birth = useSelectedBirth();
+  const [time, setTime] = useState({ birth: "", value: "" });
+  const birthTime = time.birth === birth ? time.value : "";
   const today = useBaliToday();
   const [bayuhByBirth, setBayuhByBirth] = useState<Record<string, Partial<BayuhContextOptions>>>({});
   const [tab, setTab] = useState("summary");
@@ -31,15 +34,16 @@ export function PewacakanView() {
   const printCleanup = useRef<() => void>(undefined);
   useEffect(() => () => printCleanup.current?.(), []);
 
-  const petemon = petemonResult?.personA.dateISO === (petemonFirst ?? birth)
-    && [petemonResult.personA.dateISO, petemonResult.personB.dateISO].includes(birth) ? petemonResult : null;
   const printOptions = printSelection?.birth === birth ? printSelection.options : undefined;
 
   const lifeTab = useRef<HTMLButtonElement>(null);
   const bayuhContext = bayuhByBirth[birth];
   const reading = useMemo(() => today && birth && birth <= today
-    ? calculatePewacakan(civilDate(birth), civilDate(today), bayuhContext) : null, [birth, today, bayuhContext]);
+    ? calculatePewacakan(civilDate(birth), civilDate(today), bayuhContext, birthTime) : null, [birthTime, birth, today, bayuhContext]);
   const t = (id: string, en: string) => lang === "id" ? id : en;
+  const effectiveBirth = reading?.dauh.effectiveWarigaDateISO ?? birth;
+  const petemon = petemonResult?.personA.dateISO === (petemonFirst ?? effectiveBirth)
+    && [petemonResult.personA.dateISO, petemonResult.personB.dateISO].includes(effectiveBirth) ? petemonResult : null;
   const tabs = [
     ["summary", t("Ringkasan", "Overview")],
     ["symbols", t("Watak & Simbol", "Character & Symbols")],
@@ -65,7 +69,7 @@ export function PewacakanView() {
       <h1>Pewacakan</h1>
       <p className="section-description">{t("Kenali simbol kelahiran dalam tradisi Wariga Bali.", "Explore birth symbolism in the Balinese Wariga tradition.")}</p>
     </header>
-    <PewacakanProfileHeader birth={birth} today={today} reading={reading} lang={lang}
+    <PewacakanProfileHeader birthTime={birthTime} onTimeChange={(value) => setTime({ birth, value })} petemon={petemon} birth={birth} today={today} reading={reading} lang={lang}
       printAction={<PewacakanPrintOptions lang={lang} hasPetemon={Boolean(petemon)} onPrint={handlePrint} />} />
     <Tabs value={tab} onValueChange={setTab} className="pewacakan-stack pewacakan-screen">
       <TabList className="pewacakan-tabs" aria-label={t("Bacaan Pewacakan", "Pewacakan readings")}>
@@ -83,7 +87,10 @@ export function PewacakanView() {
         </> : empty}
       </TabPanel>
       <TabPanel value="symbols" className="pewacakan-stack">
-        {reading ? <PewacakanSymbols reading={reading} lang={lang} /> : empty}
+        {reading ? <>
+          <PewacakanSymbols reading={reading} lang={lang} />
+          <KalpaCard reading={reading} />
+        </> : empty}
       </TabPanel>
       <TabPanel value="life" className="pewacakan-stack">
         {reading ? <PalSriSedanaChart key={birth} reading={reading} lang={lang} /> : empty}
@@ -95,7 +102,7 @@ export function PewacakanView() {
           }))} /> : empty}
       </TabPanel>
       <TabPanel value="petemon" forceMount className="pewacakan-stack" hidden={tab !== "petemon"}>
-        <PetemonTab today={today} lang={lang} first={petemonFirst} setFirst={setPetemonFirst}
+        <PetemonTab birth={effectiveBirth} today={today} lang={lang} first={petemonFirst} setFirst={setPetemonFirst}
           result={petemonResult} setResult={setPetemonResult} />
       </TabPanel>
     </Tabs>
@@ -104,6 +111,7 @@ export function PewacakanView() {
         "Pewacakan disajikan untuk mengenal warisan budaya Bali dan sebagai bahan refleksi pribadi. Tafsirnya tidak menggantikan nasihat medis atau menentukan jalan hidup.",
         "Pewacakan offers a way to explore Balinese cultural heritage and reflect. Its interpretations do not replace medical advice or determine life outcomes.",
       )}
+      <p lang="id">{kalpaSource}</p>
     </aside>
     {reading && printOptions && <PewacakanPrintReport reading={reading} today={today} lang={lang} options={printOptions} petemon={petemon} />}
   </div>;

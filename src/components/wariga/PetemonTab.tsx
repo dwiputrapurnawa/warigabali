@@ -1,5 +1,7 @@
 "use client";
 
+import { comparisonLines } from "./KalpaCard";
+import { PENGELUKATAN_NOTE } from "@/lib/wariga/wrhaspati-kalpa.dataset";
 import { ArrowLeftRight, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
@@ -10,10 +12,11 @@ import { PETEMON_CULTURAL_DISCLAIMER } from "@/lib/wariga/petemon.dataset";
 import { calculatePetemon } from "@/lib/wariga/pewacakan.engine";
 import type { PetemonResult } from "@/lib/wariga/pewacakan.types";
 import { attributeTones } from "./ClassicalAttributesGrid";
-import { birthError, birthErrorMessage, useBirthProfiles, useSelectedBirth } from "./birth-profiles";
+import { birthError, birthErrorMessage, useBirthProfiles } from "./birth-profiles";
 import { civilDate, formatDayFirst, todayInBali, type Language } from "./civil-date";
 
-export function PetemonTab({ today, lang, first, setFirst, result, setResult }: {
+export function PetemonTab({ birth, today, lang, first, setFirst, result, setResult }: {
+  birth: string;
   today: string;
   lang: Language;
   first: string | undefined;
@@ -21,7 +24,6 @@ export function PetemonTab({ today, lang, first, setFirst, result, setResult }: 
   result: PetemonResult | null;
   setResult: (result: PetemonResult | null) => void;
 }) {
-  const birth = useSelectedBirth();
   const profiles = useBirthProfiles().filter((profile) => !birthError(profile.birth, today));
   const [second, setSecond] = useState("");
   const [errors, setErrors] = useState<[ReturnType<typeof birthError>, ReturnType<typeof birthError>]>([null, null]);
@@ -102,6 +104,26 @@ export function PetemonTab({ today, lang, first, setFirst, result, setResult }: 
           <Badge tone={attributeTones[current.overall.tone]}>{current.overall.label}</Badge>
           <p>{current.overall.summary}</p>
         </div>
+      </Card>
+      <Card className="pewacakan-panel" lang="id">
+        <h2>Tenung Tri Premana · Sisa 1–16</h2>
+        <p>Pancawara + Sadwara + Saptawara</p>
+        {[current.personA, current.personB].map((person, index) => <p key={labels[index]}>
+          {labels[index]} · {person.uripPancawara} + {person.uripSadwara} ({person.sadwara}) + {person.uripSaptawara} = {person.totalTriPremana}
+        </p>)}
+        <strong>{comparisonLines(current)[0]}</strong>
+        <p>{current.triPremana.meaning}</p>
+        <p className="pewacakan-notice">Pengelukatan · {current.triPremana.pengelukatan}. {PENGELUKATAN_NOTE}</p>
+      </Card>
+      <Card className="pewacakan-panel" lang="id">
+        <h2>Siklus 5 Tahunan Pernikahan</h2>
+        <ol className="pewacakan-pair">
+          {current.fiveYearCycle.map(period => <li className="pewacakan-notice" key={period.start}>
+            <strong>{period.start}–{period.end} tahun · {period.name}</strong>
+            <p>{period.current} ÷ 5 = {period.quotient} · Sisa {period.remainder}</p>
+            <p>{period.meaning}</p>
+          </li>)}
+        </ol>
       </Card>
       <div className="pewacakan-trio">
         {[current.bagi4, current.bagi5].map(({ divisor, remainder, entry }) => <Card key={divisor} className="pewacakan-panel">

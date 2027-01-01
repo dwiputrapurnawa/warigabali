@@ -118,6 +118,12 @@ export interface KandaPatReference {
 }
 
 export interface PewacakanResult {
+  birthTimeHHmm?: string | null;
+  dauh: ReturnType<typeof import("./padewasan-dauh").resolveBirthDauh>
+  wrhaspatiKalpa: {
+    pancawara: typeof import("./wrhaspati-kalpa.dataset").WRHASPATI_KALPA_PANCAWARA[PancawaraKey]
+    saptawara: typeof import("./wrhaspati-kalpa.dataset").WRHASPATI_KALPA_SAPTAWARA[SaptawaraKey]
+  }
   bayuhOton: BayuhOtonResult;
   birthDateISO: string;
   ageYears: number;

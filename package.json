@@ -10,7 +10,8 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "postbuild": "node build-worker.mjs"
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "^6.0.2",

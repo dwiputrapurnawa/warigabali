@@ -1,3 +1,12 @@
+import { WRHASPATI_KALPA_PANCAWARA, WRHASPATI_KALPA_SAPTAWARA, PENGELUKATAN_NOTE } from "./wrhaspati-kalpa.dataset"
+import { WUKU_PROFILES_DATASET } from "./wuku-profiles.dataset"
+
+export const BAYUH_UPASAKSI_OUTLINE = ["Pejati Surya","Pertiwi","Saraswati","Dewan Pancawara","Dewan Saptawara","Siwa","Brahma Gni","Penguntap Taksu","Ajuman pelinggih","Tataban Oton","Byakala","Toya Mumbul sesuai bilangan Pancawara","Bungkak Nyuh Gading","Segehan","Prayascita","Pakaian pengganti"] as const
+export const MELIK_OUTLINE = [
+  "Pejati Pura Dalem", "Pejati Prajapati", "Pejati Pemuwun Setra",
+  "Nasi Angkeb dan Bubur Pirata", "Payuk Tirta Pura Dalem & Prajapati",
+  "Bungkak Gadang", "Bungkak Gading", "Kasa Putih 1m",
+] as const
 import { dayNumberToISO, witaDayNumber } from "./pawukon";
 import {
   PENGIDER_IDER_PANCAWARA,
@@ -58,6 +67,7 @@ export interface BayuhBirthFlags {
  */
 export interface BayuhContextOptions {
   /** Otonan jatuh pada hari Pawukon yang sama dengan orang tua atau saudara sekandung */
+  isKelahiranMelik: boolean;
   isOtonMatemu: boolean;
   /** Lahir bertepatan dengan gerhana bulan/matahari (Candra/Surya Grahana) */
   isBornDuringEclipse: boolean;
@@ -68,6 +78,7 @@ export interface BayuhContextOptions {
 }
 
 export const DEFAULT_BAYUH_CONTEXT_OPTIONS: BayuhContextOptions = {
+  isKelahiranMelik: false,
   isOtonMatemu: false,
   isBornDuringEclipse: false,
   hasFamilySpecialBirth: false,
@@ -77,6 +88,9 @@ export const DEFAULT_BAYUH_CONTEXT_OPTIONS: BayuhContextOptions = {
 export interface SaptawaraSesayutRef {
   saptawara: SaptawaraKey;
   dayName: string;
+  santunKrepaSoroh: number;
+  tebasan: string;
+  catatanKhusus: string | null;
   primarySesayut: string;
   alternateSesayut: string;
   focusMeaning: string;
@@ -129,6 +143,10 @@ export interface BayuhOtonInput {
 }
 
 export interface BayuhOtonResult {
+  pancawaraPengelukatan: typeof WRHASPATI_KALPA_PANCAWARA[PancawaraKey]["pengelukatan"];
+  pengelukatanNote: string;
+  penekGempel: number | null;
+  melikOutline: readonly string[];
   level: BayuhRecommendationLevel;
   badgeLabel: string;
   tone: SentimentTone;
@@ -159,6 +177,7 @@ export const BAYUH_CONTEXT_LABELS: Record<
   keyof BayuhContextOptions,
   { label: string; helper: string }
 > = {
+  isKelahiranMelik: { label: "Indikasi Kelahiran Melik (Kelahiran Bercahaya)", helper: "Berdasarkan tradisi keluarga." },
   isOtonMatemu: {
     label: 'Otonan bertemu (Oton Matemu)',
     helper: 'Hari lahir Pawukon sama dengan orang tua atau saudara sekandung.',
@@ -181,54 +200,65 @@ export const BAYUH_CONTEXT_LABELS: Record<
  * Referensi umum Sesayut penyelarasan berdasarkan Saptawara kelahiran.
  * Penamaan dapat bervariasi antar Griya/lontar; gunakan sebagai bahan diskusi saat mataken.
  */
+// Session 1: the current tab enumerates labels to render its four controls.
+// Remove this descriptor when the fifth control is introduced in Session 2.
+
+
 export const SAPTAWARA_SESAYUT_DATASET: Record<SaptawaraKey, SaptawaraSesayutRef> = {
   REDITE: {
+    ...WRHASPATI_KALPA_SAPTAWARA.REDITE,
     saptawara: 'REDITE',
     dayName: 'Redite (Minggu)',
-    primarySesayut: 'Sesayut Kusuma Dewa',
-    alternateSesayut: 'Sesayut Surya / Pageh Urip',
+    primarySesayut: WRHASPATI_KALPA_SAPTAWARA.REDITE.sesayut,
+    alternateSesayut: WRHASPATI_KALPA_SAPTAWARA.REDITE.tebasan,
     focusMeaning: 'Menyejukkan sifat tegas serta menguatkan keteduhan dan kewibawaan batin.',
   },
   SOMA: {
+    ...WRHASPATI_KALPA_SAPTAWARA.SOMA,
     saptawara: 'SOMA',
     dayName: 'Soma (Senin)',
-    primarySesayut: 'Sesayut Candra / Merta Dewa',
-    alternateSesayut: 'Sesayut Pengulapan',
+    primarySesayut: WRHASPATI_KALPA_SAPTAWARA.SOMA.sesayut,
+    alternateSesayut: WRHASPATI_KALPA_SAPTAWARA.SOMA.tebasan,
     focusMeaning: 'Menyelaraskan kepekaan rasa, kejernihan pikiran, dan ketenteraman jiwa.',
   },
   ANGGARA: {
+    ...WRHASPATI_KALPA_SAPTAWARA.ANGGARA,
     saptawara: 'ANGGARA',
     dayName: 'Anggara (Selasa)',
-    primarySesayut: 'Sesayut Sabuh Rah',
-    alternateSesayut: 'Sesayut Bayu / Durmanggala',
+    primarySesayut: WRHASPATI_KALPA_SAPTAWARA.ANGGARA.sesayut,
+    alternateSesayut: WRHASPATI_KALPA_SAPTAWARA.ANGGARA.tebasan,
     focusMeaning: 'Meredam energi panas atau spontanitas berlebih agar menjadi daya juang yang tenang.',
   },
   BUDA: {
+    ...WRHASPATI_KALPA_SAPTAWARA.BUDA,
     saptawara: 'BUDA',
     dayName: 'Buda (Rabu)',
-    primarySesayut: 'Sesayut Merta Utama',
-    alternateSesayut: 'Sesayut Dirgayusa / Pebersihan',
+    primarySesayut: WRHASPATI_KALPA_SAPTAWARA.BUDA.sesayut,
+    alternateSesayut: WRHASPATI_KALPA_SAPTAWARA.BUDA.tebasan,
     focusMeaning: 'Menjaga keseimbangan kecerdasan, ketelitian, serta kelancaran penghidupan.',
   },
   WRASPATI: {
+    ...WRHASPATI_KALPA_SAPTAWARA.WRASPATI,
     saptawara: 'WRASPATI',
     dayName: 'Wraspati (Kamis)',
-    primarySesayut: 'Sesayut Guru / Merta Sari',
-    alternateSesayut: 'Sesayut Dirgayusa Bhumi',
+    primarySesayut: WRHASPATI_KALPA_SAPTAWARA.WRASPATI.sesayut,
+    alternateSesayut: WRHASPATI_KALPA_SAPTAWARA.WRASPATI.tebasan,
     focusMeaning: 'Menguatkan kebijaksanaan, keteguhan tujuan, dan kerendahan hati.',
   },
   SUKRA: {
+    ...WRHASPATI_KALPA_SAPTAWARA.SUKRA,
     saptawara: 'SUKRA',
     dayName: 'Sukra (Jumat)',
-    primarySesayut: 'Sesayut Panca Lingga',
-    alternateSesayut: 'Sesayut Amerta Sari',
+    primarySesayut: WRHASPATI_KALPA_SAPTAWARA.SUKRA.sesayut,
+    alternateSesayut: WRHASPATI_KALPA_SAPTAWARA.SUKRA.tebasan,
     focusMeaning: 'Menjaga harmoni relasi, ketulusan kasih, serta keseimbangan pengelolaan rezeki.',
   },
   SANISCARA: {
+    ...WRHASPATI_KALPA_SAPTAWARA.SANISCARA,
     saptawara: 'SANISCARA',
     dayName: 'Saniscara (Sabtu)',
-    primarySesayut: 'Sesayut Lara Melarad',
-    alternateSesayut: 'Sesayut Sudamala / Pageh Urip',
+    primarySesayut: WRHASPATI_KALPA_SAPTAWARA.SANISCARA.sesayut,
+    alternateSesayut: WRHASPATI_KALPA_SAPTAWARA.SANISCARA.tebasan,
     focusMeaning: 'Menetralisir beban batin, kelelahan, serta meneguhkan daya tahan hidup.',
   },
 };
@@ -452,6 +482,15 @@ export function evaluateBayuhOton(input: BayuhOtonInput): BayuhOtonResult {
   };
 
   const triggers = collectTriggers(input, contextApplied);
+  const penekGempel = input.flags.isPurnama ? WUKU_PROFILES_DATASET[input.wuku.key].urip : null;
+  if (penekGempel !== null) {
+    triggers.push({ id: "kala_gra", title: "Sesayut Kala Gra", tier: 2, category: "RERAINAN",
+      detail: "Paweton nemu Purnama, " + penekGempel + " penek gempel.", priority: "sedang" });
+  }
+  if (contextApplied.isKelahiranMelik) {
+    triggers.push({ id: "melik", title: "Kelahiran Melik", tier: "KONTEKS", category: "KONTEKS_KELUARGA",
+      detail: "Kelahiran Bercahaya dalam tradisi keluarga.", priority: "tinggi" });
+  }
   const sesayutRef = SAPTAWARA_SESAYUT_DATASET[input.saptawara];
   const pengider: PengiderIderEntry = PENGIDER_IDER_PANCAWARA[input.pancawara];
 
@@ -520,7 +559,18 @@ export function evaluateBayuhOton(input: BayuhOtonInput): BayuhOtonResult {
     return item;
   });
 
+  if (penekGempel !== null) {
+    upakaraOutline.push({ id: "kala_gra", name: "Sesayut Kala Gra", requiredFor: "semua",
+      role: penekGempel + " penek gempel, lawar, sate, kacang komak, toya ning + 5 muncuk dadap + kwangen benang Tridatu, pis bolong 200." });
+  }
+  const melikOutline = contextApplied.isKelahiranMelik ? MELIK_OUTLINE : [];
+  if (contextApplied.isKelahiranMelik) {
+    upakaraOutline.push({ id: "melik", name: "Banten Paweweh Penglukatan Melik", requiredFor: "semua", role: melikOutline.join(", ") });
+  }
   return {
+    penekGempel, melikOutline,
+    pancawaraPengelukatan: WRHASPATI_KALPA_PANCAWARA[input.pancawara].pengelukatan,
+    pengelukatanNote: PENGELUKATAN_NOTE,
     level,
     badgeLabel,
     tone,

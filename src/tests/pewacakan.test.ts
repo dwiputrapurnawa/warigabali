@@ -22,7 +22,7 @@ describe("Pewacakan birth profiles", () => {
     expect([
       PENGIDER_IDER_PANCAWARA, INGKEL_DATASET, WATEK_ALIT_DATASET, WATEK_MADYA_DATASET,
       SASIH_BIRTH_DATASET, PRATITI_DATASET, BAYUH_CONTEXT_LABELS, SAPTAWARA_SESAYUT_DATASET,
-    ].map((catalog) => Object.keys(catalog).length)).toEqual([5, 6, 4, 5, 12, 12, 4, 7]);
+    ].map((catalog) => Object.keys(catalog).length)).toEqual([5, 6, 4, 5, 12, 12, 5, 7]);
     expect(BAYUH_DESA_KALA_PATRA_NOTE).toContain("Desa Kala Patra");
   });
 

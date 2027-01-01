@@ -9,3 +9,4 @@
 .env*
 !.env.example
 npm-debug.log*
+/public/sw.js
