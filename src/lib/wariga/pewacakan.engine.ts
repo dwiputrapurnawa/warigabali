@@ -1,6 +1,11 @@
 import { dayNumberToISO, getPawukon, witaDayNumber } from "./pawukon";
 import { LINTANG_DATASET } from "./lintang-profiles.dataset";
-import { getWatekAlitByUrip, getWatekMadyaByUrip } from "./pewacakan-elements.dataset";
+import {
+  getIngkelByWukuIndex, getPengiderIder, getPratitiForDate, getSasihBirthProfile,
+  getWatekAlitByUrip, getWatekMadyaByUrip,
+} from "./pewacakan-elements.dataset";
+import { evaluatePetemon, type PetemonPersonInput } from "./petemon.dataset";
+import { firstSupportedDate, getSaka } from "./saka";
 import { getWukuProfileByIndex } from "./wuku-profiles.dataset";
 import {
   EKAJALARESI_210_TABLE, EKAJALARESI_CATALOG, LINTANG_BY_WEWARAN, PAL_SRI_SEDANA_BRACKETS,
@@ -9,8 +14,28 @@ import {
   WUKU_GEDONG_BY_NAME,
 } from "./pewacakan.datasets";
 import type {
-  PalSriSedanaBracket, PetemonResult, PewacakanResult, UripTotal, WarigaAttributeEntry,
+  KandaPatReference, PalSriSedanaBracket, PetemonResult, PewacakanResult, UripTotal, WarigaAttributeEntry,
 } from "./pewacakan.types";
+
+export { evaluatePetemon };
+
+const KANDA_PAT_REFERENCE: KandaPatReference = {
+  name: "Kanda Pat (Kanda Empat)",
+  overview: {
+    id: "Dalam salah satu penuturan Hindu Bali, empat saudara menyertai kelahiran dan dilambangkan oleh unsur-unsur yang hadir saat bayi lahir.",
+    en: "In one Balinese Hindu account, four siblings accompany a birth and are symbolized by elements present when the baby is born.",
+  },
+  birthSymbols: [
+    { id: "Darah", en: "Blood" },
+    { id: "Air ketuban", en: "Amniotic fluid" },
+    { id: "Verniks", en: "Vernix" },
+    { id: "Ari-ari", en: "Placenta" },
+  ],
+  source: {
+    title: "Journal of Indian and Buddhist Studies, vol. 64, no. 3, note 8",
+    url: "https://www.jstage.jst.go.jp/article/ibk/64/3/64_KJ00010258004/_pdf#page=7",
+  },
+};
 
 function isUripTotal(value: number): value is UripTotal {
   return Number.isInteger(value) && value >= 7 && value <= 18;
@@ -72,16 +97,23 @@ export function calculatePewacakan(birthDate: Date, referenceDate: Date): Pewaca
   const rakamIndex = (RAKAM_SAPTAWARA_WEIGHTS[saptawara.index] + RAKAM_PANCAWARA_WEIGHTS[pancawara.index]) % 6;
   const ekajalaresiKey = EKAJALARESI_210_TABLE[pawukon.pawukonDay];
   const profile = LINTANG_DATASET[lintang.key];
+  const wukuProfile = getWukuProfileByIndex(pawukon.wuku.index);
+  const saka = pawukon.dateISO >= firstSupportedDate ? getSaka(birthDate) : null;
+  const watekAlit = getWatekAlitByUrip(urip);
+  const watekMadya = getWatekMadyaByUrip(urip);
+  const isWukuWayang = wukuProfile.key === "WAYANG";
   return {
     birthDateISO: pawukon.dateISO,
     ageYears,
     saptawara: lintang.saptawara,
     pancawara: lintang.pancawara,
     pawukonDay: pawukon.pawukonDay,
+    wewaran: pawukon.wewaran,
+    saka,
     uripSaptawara: saptawara.urip,
     uripPancawara: pancawara.urip,
     uripTotal: urip,
-    wuku: { ...pawukon.wuku, gedong: { ...gedong }, profile: { ...getWukuProfileByIndex(pawukon.wuku.index) } },
+    wuku: { ...pawukon.wuku, gedong: { ...gedong }, profile: { ...wukuProfile } },
     lintang: {
       ...lintang,
       summary: { ...lintang.summary },
@@ -92,25 +124,60 @@ export function calculatePewacakan(birthDate: Date, referenceDate: Date): Pewaca
         careerTendencies: [...profile.careerTendencies],
       },
     },
+    baseElements: {
+      saptawara: { ...saptawara },
+      pengiderIder: { ...getPengiderIder(lintang.pancawara) },
+      sasih: saka ? getSasihBirthProfile(saka.sasihIndex, saka.isNampih) : null,
+      lunarPhase: saka?.phase ?? null,
+    },
     pararasan: copyAttribute(PARARASAN[urip % 10]),
     pancasuda: copyAttribute(PANCASUDA[pancasudaIndex]),
     rakam: copyAttribute(RAKAM[rakamIndex]),
     ekajalaresi: ekajalaresiKey ? copyAttribute(EKAJALARESI_CATALOG[ekajalaresiKey]) : null,
-    pewatekan: { alit: getWatekAlitByUrip(urip).name, madya: getWatekMadyaByUrip(urip).name },
+    pewatekan: { alit: watekAlit.name, madya: watekMadya.name },
+    watekAlit: { ...watekAlit },
+    watekMadya: { ...watekMadya },
+    ingkel: { ...getIngkelByWukuIndex(pawukon.wuku.index) },
+    pratiti: saka ? { ...getPratitiForDate(birthDate) } : null,
     palSriSedana: calculatePalSriSedana(urip, ageYears),
+    specialBirthDays: {
+      isWukuWayang,
+      sapuhLegerNote: isWukuWayang ? wukuProfile.catatanTradisi : null,
+      isKajengKliwon: pawukon.wewaran.triwara.name === "Kajeng" && lintang.pancawara === "KLIWON",
+      isTumpek: lintang.saptawara === "SANISCARA" && lintang.pancawara === "KLIWON",
+      isPurnama: saka?.isPurnama ?? null,
+      isTilem: saka?.isTilem ?? null,
+      isBudaCemeng: lintang.saptawara === "BUDA" && lintang.pancawara === "WAGE",
+      isAnggaraKasih: lintang.saptawara === "ANGGARA" && lintang.pancawara === "KLIWON",
+    },
+    kandaPat: structuredClone(KANDA_PAT_REFERENCE),
   };
 }
 
-function petemonPerson(date: Date): PetemonResult["personA"] {
-  const { pawukon, urip, lintang } = getBirthClassification(date);
-  return { dateISO: pawukon.dateISO, uripTotal: urip, lintangName: lintang.name };
+function petemonPerson(date: Date): PetemonPersonInput & { dateISO: string; lintangName: string } {
+  const { pawukon, urip, lintang, saptawara, pancawara } = getBirthClassification(date);
+  return {
+    birthDateISO: pawukon.dateISO,
+    dateISO: pawukon.dateISO,
+    saptawara: lintang.saptawara,
+    pancawara: lintang.pancawara,
+    uripSaptawara: saptawara.urip,
+    uripPancawara: pancawara.urip,
+    uripTotal: urip,
+    lintangName: lintang.name,
+  };
 }
 
 export function calculatePetemon(dateA: Date, dateB: Date): PetemonResult {
   const personA = petemonPerson(dateA);
   const personB = petemonPerson(dateB);
-  const combinedUrip = personA.uripTotal + personB.uripTotal;
-  const index = combinedUrip % 4;
-  const { name, tone, description } = PETEMON_CYCLE[index];
-  return { personA, personB, combinedUrip, cycleMod4: { index, name, tone, description: { ...description } } };
+  const result = structuredClone(evaluatePetemon(personA, personB));
+  const { remainder: index, entry: { name } } = result.bagi4;
+  const { tone, description } = PETEMON_CYCLE[index];
+  return {
+    ...result,
+    personA: { ...result.personA, dateISO: personA.dateISO, lintangName: personA.lintangName },
+    personB: { ...result.personB, dateISO: personB.dateISO, lintangName: personB.lintangName },
+    cycleMod4: { index, name, tone, description: { ...description } },
+  };
 }

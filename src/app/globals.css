@@ -750,8 +750,8 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
   gap: var(--space-2);
 }
 .pewacakan-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.pewacakan-profile-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.pewacakan-attributes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pewacakan-profile-values { grid-template-columns: 2fr 1fr 1fr 1fr 2fr; }
+.pewacakan-attributes { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
 .pewacakan-profile-values > div, .pewacakan-attributes > div, .pewacakan-notice {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -784,7 +784,52 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
 .pewacakan-controls .ui-field { min-width: 0; flex: 0 1 12.5rem; font-weight: 600; }
 .pewacakan-controls select { color: var(--text-primary); }
 .pewacakan-actions { align-items: center; }
-.pewacakan-tabs { flex-wrap: wrap; }
+.pewacakan-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: var(--space-1);
+}
+.pewacakan-tabs .ui-tab { flex: 1 0 auto; white-space: nowrap; }
+.pewacakan-direction-chip { white-space: normal; }
+.pewacakan-swatch {
+  flex: 0 0 var(--space-3);
+  height: var(--space-3);
+  border: 1px solid var(--text-secondary);
+  border-radius: 50%;
+}
+.pewacakan-facts, .pewacakan-trio, .pewacakan-comparison, .pewacakan-legend, .pewacakan-petemon-fields {
+  display: grid;
+  gap: var(--space-3);
+}
+.pewacakan-facts, .pewacakan-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pewacakan-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pewacakan-petemon-fields { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; }
+.pewacakan-swap { margin-block-start: var(--space-6); }
+.pewacakan-facts dt, .pewacakan h3 { font-weight: 700; }
+.pewacakan-facts > div { border-bottom: 1px solid var(--border-subtle); padding-block: var(--space-2); }
+.pewacakan-list { list-style: disc; padding-inline-start: var(--space-5); }
+.pewacakan-disclosure {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+.pewacakan-disclosure summary { cursor: pointer; font-weight: 700; }
+.pewacakan-disclosure summary .ui-badge { margin-block: var(--space-1); }
+.pewacakan-disclosure[open] summary { margin-bottom: var(--space-2); }
+.pewacakan-disclosure table { width: 100%; text-align: start; }
+.pewacakan-disclosure th, .pewacakan-disclosure td {
+  padding: var(--space-2);
+  text-align: start;
+  border-top: 1px solid var(--border-subtle);
+}
+.pewacakan-legend { grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
+.pewacakan-legend > div {
+  padding: var(--space-2);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+}
+.pewacakan-legend dt { font-weight: 700; }
 .pewacakan-brackets {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
@@ -815,15 +860,18 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
 }
 .pewacakan-chart-scroll { overflow-x: auto; padding: var(--space-1); }
 .pewacakan-bars { display: flex; }
-.pewacakan-bars button { flex: 1 0 4.75rem; cursor: pointer; white-space: nowrap; }
+.pewacakan-bars button { flex: 1 0 5.5rem; cursor: pointer; white-space: nowrap; }
 .pewacakan-bars svg { display: block; margin-inline: auto; height: 80px; fill: var(--focus-ring); }
 .pewacakan-bars [aria-current] svg { fill: currentColor; }
 
 @media (max-width: 959px) {
   .pewacakan-attributes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pewacakan-profile-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pewacakan-profile-values > :first-child, .pewacakan-profile-values > :last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 599px) {
-  .pewacakan-pair { grid-template-columns: minmax(0, 1fr); }
+  .pewacakan-pair, .pewacakan-trio, .pewacakan-facts, .pewacakan-petemon-fields { grid-template-columns: minmax(0, 1fr); }
+  .pewacakan-swap { margin-block-start: 0; justify-self: start; }
   .pewacakan-profile-values { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); }
   .pewacakan-profile-values > div { padding-inline: var(--space-2); }
   .pewacakan-attributes { grid-template-columns: repeat(2, minmax(0, 1fr)); }

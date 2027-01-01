@@ -1,73 +1,121 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowLeftRight, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { DatePicker } from "@/components/ui/DatePicker";
-import { getPawukon } from "@/lib/wariga/pawukon";
+import { PETEMON_CULTURAL_DISCLAIMER } from "@/lib/wariga/petemon.dataset";
 import { calculatePetemon } from "@/lib/wariga/pewacakan.engine";
 import type { PetemonResult } from "@/lib/wariga/pewacakan.types";
 import { attributeTones } from "./ClassicalAttributesGrid";
-import { birthError, birthErrorMessage, useSelectedBirth } from "./birth-profiles";
+import { birthError, birthErrorMessage, useBirthProfiles, useSelectedBirth } from "./birth-profiles";
 import { civilDate, formatDayFirst, todayInBali, type Language } from "./civil-date";
 
 export function PetemonTab({ today, lang }: { today: string; lang: Language }) {
   const birth = useSelectedBirth();
+  const profiles = useBirthProfiles().filter((profile) => !birthError(profile.birth, today));
   const [first, setFirst] = useState<string>();
   const [second, setSecond] = useState("");
   const [errors, setErrors] = useState<[ReturnType<typeof birthError>, ReturnType<typeof birthError>]>([null, null]);
   const [result, setResult] = useState<PetemonResult | null>(null);
   const t = (id: string, en: string) => lang === "id" ? id : en;
   const firstDate = first ?? birth;
-  const labels = [t("Orang pertama", "First person"), t("Orang kedua", "Second person")];
+  const labels = [t("Orang A", "First person"), t("Orang B", "Second person")];
+
+  function compare(a: string, b: string) {
+    const reference = todayInBali();
+    const errorA = birthError(a, reference);
+    const errorB = birthError(b, reference);
+    setErrors([errorA, errorB]);
+    setResult(errorA || errorB ? null : calculatePetemon(civilDate(a), civilDate(b)));
+  }
+
+  function updateFirst(value: string | undefined) {
+    setFirst(value);
+    setErrors(([, b]) => [null, b]);
+    setResult(null);
+  }
+
+  const current = result?.personA.dateISO === firstDate && result.personB.dateISO === second ? result : null;
 
   return <div className="pewacakan-stack">
     <Card className="pewacakan-panel">
       <h2>{t("Bandingkan dua profil", "Compare two profiles")}</h2>
       <form className="pewacakan-stack" noValidate onSubmit={(event) => {
         event.preventDefault();
-        const reference = todayInBali();
-        const errorA = birthError(firstDate, reference);
-        const errorB = birthError(second, reference);
-        setErrors([errorA, errorB]);
-        setResult(errorA || errorB ? null : calculatePetemon(civilDate(firstDate), civilDate(second)));
+        compare(firstDate, second);
       }}>
-        <div className="pewacakan-pair">
-          {[firstDate, second].map((value, index) => <DatePicker key={index} label={labels[index]}
-            lang={t("id-ID", "en-GB")} min="0001-01-01" max={today || undefined} required
-            value={value} displayValue={formatDayFirst(value)} error={birthErrorMessage(errors[index], lang)}
+        <div className="pewacakan-petemon-fields">
+          <DatePicker label={labels[0]} lang={t("id-ID", "en-GB")} min="0001-01-01" max={today || undefined} required
+            value={firstDate} displayValue={formatDayFirst(firstDate)} error={birthErrorMessage(errors[0], lang)}
+            onChange={(event) => updateFirst(event.target.value)} />
+          <Button type="button" className="pewacakan-swap" onClick={() => {
+            setFirst(second);
+            setSecond(firstDate);
+            if (current) compare(second, firstDate);
+            else setErrors([null, null]);
+          }}><ArrowLeftRight size={16} aria-hidden />{t("Tukar tanggal", "Swap dates")}</Button>
+          <DatePicker label={labels[1]} lang={t("id-ID", "en-GB")} min="0001-01-01" max={today || undefined} required
+            value={second} displayValue={formatDayFirst(second)} error={birthErrorMessage(errors[1], lang)}
             onChange={(event) => {
-              const next = event.target.value;
-              if (index === 0) setFirst(next);
-              else setSecond(next);
-              setErrors(([a, b]) => index === 0 ? [null, b] : [a, null]);
+              setSecond(event.target.value);
+              setErrors(([a]) => [a, null]);
               setResult(null);
-            }} />)}
+            }} />
         </div>
-        <Button className="justify-self-start" variant="primary" type="submit">
-          {t("Hitung Petemon", "Calculate Petemon")}<ArrowRight size={16} aria-hidden />
-        </Button>
+        <div className="pewacakan-controls">
+          <label className="ui-field">
+            {t("Profil Orang A", "First person profile")}
+            <select className="ui-input" value={first === undefined ? "active" : profiles.some((p) => p.birth === first) ? first : "manual"}
+              onChange={(event) => updateFirst(event.target.value === "active" ? undefined : event.target.value)}>
+              <option value="active">{t("Profil kelahiran aktif", "Active birth profile")}</option>
+              <option value="manual" disabled>{t("Tanggal pilihan", "Custom date")}</option>
+              {[...new Set(profiles.map((profile) => profile.birth))].map((date) => <option key={date} value={date}>
+                {profiles.filter((profile) => profile.birth === date).map((profile) => profile.name).join(", ")} · {formatDayFirst(date)}
+              </option>)}
+            </select>
+          </label>
+          <Button variant="primary" type="submit">{t("Hitung Petemon", "Calculate Petemon")}<ArrowRight size={16} aria-hidden /></Button>
+        </div>
       </form>
     </Card>
-    {result && result.personA.dateISO === firstDate && <Card className="pewacakan-panel" aria-live="polite">
-      <h2>{t("Rincian Urip", "Urip breakdown")}</h2>
-      <div className="pewacakan-pair">
-        {[result.personA, result.personB].map((person, index) => {
-          const { saptawara, pancawara } = getPawukon(civilDate(person.dateISO)).wewaran;
-          return <div className="pewacakan-notice" key={index}>
+    {current && <>
+      <Card className="pewacakan-panel">
+        <h2>{t("Rincian Urip", "Urip breakdown")}</h2>
+        <div className="pewacakan-pair">
+          {[current.personA, current.personB].map((person, index) => <div className="pewacakan-notice" key={index}>
             <h3>{labels[index]}</h3>
             <p><time dateTime={person.dateISO}>{formatDayFirst(person.dateISO)}</time> · {person.lintangName}</p>
-            <p>{saptawara.name} ({saptawara.urip}) + {pancawara.name} ({pancawara.urip}) = <strong>{person.uripTotal} Urip</strong></p>
-          </div>;
-        })}
+            <p className="pewacakan-wewaran">{person.saptawara.toLowerCase()} ({person.uripSaptawara}) + {person.pancawara.toLowerCase()} ({person.uripPancawara}) = <strong>{person.uripTotal} Urip</strong></p>
+          </div>)}
+        </div>
+        <p className="font-mono">{current.personA.uripTotal} + {current.personB.uripTotal} = {current.combinedUrip} Urip</p>
+        {firstDate === second && <p className="wariga-muted">{t("Kedua tanggal sama. Perhitungan menggunakan Urip kelahiran yang sama untuk kedua orang.", "The dates match. Both people contribute the same birth Urip.")}</p>}
+        <div className="pewacakan-notice" lang="id" role="status">
+          <Badge tone={attributeTones[current.overall.tone]}>{current.overall.label}</Badge>
+          <p>{current.overall.summary}</p>
+        </div>
+      </Card>
+      <div className="pewacakan-trio">
+        {[current.bagi4, current.bagi5].map(({ divisor, remainder, entry }) => <Card key={divisor} className="pewacakan-panel">
+          <h2>Tenung Urip Bagi {divisor}</h2>
+          <div><Badge tone={attributeTones[entry.tone]}>{entry.name}</Badge></div>
+          <p className="font-mono">{t("Sisa", "Remainder")} · {remainder}</p>
+          <p lang="id"><strong>{entry.shortMeaning}</strong></p>
+          <p lang="id">{entry.description}</p>
+          <p className="pewacakan-notice" lang="id">{entry.advice}</p>
+        </Card>)}
+        <Card className="pewacakan-panel">
+          <h2>{t("Keselarasan Pengider-ider Pancawara", "Pengider-ider Pancawara Harmony")}</h2>
+          <div><Badge tone={attributeTones[current.pancawaraHarmony.entry.tone]}>{current.pancawaraHarmony.entry.name}</Badge></div>
+          <p lang="id">{current.pancawaraHarmony.directionPairLabel} · {current.pancawaraHarmony.elementPairLabel}</p>
+          <p lang="id">{current.pancawaraHarmony.entry.description}</p>
+          <p className="pewacakan-notice" lang="id">{current.pancawaraHarmony.entry.advice}</p>
+        </Card>
       </div>
-      <div className="pewacakan-notice">
-        <Badge tone={attributeTones[result.cycleMod4.tone]}>{result.cycleMod4.name}</Badge>
-        <p className="font-mono">{result.personA.uripTotal} + {result.personB.uripTotal} = {result.combinedUrip} · {t("Sisa bagi 4", "Remainder after dividing by 4")} = {result.cycleMod4.index}</p>
-        <p>{result.cycleMod4.description[lang]}</p>
-      </div>
-    </Card>}
+    </>}
+    <p className="pewacakan-notice" lang="id">{PETEMON_CULTURAL_DISCLAIMER}</p>
   </div>;
 }

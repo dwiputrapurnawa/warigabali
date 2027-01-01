@@ -7,12 +7,87 @@ import {
   EKAJALARESI_210_TABLE, EKAJALARESI_CATALOG, LINTANG_BY_WEWARAN, PAL_SRI_SEDANA_BRACKETS,
   PAL_SRI_SEDANA_MATRIX, PAL_SRI_SEDANA_SCORE_LEGEND,
 } from "@/lib/wariga/pewacakan.datasets";
-import { calculatePalSriSedana, calculatePetemon, calculatePewacakan } from "@/lib/wariga/pewacakan.engine";
+import { calculatePalSriSedana, calculatePetemon, calculatePewacakan, evaluatePetemon } from "@/lib/wariga/pewacakan.engine";
+import { PETEMON_CULTURAL_DISCLAIMER } from "@/lib/wariga/petemon.dataset";
 
 const date = (iso: string) => new Date(`${iso}T00:00:00+08:00`);
 const reading = (birth: string, reference = birth) => calculatePewacakan(date(birth), date(reference));
 
 describe("Pewacakan birth profiles", () => {
+  test("returns all eight layers across the Pawukon and Sasih cycles", () => {
+    const start = date("2023-12-17").getTime();
+    const sasihKeys = new Set<string>();
+    const pratitiKeys = new Set<string>();
+    const ingkelKeys = new Set<string>();
+    for (let offset = 0; offset < 400; offset += 1) {
+      const birth = new Date(start + offset * 86_400_000);
+      const result = calculatePewacakan(birth, birth);
+      const { wewaran, saka, wuku, lintang, baseElements, ingkel, pratiti } = result;
+      expect(result).toStrictEqual(JSON.parse(JSON.stringify(result)));
+      expect(wewaran).toEqual(getPawukon(birth).wewaran);
+      expect(Object.keys(wewaran)).toHaveLength(10);
+      expect(saka).toEqual(getSaka(birth));
+      expect(wuku.profile).toEqual(WUKU_PROFILES_DATASET[WUKU_ORDER[wuku.index]]);
+      expect(lintang.profile).toEqual(LINTANG_DATASET[lintang.key]);
+      expect(baseElements).toMatchObject({
+        saptawara: wewaran.saptawara,
+        pengiderIder: { pancawara: result.pancawara, urip: result.uripPancawara },
+        sasih: { number: saka?.sasihIndex, isNampih: saka?.isNampih },
+        lunarPhase: saka?.phase,
+      });
+      expect(result.ekajalaresi).toEqual(EKAJALARESI_CATALOG[EKAJALARESI_210_TABLE[result.pawukonDay]]);
+      expect(result.watekAlit.name).toBe(result.pewatekan.alit);
+      expect(result.watekMadya.name).toBe(result.pewatekan.madya);
+      expect(pratiti).toEqual(getPratitiForDate(birth));
+      expect(result.palSriSedana.brackets.map(({ score }) => score)).toEqual(PAL_SRI_SEDANA_MATRIX[result.uripTotal]);
+      expect(result.specialBirthDays).toMatchObject({ isPurnama: saka?.isPurnama, isTilem: saka?.isTilem });
+      expect(result.kandaPat.birthSymbols).toHaveLength(4);
+      expect(result.kandaPat.source.url).toMatch(/^https:/);
+      sasihKeys.add(baseElements.sasih?.key ?? "");
+      pratitiKeys.add(pratiti?.key ?? "");
+      ingkelKeys.add(ingkel.key);
+    }
+    expect(sasihKeys.size).toBe(12);
+    expect(pratitiKeys.size).toBe(12);
+    expect(ingkelKeys.size).toBe(6);
+  });
+
+  test.each([
+    ["2024-06-21", "SADHA", "Nampih Sada"],
+    ["2027-05-20", "JYESTHA", "Nampih Desta"],
+  ] as const)("uses the base Sasih profile and keeps Nampih on %s", (iso, key, sasihName) => {
+    expect(reading(iso)).toMatchObject({
+      saka: { sasihName, isNampih: true },
+      baseElements: { sasih: { key, isNampih: true } },
+    });
+  });
+
+  test("keeps Pawukon readings before the supported Saka era at the WITA boundary", () => {
+    const before = new Date("2000-01-05T15:59:59.999Z");
+    const after = new Date("2000-01-05T16:00:00Z");
+    expect(calculatePewacakan(before, after)).toMatchObject({
+      birthDateISO: "2000-01-05",
+      wewaran: getPawukon(before).wewaran,
+      saka: null,
+      baseElements: { sasih: null, lunarPhase: null },
+      pratiti: null,
+      specialBirthDays: { isPurnama: null, isTilem: null },
+    });
+    expect(calculatePewacakan(after, after).saka).toEqual(getSaka(after));
+  });
+
+  test.each([
+    ["2024-06-21", { isWukuWayang: true, isTumpek: false, isPurnama: true, isTilem: false }],
+    ["2024-06-22", { isWukuWayang: true, isTumpek: true }],
+    ["2024-01-10", { isPurnama: false, isTilem: true }],
+    ["2024-03-09", { isWukuWayang: false, sapuhLegerNote: null, isTumpek: true }],
+    ["2027-03-09", { isKajengKliwon: true, isAnggaraKasih: true }],
+    ["2027-07-21", { isBudaCemeng: true, isAnggaraKasih: false }],
+  ] as const)("detects independent special birth-day flags on %s", (iso, flags) => {
+    const { specialBirthDays } = reading(iso);
+    expect(specialBirthDays).toMatchObject(flags);
+    if (specialBirthDays.isWukuWayang) expect(specialBirthDays.sapuhLegerNote).toContain("Sapuh Leger");
+  });
   // Calendar readings use the feature plan spellings and the generated Ekajalaresi names.
   test.each([
     ["2026-05-24", 49, "Warigadean", "REDITE_UMANIS", 10, "Kala Sungsang", "Laku Pandita Sakti", "Sumur Sinaba", "Macan Katawan", "Bahu Putra"],
@@ -259,7 +334,16 @@ describe("Petemon", () => {
     const report = calculatePetemon(date(a), date(b));
     const reverse = calculatePetemon(date(b), date(a));
     expect(report).toMatchObject({ combinedUrip: total, cycleMod4: { index, name } });
-    expect(reverse).toEqual({ ...report, personA: report.personB, personB: report.personA });
+    expect(reverse).toEqual({
+      ...report,
+      personA: report.personB,
+      personB: report.personA,
+      pancawaraHarmony: {
+        ...report.pancawaraHarmony,
+        directionPairLabel: report.pancawaraHarmony.directionPairLabel.split(" × ").reverse().join(" × "),
+        elementPairLabel: report.pancawaraHarmony.elementPairLabel.split(" × ").reverse().join(" × "),
+      },
+    });
   });
 
   test("returns both WITA civil dates and their individual Lintang and Urip", () => {
@@ -279,5 +363,56 @@ describe("Petemon", () => {
     const result = calculatePetemon(birth, birth);
     expect(result.personA).toEqual(result.personB);
     expect(result).toMatchObject({ combinedUrip: 30, cycleMod4: { index: 2, name: "Dana" } });
+    expect(result).toMatchObject({
+      bagi4: { entry: { key: "DANA" } },
+      bagi5: { entry: { key: "PATI" } },
+      pancawaraHarmony: { entry: { key: "SEIRAMA" } },
+      overall: { tier: "selaras_dinamis" },
+      disclaimer: PETEMON_CULTURAL_DISCLAIMER,
+    });
+  });
+
+  test("evaluates both remainder tables for every combined Urip from 14 to 36", () => {
+    const start = date("2023-12-17").getTime();
+    const people = Array.from({ length: 35 }, (_, offset) => {
+      const birth = new Date(start + offset * 86_400_000);
+      return calculatePewacakan(birth, birth);
+    });
+    const totals = new Set<number>();
+    const tiers = new Set<string>();
+    for (const a of people) {
+      for (const b of people) {
+        const total = a.uripTotal + b.uripTotal;
+        const result = evaluatePetemon(a, b);
+        expect(result).toMatchObject({
+          combinedUrip: total,
+          bagi4: { divisor: 4, remainder: total % 4, entry: { key: ["PATI", "SRI", "DANA", "LARA"][total % 4], remainder: total % 4 } },
+          bagi5: { divisor: 5, remainder: total % 5, entry: { key: ["PATI", "SRI", "LUNGGUH", "GEDONG", "LARA"][total % 5], remainder: total % 5 } },
+          disclaimer: PETEMON_CULTURAL_DISCLAIMER,
+        });
+        totals.add(total);
+        tiers.add(result.overall.tier);
+      }
+    }
+    expect([...totals].sort((a, b) => a - b)).toEqual(Array.from({ length: 23 }, (_, index) => index + 14));
+    expect(tiers).toEqual(new Set(["sangat_selaras", "selaras_dinamis", "perlu_penyelarasan"]));
+  });
+
+  test.each([
+    ["2023-12-17", "2023-12-22", "SEIRAMA"],
+    ["2023-12-17", "2023-12-20", "PENYEIMBANG_TENGAH"],
+    ["2023-12-17", "2023-12-18", "SALING_MELENGKAPI"],
+    ["2023-12-17", "2023-12-19", "POROS_KONTRAS"],
+    ["2023-12-21", "2023-12-18", "POROS_KONTRAS"],
+  ] as const)("classifies Pengider-ider harmony for %s and %s as %s", (a, b, key) => {
+    const direct = evaluatePetemon(reading(a), reading(b));
+    expect(direct.pancawaraHarmony.entry.key).toBe(key);
+    expect(calculatePetemon(date(a), date(b))).toMatchObject({
+      bagi4: direct.bagi4,
+      bagi5: direct.bagi5,
+      pancawaraHarmony: direct.pancawaraHarmony,
+      overall: direct.overall,
+    });
+    expect(evaluatePetemon(reading(b), reading(a)).pancawaraHarmony.entry.key).toBe(key);
   });
 });

@@ -92,9 +92,25 @@ for (const viewport of viewports) {
         const t = (id: string, en: string) => lang === "id" ? id : en;
         if (lang === "en") await page.getByRole("button", { name: /Ganti bahasa ke Inggris/ }).click();
         await expect(page.locator("html")).toHaveAttribute("lang", lang);
-        await page.getByRole("tab", { name: t("Pewacakan Kelahiran", "Birth reading") }).click();
+        const overview = page.getByRole("tab", { name: t("Ringkasan", "Overview") });
+        await overview.click();
         await page.getByLabel(t("Tanggal lahir", "Birth date")).fill("2024-03-16");
         await page.getByRole("button", { name: t("Hitung", "Calculate"), exact: true }).click();
+        expect.soft(await accessibilityProblems(page), `${lang} overview`).toEqual([]);
+        await overview.focus();
+        await page.keyboard.press("ArrowRight");
+        const symbols = page.getByRole("tab", { name: t("Watak & Simbol", "Character & Symbols") });
+        await expect(symbols).toBeFocused();
+        await expect(symbols).toHaveAttribute("aria-selected", "true");
+        await page.keyboard.press("Tab");
+        await expect(page.getByRole("tabpanel")).toBeFocused();
+        await expect(page.getByRole("table")).toBeHidden();
+        await page.getByText("Wewaran 1–10", { exact: true }).click();
+        await expect(page.getByRole("table")).toBeVisible();
+        expect.soft(await accessibilityProblems(page), `${lang} symbols`).toEqual([]);
+        await symbols.focus();
+        await page.keyboard.press("ArrowRight");
+        await expect(page.getByRole("tab", { name: t("Rejeki & Hidup", "Fortune & Life") })).toBeFocused();
         const chart = page.getByRole("group", { name: t("Skor menurut rentang usia", "Scores by age bracket") });
         const brackets = chart.getByRole("button");
         await expect(brackets).toHaveCount(18);
@@ -117,15 +133,27 @@ for (const viewport of viewports) {
         await expect(brackets).toHaveCount(7);
         await expect(page.getByRole("status").filter({ hasText: "0–6" })).toContainText(t("Sedang", "Moderate"));
 
+        await page.getByLabel(t("Tanggal lahir", "Birth date")).fill("2024-06-22");
+        await page.getByRole("button", { name: t("Hitung", "Calculate"), exact: true }).click();
+        await page.getByRole("tab", { name: t("Otonan & Tradisi", "Otonan & Traditions") }).click();
+        await expect(page.getByRole("heading", { name: /Wuku Wayang.*Sapuh Leger/ })).toBeVisible();
+        expect.soft(await accessibilityProblems(page), `${lang} traditions`).toEqual([]);
+
         await page.getByRole("tab", { name: /Petemon/ }).click();
-        await page.getByLabel(t("Orang pertama", "First person")).fill("2024-02-28");
-        await page.getByLabel(t("Orang kedua", "Second person")).fill("2024-02-28");
+        await page.getByLabel(t("Orang A", "First person"), { exact: true }).fill("2024-02-28");
+        await page.getByLabel(t("Orang B", "Second person"), { exact: true }).fill("2024-02-28");
         await page.getByRole("button", { name: t("Hitung Petemon", "Calculate Petemon") }).click();
         await expect(page.getByText("Dana", { exact: true })).toBeVisible();
         await expect(page.getByText(/15 \+ 15 = 30/)).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
         await page.screenshot({ path: testInfo.outputPath(`${lang}-petemon.png`), fullPage: true, animations: "disabled" });
         expect.soft(await accessibilityProblems(page), `${lang} Petemon`).toEqual([]);
+        await page.getByRole("link", { name: t("Lihat Otonan", "View Otonan schedule"), exact: true }).click();
+        await expect(page).toHaveURL(/\/otonan$/);
+        await expect(page.getByLabel(t("Tanggal lahir", "Birth date"))).toHaveValue("2024-06-22");
+        await page.getByRole("link", { name: t("Lihat Pewacakan", "View Pewacakan") }).click();
+        await expect(page).toHaveURL(/\/pewacakan$/);
+        await expect(page.getByLabel(t("Tanggal lahir", "Birth date"))).toHaveValue("2024-06-22");
       }
       expect(problems).toEqual([]);
     });

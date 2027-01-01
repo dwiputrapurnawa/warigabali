@@ -2,11 +2,34 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { PAL_SRI_SEDANA_SCORE_LEGEND } from "@/lib/wariga/pewacakan.datasets";
 import type { PewacakanResult } from "@/lib/wariga/pewacakan.types";
 import type { Language } from "./civil-date";
+import { PengiderIderCard } from "./PengiderIderCard";
 
-export function PalSriSedanaChart({ reading, lang }: { reading: PewacakanResult; lang: Language }) {
+type Props = { reading: PewacakanResult; lang: Language };
+
+export function PalSriSedanaHighlight({ reading, lang, onOpen }: Props & { onOpen: () => void }) {
+  const { brackets, currentBracketIndex } = reading.palSriSedana;
+  const active = brackets[currentBracketIndex];
+  return <Card className="pewacakan-panel">
+    <h2>Pal Sri Sedana</h2>
+    <p>{lang === "id" ? "Rentang usia aktif" : "Current age bracket"} · {bracketLabel(active.label, lang)}</p>
+    {active.score !== null && <div className="pewacakan-actions">
+      <strong className="font-mono">{active.score}/8</strong>
+      <Badge tone="gold">{PAL_SRI_SEDANA_SCORE_LEGEND[active.score][lang]}</Badge>
+    </div>}
+    <Button type="button" className="justify-self-start" onClick={onOpen}>{lang === "id" ? "Lihat siklus lengkap" : "View full cycle"}</Button>
+  </Card>;
+}
+
+function bracketLabel(label: string, lang: Language) {
+  return lang === "id" ? label : label.replace(/ th$/, " yr");
+}
+
+export function PalSriSedanaChart({ reading, lang }: Props) {
   const { brackets, currentBracketIndex, hasVerifiedData, isWrappedCycle } = reading.palSriSedana;
   const showScores = hasVerifiedData && brackets.every(({ score }) => score !== null);
   const [selected, setSelected] = useState<number>();
@@ -15,7 +38,7 @@ export function PalSriSedanaChart({ reading, lang }: { reading: PewacakanResult;
   const activeBar = useRef<HTMLButtonElement>(null);
   const preview = brackets[hovered ?? selected ?? currentBracketIndex];
   const t = (id: string, en: string) => lang === "id" ? id : en;
-  const ageLabel = (label: string) => t(label, label.replace(/ th$/, " yr"));
+  const ageLabel = (label: string) => bracketLabel(label, lang);
   const meaning = preview?.score == null ? undefined : PAL_SRI_SEDANA_SCORE_LEGEND[preview.score][lang];
 
   useEffect(() => {
@@ -29,12 +52,19 @@ export function PalSriSedanaChart({ reading, lang }: { reading: PewacakanResult;
     }
   }, [currentBracketIndex, brackets.length, showScores]);
 
-  return <Card className="pewacakan-panel">
+  const periods = [
+    { offset: -1, title: t("Periode Lalu", "Previous Period") },
+    { offset: 0, title: t("Periode Saat Ini", "Current Period") },
+    { offset: 1, title: t("Periode Berikutnya", "Next Period") },
+  ];
+  return <><Card className="pewacakan-panel">
     <h2>Pal Sri Sedana</h2>
     <p className="wariga-muted">{t(
       `Siklus enam tahunan · Usia kini ${reading.ageYears} tahun`,
       `Six-year cycles · Current age ${reading.ageYears}`,
-    )}{isWrappedCycle && t(" · Siklus berulang", " · Cycle repeats")}</p>
+    )}</p>
+    {isWrappedCycle && <p className="pewacakan-notice"><Badge tone="gold">{t("Siklus berulang", "Cycle repeats")}</Badge>{" "}
+      {t("Siklus utama telah berulang dari rentang usia pertama.", "The primary cycle has repeated from its first age bracket.")}</p>}
     {showScores ? <>
       <div className="pewacakan-chart">
         <div className="pewacakan-axis" aria-hidden>{[8, 6, 4, 2, 0].map((tick) => <span key={tick}>{tick}</span>)}</div>
@@ -71,5 +101,37 @@ export function PalSriSedanaChart({ reading, lang }: { reading: PewacakanResult;
         </li>)}
       </ol>
     </>}
-  </Card>;
+  </Card>
+    <Card className="pewacakan-panel">
+      <h2>{t("Legenda skor", "Score legend")}</h2>
+      <dl className="pewacakan-legend">
+        {Object.entries(PAL_SRI_SEDANA_SCORE_LEGEND).map(([score, meaning]) => <div key={score}>
+          <dt className="font-mono">{score}</dt><dd>{meaning[lang]}</dd>
+        </div>)}
+      </dl>
+    </Card>
+    <div className="pewacakan-trio">
+      {periods.map(({ offset, title }) => {
+        const index = currentBracketIndex + offset;
+        const period = index < 0 && !isWrappedCycle ? undefined : brackets[(index + brackets.length) % brackets.length];
+        const nextCycle = index >= brackets.length || index < 0;
+        return <Card key={offset} className="pewacakan-panel">
+          <h3>{title}</h3>
+          {period ? <>
+            <p>{ageLabel(period.label)} {nextCycle && <Badge>{t("Batas siklus", "Cycle boundary")}</Badge>}</p>
+            {period.score !== null && <p><strong className="font-mono">{period.score}/8</strong> · {PAL_SRI_SEDANA_SCORE_LEGEND[period.score][lang]}</p>}
+          </> : <p>{t("Belum ada periode sebelumnya.", "There is no previous period yet.")}</p>}
+        </Card>;
+      })}
+    </div>
+    <div className="pewacakan-pair">
+      <Card className="pewacakan-panel">
+        <h2>{t("Kecenderungan karier", "Career tendencies")}</h2>
+        <ul className="pewacakan-actions" lang="id">
+          {reading.lintang.profile.careerTendencies.map((name) => <li key={name}><Badge>{name}</Badge></li>)}
+        </ul>
+      </Card>
+      <PengiderIderCard entry={reading.baseElements.pengiderIder} lang={lang} heading={t("Keselarasan arah", "Directional harmony")} />
+    </div>
+  </>;
 }

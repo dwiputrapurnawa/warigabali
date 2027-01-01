@@ -1,4 +1,9 @@
-import type { WukuInfo } from "./types";
+import type {
+  IngkelEntry, PengiderIderEntry, PratitiEntry, SasihBirthEntry,
+  WatekAlitKey, WatekEntry, WatekMadyaKey,
+} from "./pewacakan-elements.dataset";
+import type { PetemonPersonSummary, PetemonResult as MultiMethodPetemonResult } from "./petemon.dataset";
+import type { SakaInfo, WarigaDay, WukuInfo } from "./types";
 
 export type SaptawaraKey = "REDITE" | "SOMA" | "ANGGARA" | "BUDA" | "WRASPATI" | "SUKRA" | "SANISCARA";
 export type PancawaraKey = "UMANIS" | "PAING" | "PON" | "WAGE" | "KLIWON";
@@ -93,22 +98,52 @@ export interface PalSriSedanaBracket {
   isCurrentAge: boolean;
 }
 
+export interface SpecialBirthDays {
+  isWukuWayang: boolean;
+  sapuhLegerNote: string | null;
+  isKajengKliwon: boolean;
+  isTumpek: boolean;
+  isPurnama: boolean | null;
+  isTilem: boolean | null;
+  isBudaCemeng: boolean;
+  isAnggaraKasih: boolean;
+}
+
+export interface KandaPatReference {
+  name: string;
+  overview: BilingualText;
+  birthSymbols: readonly BilingualText[];
+  source: { title: string; url: string };
+}
+
 export interface PewacakanResult {
   birthDateISO: string;
   ageYears: number;
   saptawara: SaptawaraKey;
   pancawara: PancawaraKey;
   pawukonDay: number;
+  wewaran: WarigaDay["wewaran"];
+  saka: SakaInfo | null;
   uripSaptawara: number;
   uripPancawara: number;
   uripTotal: UripTotal;
   wuku: WukuBirthProfile;
   lintang: LintangEntry & { profile: LintangProfileEntry };
+  baseElements: {
+    saptawara: WarigaDay["wewaran"]["saptawara"];
+    pengiderIder: PengiderIderEntry;
+    sasih: (SasihBirthEntry & { isNampih: boolean }) | null;
+    lunarPhase: SakaInfo["phase"] | null;
+  };
   pararasan: WarigaAttributeEntry;
   pancasuda: WarigaAttributeEntry;
   rakam: WarigaAttributeEntry;
   ekajalaresi: WarigaAttributeEntry | null;
   pewatekan: { alit: string; madya: string };
+  watekAlit: WatekEntry<WatekAlitKey>;
+  watekMadya: WatekEntry<WatekMadyaKey>;
+  ingkel: IngkelEntry;
+  pratiti: PratitiEntry | null;
   palSriSedana: {
     uripTotal: UripTotal;
     currentBracketIndex: number;
@@ -116,11 +151,12 @@ export interface PewacakanResult {
     hasVerifiedData: boolean;
     brackets: PalSriSedanaBracket[];
   };
+  specialBirthDays: SpecialBirthDays;
+  kandaPat: KandaPatReference;
 }
 
-export interface PetemonResult {
-  personA: { dateISO: string; uripTotal: UripTotal; lintangName: string };
-  personB: { dateISO: string; uripTotal: UripTotal; lintangName: string };
-  combinedUrip: number;
+export interface PetemonResult extends MultiMethodPetemonResult {
+  personA: PetemonPersonSummary & { dateISO: string; lintangName: string };
+  personB: PetemonResult["personA"];
   cycleMod4: { index: number; name: string; tone: SentimentTone; description: BilingualText };
 }

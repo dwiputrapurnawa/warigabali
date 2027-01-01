@@ -4,24 +4,32 @@ import type { Language } from "./civil-date";
 
 export const attributeTones = { positif: "palm", netral: "neutral", waspada: "terracotta" } as const satisfies Record<SentimentTone, string>;
 
+export function classicalAttributes(reading: PewacakanResult, lang: Language) {
+  const { watekAlit, watekMadya, ingkel, pratiti } = reading;
+  return [
+    ...([
+      ["Pararasan", reading.pararasan], ["Pancasuda", reading.pancasuda],
+      ["Rakam", reading.rakam], ["Ekajalaresi", reading.ekajalaresi],
+    ] as const).map(([label, entry]) => ({ label, name: entry?.name, tone: entry?.tone, text: entry?.description[lang], language: lang })),
+    { label: "Watek Alit", ...watekAlit, text: watekAlit.description, language: "id" },
+    { label: "Watek Madya", ...watekMadya, text: watekMadya.description, language: "id" },
+    { label: "Ingkel", name: ingkel.name, text: [ingkel.simbol, ingkel.watak, ingkel.catatanDewasa].join(" · "), language: "id" },
+    { label: "Pratiti", name: pratiti?.name, tone: pratiti?.tone, text: pratiti && [pratiti.maknaFilosofis, pratiti.watak].join(" · "), language: "id" },
+  ].map((entry) => ({
+    ...entry,
+    tone: "tone" in entry ? entry.tone ?? "netral" : "netral" as const,
+    name: entry.name ?? (lang === "id" ? "Data tidak tersedia" : "Data unavailable"),
+  }));
+}
+
 export function ClassicalAttributesGrid({ reading, lang }: { reading: PewacakanResult; lang: Language }) {
-  const attributes = [
-    { label: "Pararasan", entry: reading.pararasan },
-    { label: "Pancasuda", entry: reading.pancasuda },
-    { label: "Rakam", entry: reading.rakam },
-    { label: "Ekajalaresi", entry: reading.ekajalaresi },
-    { label: "Pewatekan Alit", value: reading.pewatekan.alit },
-    { label: "Pewatekan Madya", value: reading.pewatekan.madya },
-  ];
   return <section className="pewacakan-stack" aria-labelledby="pewacakan-attributes">
     <h2 id="pewacakan-attributes">{lang === "id" ? "Atribut Wariga" : "Wariga attributes"}</h2>
-    <dl className="pewacakan-attributes">
-      {attributes.map(({ label, entry, value }) => <div key={label}>
-        <dt>{label}</dt>
-        <dd><Badge tone={entry ? attributeTones[entry.tone] : "neutral"}>
-          {entry?.name ?? value ?? (lang === "id" ? "Belum terverifikasi" : "Unverified")}
-        </Badge></dd>
-      </div>)}
-    </dl>
+    <div className="pewacakan-attributes">
+      {classicalAttributes(reading, lang).map(({ label, name, tone, text, language }) => <details className="pewacakan-disclosure" key={label}>
+        <summary>{label} <Badge tone={attributeTones[tone]}>{name}</Badge></summary>
+        {text && <p lang={language}>{text}</p>}
+      </details>)}
+    </div>
   </section>;
 }

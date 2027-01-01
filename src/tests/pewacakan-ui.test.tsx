@@ -40,7 +40,7 @@ test("renders the Wuku, Lintang, classical attributes, and cultural context for 
   expect(screen.getByRole("heading", { name: "Dungulan" })).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Tiwa-tiwa" })).toBeTruthy();
   const attrs = within(screen.getByRole("region", { name: "Wariga attributes" }));
-  for (const label of ["Pararasan", "Pancasuda", "Rakam", "Ekajalaresi", "Pewatekan Alit", "Pewatekan Madya"]) {
+  for (const label of ["Pararasan", "Pancasuda", "Rakam", "Ekajalaresi", "Watek Alit", "Watek Madya", "Ingkel", "Pratiti"]) {
     expect(attrs.getByText(label)).toBeTruthy();
   }
 });
@@ -49,6 +49,7 @@ test("renders live scores for a valid birth date", () => {
   render(<PewacakanPage />);
   enterDate("Birth date", "2024-02-28");
   fireEvent.click(screen.getByRole("button", { name: "Calculate" }));
+  fireEvent.click(screen.getByRole("button", { name: "View full cycle" }));
   expect(screen.queryByText(/Scores unavailable|Skor belum tersedia/)).toBeNull();
   const chart = screen.getByRole("group", { name: "Scores by age bracket" });
   expect(within(chart).getAllByRole("button")).toHaveLength(15);
@@ -74,7 +75,7 @@ test("exposes verified scores on focus and tap and retains the current bracket m
 
 test("validates both Petemon dates against WITA today and reveals each Urip contribution", () => {
   render(<PewacakanPage />);
-  fireEvent.click(screen.getByRole("tab", { name: "Petemon (Compatibility)" }));
+  fireEvent.click(screen.getByRole("tab", { name: "Petemon" }));
   const compare = screen.getByRole("button", { name: "Calculate Petemon" });
   fireEvent.click(compare);
   expect(screen.getAllByText("Enter a valid birth date.")).toHaveLength(2);
@@ -86,10 +87,17 @@ test("validates both Petemon dates against WITA today and reveals each Urip cont
   enterDate("Second person", "2024-02-29");
   fireEvent.click(compare);
   expect(screen.getByRole("heading", { name: "Urip breakdown" })).toBeTruthy();
-  expect(screen.getByText(/Buda \(7\) \+ Kliwon \(8\)/)).toBeTruthy();
-  expect(screen.getByText(/Wraspati \(8\) \+ Umanis \(5\)/)).toBeTruthy();
-  expect(screen.getByText("15 + 13 = 28 · Remainder after dividing by 4 = 0")).toBeTruthy();
+  expect(screen.getByText(/Buda \(7\) \+ Kliwon \(8\)/i)).toBeTruthy();
+  expect(screen.getByText(/Wraspati \(8\) \+ Umanis \(5\)/i)).toBeTruthy();
+  expect(screen.getByText("15 + 13 = 28 Urip")).toBeTruthy();
+  for (const name of ["Tenung Urip Bagi 4", "Tenung Urip Bagi 5", "Pengider-ider Pancawara Harmony"]) {
+    expect(screen.getByRole("heading", { name })).toBeTruthy();
+  }
   expect(screen.getByText("Pati")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Swap dates" }));
+  expect(screen.getByLabelText<HTMLInputElement>("First person").value).toBe("2024-02-29");
+  expect(screen.getByLabelText<HTMLInputElement>("Second person").value).toBe("2024-02-28");
+  expect(screen.getByText("13 + 15 = 28 Urip")).toBeTruthy();
   enterDate("Second person", "");
   expect(screen.queryByRole("heading", { name: "Urip breakdown" })).toBeNull();
 });
@@ -127,8 +135,45 @@ test("offers a manual summary when clipboard access fails", async () => {
   render(<PewacakanPage />);
   enterDate("Birth date", "2024-02-28");
   fireEvent.click(screen.getByRole("button", { name: "Calculate" }));
-  fireEvent.click(screen.getByRole("button", { name: "Copy summary" }));
+  fireEvent.click(screen.getByRole("button", { name: "Copy full summary" }));
   const summary = await screen.findByLabelText<HTMLTextAreaElement>("Pewacakan summary");
   expect(summary.value).toContain("Wuku Dungulan");
+  for (const heading of ["Identitas Kelahiran", "Wuku & Lintang", "Atribut Klasik", "Skor Pal Sri Sedana usia aktif", "Catatan Tradisi Khusus"]) {
+    expect(summary.value).toContain(heading);
+  }
   expect(screen.getByText("Select the summary text to copy it.").getAttribute("role")).toBe("status");
+});
+
+test("switches five linked panels while keeping the profile header available", () => {
+  const errors = vi.spyOn(console, "error");
+  const warnings = vi.spyOn(console, "warn");
+  render(<PewacakanPage />);
+  enterDate("Birth date", "2024-06-22");
+  fireEvent.click(screen.getByRole("button", { name: "Calculate" }));
+  for (const [tabName, content] of [
+    ["Overview", "Wayang"],
+    ["Character & Symbols", "Wuku iconography · Wayang"],
+    ["Fortune & Life", "Score legend"],
+    ["Otonan & Traditions", "Wuku Wayang — Sapuh Leger tradition"],
+    ["Petemon", "Compare two profiles"],
+  ]) {
+    const tab = screen.getByRole("tab", { name: tabName });
+    fireEvent.click(tab);
+    const panel = screen.getByRole("tabpanel", { name: tabName });
+    expect(tab.getAttribute("aria-controls")).toBe(panel.id);
+    expect(within(panel).getByRole("heading", { name: content })).toBeTruthy();
+    expect(screen.getByLabelText<HTMLInputElement>("Birth date").value).toBe("2024-06-22");
+  }
+  expect(screen.getByLabelText<HTMLInputElement>("First person").value).toBe("2024-06-22");
+  expect(errors).not.toHaveBeenCalled();
+  expect(warnings).not.toHaveBeenCalled();
+});
+
+test.each([["2024-02-27", 7], ["2024-03-16", 18]] as const)("renders the full Urip cycle for %s", (birth, urip) => {
+  const reading = calculatePewacakan(new Date(birth), new Date("2200-01-01"));
+  render(<PalSriSedanaChart reading={reading} lang="en" />);
+  expect(within(screen.getByRole("group", { name: "Scores by age bracket" })).getAllByRole("button")).toHaveLength(urip);
+  expect(screen.getByRole("heading", { name: "Score legend" })).toBeTruthy();
+  expect(screen.getByText("Cycle repeats")).toBeTruthy();
+  expect(screen.queryByText(/Scores unavailable|Skor belum tersedia/)).toBeNull();
 });

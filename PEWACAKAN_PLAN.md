@@ -245,6 +245,7 @@ These steps record the original two-tab implementation and its release checks.
 | `wuku-profiles.dataset.ts` | All 30 profiles follow Pawukon order. The existing bilingual reading exposes the Indonesian reference under `wuku.profile`. |
 | `lintang-profiles.dataset.ts` | All 35 Saptawara–Pancawara keys carry strengths, challenges, relationship style, and career tendencies. `lintang.profile` provides these fields while `LintangEntry` retains its existing name and bilingual summary. |
 | `pewacakan-elements.dataset.ts` | Provides Pengider-Ider, Ingkel, Watek Alit/Madya, Sasih profiles, and Pratiti. Pewacakan uses its Watek helpers. `getPratitiForDate` uses the supported WITA Saka chronology. |
+| `petemon.dataset.ts` | Supplied dataset and evaluator for Bagi 4, Bagi 5, Pengider-Ider Pancawara harmony, overall synthesis, and the cultural disclaimer. Tahap A tests cover every combined Urip from 14 through 36, all four harmony categories, and identical birth dates. Verification covers the supplied method mappings and integration. |
 
 The temporary `balinese-date-js-lib` 0.4.3 audit used UTC noon dates. It checked the entire Pawukon cycle for Ekajalaresi, Lintang classification, Pancasuda, Rakam, Pararasan, both Watek, and Ingkel, and compared Pratiti indices daily from 2000-01-06 through 2030-12-31. Lintang display spellings and Pratiti transliterations retain their existing catalog forms. Reference data and test fixtures remain local after removal of the package and script.
 
@@ -256,17 +257,23 @@ Watek Madya uses remainder order Wong, Gajah, Watu, Buta, Suku. Pratiti steps ba
 
 Extend the pure WITA engine in eight layers. Preserve existing result fields throughout the upgrade.
 
-1. Birth date, Pawukon and Saka context, Wewaran, and Urip.
-2. Wuku and expanded Lintang profiles.
-3. Pararasan, Pancasuda, Rakam, and Ekajalaresi.
-4. Pengider-Ider, Ingkel, Watek Alit, and Watek Madya.
-5. Sasih birth profile and Pratiti.
+1. WITA birth date, Pawukon, all ten Wewaran, Urip, and the Saka date.
+2. Deep Wuku profile.
+3. Expanded Lintang profile.
+4. Saptawara, Pancawara Pengider-Ider, Sasih birth profile with Nampih status, and lunar phase.
+5. Pararasan, Pancasuda, Rakam, Ekajalaresi, Watek Alit, Watek Madya, Ingkel, and Pratiti.
 6. Pal Sri Sedana scores and active cycle.
 7. Special birth-day flags derived from verified calendar markers, with independent flags when observances coincide.
-8. Kanda Pat readings backed by a documented source.
+8. A sourced educational Kanda Pat reference about the four siblings associated with birth. [Journal of Indian and Buddhist Studies, vol. 64, no. 3, note 8](https://www.jstage.jst.go.jp/article/ibk/64/3/64_KJ00010258004/_pdf#page=7).
 
-Extend Petemon from the existing Sri–Dana–Lara–Pati cycle to multiple independently sourced methods. Report the input weights, arithmetic, and outcome for each method. Require a source and anchor tests for additional Petemon methods, special birth interpretations, and Kanda Pat before implementing those rules. Preserve Pawukon-only readings for births before the supported Saka era. Run typecheck, Vitest, ESLint, and the production build before starting Tahap B.
+`calculatePetemon` delegates to `evaluatePetemon` and retains the bilingual Bagi 4 display fields for the existing tab. The expanded result includes each person's Urip weights, divisors and remainders, harmony pairing, synthesis, and disclaimer. Before 2000-01-06 WITA, the birth profile retains Pawukon readings and uses `null` for Saka-dependent fields. Wuku Wayang uses the existing Wuku dataset's Sapuh Leger note. Buda Cemeng follows Buda Wage and Anggara Kasih follows Anggara Kliwon. [Kalender Bali Rahina listing](https://kalenderbali.swift.id/rahina/2027/).
 
 ### Tahap B — Five-tab Pewacakan
 
-Design and inspect the five tabs in `design/wariga-system.pen` before implementation. The proposed tabs are Profil Kelahiran, Unsur Wariga, Pal Sri Sedana, Petemon, and Kanda Pat. Keep the shared birth-date picker and Otonan profile integration available across tabs. Verify keyboard navigation, Rahina and Wengi, Indonesian and English, and responsive layouts at 390, 768, and 1440 pixels. Run the full verification gate and production browser checks.
+- [x] Design and inspect Ringkasan, Watak & Simbol, Rejeki & Hidup, Otonan & Tradisi, and Petemon in `design/wariga-system.pen` with the existing Rahina and Wengi token export.
+- [x] Keep the shared birth picker and saved Otonan profiles above the tabs. Show the Gregorian and available Saka identity, a Pengider-ider chip, a complete Indonesian clipboard summary, and the Otonan cross-link.
+- [x] Surface the eight engine layers through the five panels, including all classical attributes, Wewaran 1–10, Pal Sri Sedana's full cycle and legend, special birth-day observances, and Kanda Pat.
+- [x] Show the three Petemon methods and overall synthesis with saved-profile selection, strict date validation, swapping, identical-date handling, and the cultural disclaimer.
+- [x] Cover the shared Otonan selection, all five panels, the Wewaran disclosure, 7- and 18-bracket cycles and wrapping, Sapuh Leger, and Petemon validation and results in tests.
+- [x] Exercise keyboard tabs, axe accessibility, console and hydration checks, and layout fit at 390, 768, and 1440 pixels in Rahina and Wengi and in ID and EN. Verify the production regression flows for the other Wariga routes.
+- [x] Pass strict typecheck, ESLint, Vitest, and the production build. Document the complete module in `README.md`.

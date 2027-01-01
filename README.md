@@ -6,9 +6,15 @@ Calendar calculations use WITA (UTC+8). The Saka chronology starts on 6 January 
 
 ## Pewacakan
 
-Open `/pewacakan` and enter a birth date or choose a saved Otonan profile. The birth reading includes Wuku, Lintang, total Urip, Pararasan, Pancasuda, Rakam, Ekajalaresi when verified, and Pewatekan. You can copy the reading or open the Otonan schedule for the selected date.
+Open `/pewacakan` and enter a birth date or choose a saved Otonan profile. The header follows that birth selection across all five tabs and when opening the Otonan schedule in the same browser tab. It shows the Gregorian and available Saka birth dates, Wuku, Lintang, total Urip, and Pengider-ider Pancawara. **Salin Ringkasan Lengkap** copies the reading in Indonesian.
 
-Pal Sri Sedana plots verified scores and highlights the current six-year bracket. The number of brackets equals the birth Urip (7–18), and the cycle repeats after the last bracket. The Petemon tab accepts two birth dates, including identical dates, and shows both Urip contributions, their sum, and the traditional Sri, Dana, Lara, or Pati result. Pewacakan is presented for Balinese cultural learning and personal reflection.
+- **Ringkasan** shows Wuku and Lintang, Pengider-ider, eight classical attributes, and the active Pal Sri Sedana period.
+- **Watak & Simbol** expands Wuku iconography, Palalintangan, the base elements and lunar phase, and the Wewaran 1–10 table.
+- **Rejeki & Hidup** charts 7–18 six-year brackets by total Urip, with an active bracket, a 0–8 score legend, adjacent periods, and a repeated-cycle notice where applicable.
+- **Otonan & Tradisi** shows the next Otonan, special birth-day observances such as Wuku Wayang and Sapuh Leger, and a sourced Kanda Pat reference.
+- **Petemon** compares two dates, including identical dates, using Tenung Urip Bagi 4, Bagi 5, and Pengider-ider Pancawara harmony. It shows both Urip contributions and the synthesis.
+
+The interface supports Rahina and Wengi and follows the app language preference. Expanded reference passages supplied in Indonesian retain their original wording. Birth dates earlier than 6 January 2000 still have Pawukon readings. Saka-dependent sections indicate when the source chronology does not cover the date. These readings support cultural learning and personal reflection.
 
 ## Development
 
