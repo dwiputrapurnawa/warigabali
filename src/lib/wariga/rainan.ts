@@ -27,15 +27,15 @@ const PAWUKON_RAINAN: Readonly<Partial<Record<number, RainanItem>>> = {
   209: rainan("saraswati", "Saraswati", "Hari suci penghormatan terhadap ilmu pengetahuan.", "A holy day honouring knowledge and learning.", "MAJOR"),
 };
 
-export function getRainan(pawukon: PawukonInfo, saka: SakaInfo): RainanItem[] {
+export function getRainan(pawukon: PawukonInfo, saka: SakaInfo | null): RainanItem[] {
   const result: RainanItem[] = [];
   const fixed = PAWUKON_RAINAN[pawukon.pawukonDay];
   if (fixed) result.push({ ...fixed, description: { ...fixed.description } });
 
-  if (saka.isPurnama) result.push(rainan("purnama", "Purnama", "Rainan bulan penuh.", "The full-moon observance."));
-  if (saka.isTilem) result.push(rainan("tilem", "Tilem", "Rainan bulan mati.", "The dark-moon observance."));
+  if (saka?.isPurnama) result.push(rainan("purnama", "Purnama", "Rainan bulan penuh.", "The full-moon observance."));
+  if (saka?.isTilem) result.push(rainan("tilem", "Tilem", "Rainan bulan mati.", "The dark-moon observance."));
 
-  if (!saka.isNampih && saka.sasihIndex === 10 && saka.phase === "PENANGGAL" && saka.day <= 3) {
+  if (saka && !saka.isNampih && saka.sasihIndex === 10 && saka.phase === "PENANGGAL" && saka.day <= 3) {
     const midnight = Date.parse(`${pawukon.dateISO}T00:00:00+08:00`);
     const daysAfterTilem = [1, 2].find((offset) => {
       const prior = getSaka(new Date(midnight - offset * 86_400_000));
@@ -47,10 +47,10 @@ export function getRainan(pawukon: PawukonInfo, saka: SakaInfo): RainanItem[] {
       result.push(rainan("ngembak-geni", "Ngembak Geni", "Hari setelah Nyepi.", "The day following Nyepi."));
     }
   }
-  if (!saka.isNampih && saka.sasihIndex === 9 && saka.isTilem) {
+  if (saka && !saka.isNampih && saka.sasihIndex === 9 && saka.isTilem) {
     result.push(rainan("tawur-kasanga", "Tawur Agung Kasanga", "Upacara pada Tilem Kasanga menjelang Nyepi.", "The ceremony on Tilem Kasanga before Nyepi."));
   }
-  if (saka.sasihIndex === 7 && saka.phase === "PANGELONG" && saka.day === 14) {
+  if (saka?.sasihIndex === 7 && saka.phase === "PANGELONG" && saka.day === 14) {
     result.push(rainan("siwa-ratri", "Siwa Ratri", "Malam perenungan dan pemujaan Siwa.", "A night of reflection and devotion to Shiva."));
   }
   if (pawukon.wewaran.triwara.name === "Kajeng" && pawukon.wewaran.pancawara.name === "Kliwon") {

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/components/layout/preferences";
 import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/Tabs";
+import type { BayuhContextOptions } from "@/lib/wariga/bayuh-oton";
 import { calculatePewacakan } from "@/lib/wariga/pewacakan.engine";
 import { useBaliToday, useSelectedBirth } from "./birth-profiles";
 import { civilDate } from "./civil-date";
@@ -22,6 +23,7 @@ export function PewacakanView() {
   const lang = useLanguage();
   const birth = useSelectedBirth();
   const today = useBaliToday();
+  const [bayuhByBirth, setBayuhByBirth] = useState<Record<string, Partial<BayuhContextOptions>>>({});
   const [tab, setTab] = useState("summary");
   const [petemonFirst, setPetemonFirst] = useState<string>();
   const [petemonResult, setPetemonResult] = useState<PetemonResult | null>(null);
@@ -34,13 +36,15 @@ export function PewacakanView() {
   const printOptions = printSelection?.birth === birth ? printSelection.options : undefined;
 
   const lifeTab = useRef<HTMLButtonElement>(null);
-  const reading = today && birth && birth <= today ? calculatePewacakan(civilDate(birth), civilDate(today)) : null;
+  const bayuhContext = bayuhByBirth[birth];
+  const reading = useMemo(() => today && birth && birth <= today
+    ? calculatePewacakan(civilDate(birth), civilDate(today), bayuhContext) : null, [birth, today, bayuhContext]);
   const t = (id: string, en: string) => lang === "id" ? id : en;
   const tabs = [
     ["summary", t("Ringkasan", "Overview")],
     ["symbols", t("Watak & Simbol", "Character & Symbols")],
     ["life", t("Rejeki & Hidup", "Fortune & Life")],
-    ["traditions", t("Otonan & Tradisi", "Otonan & Traditions")],
+    ["traditions", "Otonan & Bayuh"],
     ["petemon", "Petemon"],
   ];
   const empty = <p className="pewacakan-notice">{t("Masukkan tanggal lahir atau pilih profil Otonan untuk melihat bacaan.", "Enter a birth date or select an Otonan profile to see your reading.")}</p>;
@@ -85,7 +89,10 @@ export function PewacakanView() {
         {reading ? <PalSriSedanaChart key={birth} reading={reading} lang={lang} /> : empty}
       </TabPanel>
       <TabPanel value="traditions" className="pewacakan-stack">
-        {reading ? <PewacakanTraditions reading={reading} today={today} lang={lang} /> : empty}
+        {reading ? <PewacakanTraditions reading={reading} lang={lang}
+          onContextChange={(key, checked) => setBayuhByBirth((previous) => ({
+            ...previous, [birth]: { ...previous[birth], [key]: checked },
+          }))} /> : empty}
       </TabPanel>
       <TabPanel value="petemon" forceMount className="pewacakan-stack" hidden={tab !== "petemon"}>
         <PetemonTab today={today} lang={lang} first={petemonFirst} setFirst={setPetemonFirst}

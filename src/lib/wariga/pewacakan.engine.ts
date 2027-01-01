@@ -1,3 +1,6 @@
+import { DEFAULT_BAYUH_CONTEXT_OPTIONS, evaluateBayuhOton, findRecommendedBayuhDates, type BayuhContextOptions, type BayuhCalendarDayProbe, type BayuhBirthFlags } from "./bayuh-oton";
+import { getNextOtonanDates } from "./otonan";
+import { getRainan } from "./rainan";
 import { dayNumberToISO, getPawukon, witaDayNumber } from "./pawukon";
 import { LINTANG_DATASET } from "./lintang-profiles.dataset";
 import {
@@ -88,7 +91,23 @@ function copyAttribute(entry: WarigaAttributeEntry): WarigaAttributeEntry {
   return { ...entry, description: { ...entry.description } };
 }
 
-export function calculatePewacakan(birthDate: Date, referenceDate: Date): PewacakanResult {
+function probeBayuhDay(date: Date): BayuhCalendarDayProbe {
+  const pawukon = getPawukon(date);
+  const saka = pawukon.dateISO >= firstSupportedDate ? getSaka(date) : null;
+  const rainan = getRainan(pawukon, saka);
+  return {
+    isPurnama: saka?.isPurnama ?? false,
+    isTilem: saka?.isTilem ?? false,
+    isKajengKliwon: rainan.some(({ id }) => id === "kajeng-kliwon"),
+    isBanyuPinaruh: rainan.some(({ id }) => id === "banyu-pinaruh"),
+  };
+}
+
+export function calculatePewacakan(
+  birthDate: Date,
+  referenceDate: Date,
+  bayuhContext: Partial<BayuhContextOptions> = DEFAULT_BAYUH_CONTEXT_OPTIONS,
+): PewacakanResult {
   const { pawukon, saptawara, pancawara, urip, lintang } = getBirthClassification(birthDate);
   const ageYears = completedYears(pawukon.dateISO, dayNumberToISO(witaDayNumber(referenceDate)));
   const gedong = WUKU_GEDONG_BY_NAME[pawukon.wuku.name];
@@ -101,10 +120,36 @@ export function calculatePewacakan(birthDate: Date, referenceDate: Date): Pewaca
   const saka = pawukon.dateISO >= firstSupportedDate ? getSaka(birthDate) : null;
   const watekAlit = getWatekAlitByUrip(urip);
   const watekMadya = getWatekMadyaByUrip(urip);
-  const isWukuWayang = wukuProfile.key === "WAYANG";
+  const rainanIds = new Set(getRainan(pawukon, saka).map(({ id }) => id));
+  const flags: Required<BayuhBirthFlags> = {
+    isWukuWayang: wukuProfile.key === "WAYANG",
+    isTumpekWayang: rainanIds.has("tumpek-wayang"),
+    isKajengKliwon: rainanIds.has("kajeng-kliwon"),
+    isTumpek: lintang.saptawara === "SANISCARA" && lintang.pancawara === "KLIWON",
+    isPurnama: saka?.isPurnama ?? false,
+    isTilem: saka?.isTilem ?? false,
+    isBudaCemeng: lintang.saptawara === "BUDA" && lintang.pancawara === "WAGE",
+    isAnggaraKasih: lintang.saptawara === "ANGGARA" && lintang.pancawara === "KLIWON",
+    isGalungan: rainanIds.has("galungan"),
+    isKuningan: rainanIds.has("kuningan"),
+    isSaraswati: rainanIds.has("saraswati"),
+    isPagerwesi: rainanIds.has("pagerwesi"),
+  };
+  const pancasuda = copyAttribute(PANCASUDA[pancasudaIndex]);
+  const rakam = copyAttribute(RAKAM[rakamIndex]);
+  const ekajalaresi = ekajalaresiKey ? copyAttribute(EKAJALARESI_CATALOG[ekajalaresiKey]) : null;
+  const [nextOtonan] = getNextOtonanDates(birthDate, referenceDate, 1);
+  const bayuhOton = evaluateBayuhOton({
+    wuku: wukuProfile, saptawara: lintang.saptawara, pancawara: lintang.pancawara,
+    flags, pancasuda, rakam, ekajalaresi, contextOptions: bayuhContext,
+    recommendedDates: findRecommendedBayuhDates({
+      referenceDate, nextOtonanDate: new Date(nextOtonan + "T00:00:00+08:00"), probeDay: probeBayuhDay,
+    }),
+  });
   return {
     birthDateISO: pawukon.dateISO,
     ageYears,
+    bayuhOton,
     saptawara: lintang.saptawara,
     pancawara: lintang.pancawara,
     pawukonDay: pawukon.pawukonDay,
@@ -131,9 +176,9 @@ export function calculatePewacakan(birthDate: Date, referenceDate: Date): Pewaca
       lunarPhase: saka?.phase ?? null,
     },
     pararasan: copyAttribute(PARARASAN[urip % 10]),
-    pancasuda: copyAttribute(PANCASUDA[pancasudaIndex]),
-    rakam: copyAttribute(RAKAM[rakamIndex]),
-    ekajalaresi: ekajalaresiKey ? copyAttribute(EKAJALARESI_CATALOG[ekajalaresiKey]) : null,
+    pancasuda,
+    rakam,
+    ekajalaresi,
     pewatekan: { alit: watekAlit.name, madya: watekMadya.name },
     watekAlit: { ...watekAlit },
     watekMadya: { ...watekMadya },
@@ -141,14 +186,14 @@ export function calculatePewacakan(birthDate: Date, referenceDate: Date): Pewaca
     pratiti: saka ? { ...getPratitiForDate(birthDate) } : null,
     palSriSedana: calculatePalSriSedana(urip, ageYears),
     specialBirthDays: {
-      isWukuWayang,
-      sapuhLegerNote: isWukuWayang ? wukuProfile.catatanTradisi : null,
-      isKajengKliwon: pawukon.wewaran.triwara.name === "Kajeng" && lintang.pancawara === "KLIWON",
-      isTumpek: lintang.saptawara === "SANISCARA" && lintang.pancawara === "KLIWON",
+      isWukuWayang: flags.isWukuWayang,
+      sapuhLegerNote: flags.isWukuWayang ? wukuProfile.catatanTradisi : null,
+      isKajengKliwon: flags.isKajengKliwon,
+      isTumpek: flags.isTumpek,
       isPurnama: saka?.isPurnama ?? null,
       isTilem: saka?.isTilem ?? null,
-      isBudaCemeng: lintang.saptawara === "BUDA" && lintang.pancawara === "WAGE",
-      isAnggaraKasih: lintang.saptawara === "ANGGARA" && lintang.pancawara === "KLIWON",
+      isBudaCemeng: flags.isBudaCemeng,
+      isAnggaraKasih: flags.isAnggaraKasih,
     },
     kandaPat: structuredClone(KANDA_PAT_REFERENCE),
   };

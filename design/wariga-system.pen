@@ -62148,7 +62148,7 @@
                 {
                   "type": "frame",
                   "id": "ZEJbs",
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": "fill_container",
                   "stroke": "$border-subtle",
                   "strokeWidth": 1,
@@ -62160,13 +62160,13 @@
                     {
                       "type": "text",
                       "id": "p0kZY",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -62541,7 +62541,7 @@
                 {
                   "type": "frame",
                   "id": "mnEA2",
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": "fill_container",
                   "stroke": "$border-subtle",
                   "strokeWidth": 1,
@@ -62553,13 +62553,13 @@
                     {
                       "type": "text",
                       "id": "CHRGF",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -62934,7 +62934,7 @@
                 {
                   "type": "frame",
                   "id": "i5T9L7",
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": "fill_container",
                   "stroke": "$border-subtle",
                   "strokeWidth": 1,
@@ -62946,13 +62946,13 @@
                     {
                       "type": "text",
                       "id": "vsifE",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -63234,7 +63234,7 @@
           "id": "I3x7C",
           "x": 9600,
           "y": 0,
-          "name": "Tahap B / Rahina / 1440 / Otonan & Tradisi",
+          "name": "Tahap B / Rahina / 1440 / Otonan & Bayuh",
           "theme": {
             "mode": "Rahina"
           },
@@ -63401,7 +63401,7 @@
                 {
                   "type": "frame",
                   "id": "Q6hlB",
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": "fill_container",
                   "stroke": "$focus-ring",
                   "strokeWidth": 1,
@@ -63413,13 +63413,13 @@
                     {
                       "type": "text",
                       "id": "yE4mq",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -63755,7 +63755,7 @@
                 {
                   "type": "frame",
                   "id": "i7Bjc",
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": "fill_container",
                   "stroke": "$border-subtle",
                   "strokeWidth": 1,
@@ -63767,13 +63767,13 @@
                     {
                       "type": "text",
                       "id": "W1721s",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -64205,7 +64205,7 @@
                   "id": "fBnoh",
                   "x": 354,
                   "y": 0,
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": 110,
                   "height": 34,
                   "stroke": "$border-subtle",
@@ -64218,13 +64218,13 @@
                     {
                       "type": "text",
                       "id": "X8VjMB",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -64611,7 +64611,7 @@
                   "id": "i6IHe",
                   "x": 354,
                   "y": 0,
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": 110,
                   "height": 34,
                   "stroke": "$border-subtle",
@@ -64624,13 +64624,13 @@
                     {
                       "type": "text",
                       "id": "FQhLb",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -65017,7 +65017,7 @@
                   "id": "J3Dco",
                   "x": 354,
                   "y": 0,
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": 110,
                   "height": 34,
                   "stroke": "$border-subtle",
@@ -65030,13 +65030,13 @@
                     {
                       "type": "text",
                       "id": "mgNv7",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -65321,7 +65321,7 @@
           "id": "r4ICf",
           "x": 11080,
           "y": 0,
-          "name": "Tahap B / Rahina / 390 / Otonan & Tradisi",
+          "name": "Tahap B / Rahina / 390 / Otonan & Bayuh",
           "theme": {
             "mode": "Rahina"
           },
@@ -65497,7 +65497,7 @@
                   "id": "EK7hM",
                   "x": 126,
                   "y": 0,
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": 110,
                   "height": 34,
                   "stroke": "$focus-ring",
@@ -65510,13 +65510,13 @@
                     {
                       "type": "text",
                       "id": "xZTGZ",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -65864,7 +65864,7 @@
                   "id": "qMhlr",
                   "x": 126,
                   "y": 0,
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": 110,
                   "height": 34,
                   "stroke": "$border-subtle",
@@ -65877,13 +65877,13 @@
                     {
                       "type": "text",
                       "id": "fHVAs",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -66300,7 +66300,7 @@
                 {
                   "type": "frame",
                   "id": "VycDX",
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": "fill_container",
                   "stroke": "$border-subtle",
                   "strokeWidth": 1,
@@ -66312,13 +66312,13 @@
                     {
                       "type": "text",
                       "id": "i0fvN",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -66693,7 +66693,7 @@
                 {
                   "type": "frame",
                   "id": "O4r6No",
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": "fill_container",
                   "stroke": "$border-subtle",
                   "strokeWidth": 1,
@@ -66705,13 +66705,13 @@
                     {
                       "type": "text",
                       "id": "Qvyjb",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -67086,7 +67086,7 @@
                 {
                   "type": "frame",
                   "id": "LGaZA",
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": "fill_container",
                   "stroke": "$border-subtle",
                   "strokeWidth": 1,
@@ -67098,13 +67098,13 @@
                     {
                       "type": "text",
                       "id": "pBFfw",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -67386,7 +67386,7 @@
           "id": "Dh5L0",
           "x": 9600,
           "y": 1000,
-          "name": "Tahap B / Wengi / 1440 / Otonan & Tradisi",
+          "name": "Tahap B / Wengi / 1440 / Otonan & Bayuh",
           "theme": {
             "mode": "Wengi"
           },
@@ -67553,7 +67553,7 @@
                 {
                   "type": "frame",
                   "id": "K70cxF",
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": "fill_container",
                   "stroke": "$focus-ring",
                   "strokeWidth": 1,
@@ -67565,13 +67565,13 @@
                     {
                       "type": "text",
                       "id": "IG91e",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -67907,7 +67907,7 @@
                 {
                   "type": "frame",
                   "id": "u9Pzv",
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": "fill_container",
                   "stroke": "$border-subtle",
                   "strokeWidth": 1,
@@ -67919,13 +67919,13 @@
                     {
                       "type": "text",
                       "id": "PFORv",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -68357,7 +68357,7 @@
                   "id": "B1Qdhh",
                   "x": 354,
                   "y": 0,
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": 110,
                   "height": 34,
                   "stroke": "$border-subtle",
@@ -68370,13 +68370,13 @@
                     {
                       "type": "text",
                       "id": "DHZpj",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -68763,7 +68763,7 @@
                   "id": "L7jVxV",
                   "x": 354,
                   "y": 0,
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": 110,
                   "height": 34,
                   "stroke": "$border-subtle",
@@ -68776,13 +68776,13 @@
                     {
                       "type": "text",
                       "id": "h1nlw",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -69169,7 +69169,7 @@
                   "id": "qup2H",
                   "x": 354,
                   "y": 0,
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": 110,
                   "height": 34,
                   "stroke": "$border-subtle",
@@ -69182,13 +69182,13 @@
                     {
                       "type": "text",
                       "id": "IlsKV",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -69473,7 +69473,7 @@
           "id": "zXpkt",
           "x": 11080,
           "y": 1000,
-          "name": "Tahap B / Wengi / 390 / Otonan & Tradisi",
+          "name": "Tahap B / Wengi / 390 / Otonan & Bayuh",
           "theme": {
             "mode": "Wengi"
           },
@@ -69649,7 +69649,7 @@
                   "id": "A7r7t",
                   "x": 126,
                   "y": 0,
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": 110,
                   "height": 34,
                   "stroke": "$focus-ring",
@@ -69662,13 +69662,13 @@
                     {
                       "type": "text",
                       "id": "rJzyM",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -70016,7 +70016,7 @@
                   "id": "u1SX8P",
                   "x": 126,
                   "y": 0,
-                  "name": "Otonan & Tradisi",
+                  "name": "Otonan & Bayuh",
                   "width": 110,
                   "height": 34,
                   "stroke": "$border-subtle",
@@ -70029,13 +70029,13 @@
                     {
                       "type": "text",
                       "id": "XrdRc",
-                      "name": "Otonan & Tradisi",
+                      "name": "Otonan & Bayuh",
                       "width": "fill_container",
                       "fill": "$text-primary",
                       "fontFamily": "$font-sans",
                       "fontSize": 12,
                       "fontWeight": "normal",
-                      "content": "Otonan & Tradisi",
+                      "content": "Otonan & Bayuh",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -72622,6 +72622,2188 @@
               "fontWeight": "normal",
               "content": "Warisan budaya Bali dan refleksi pribadi.",
               "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "RDhLc",
+          "x": 0,
+          "y": 10991,
+          "name": "Tahap B / Rahina / 1440 / Otonan & Bayuh / Panel detail",
+          "theme": {
+            "mode": "Rahina"
+          },
+          "width": 960,
+          "fill": "$bg-canvas",
+          "layout": "vertical",
+          "gap": "$space-3",
+          "padding": "$space-4",
+          "children": [
+            {
+              "type": "text",
+              "id": "sCY1E",
+              "name": "Indikasi Bayuh Oton (Tindak Lanjut Pewacakan)",
+              "width": "fill_container",
+              "fill": "$text-primary",
+              "fontFamily": "$font-display",
+              "fontSize": "$heading-md",
+              "fontWeight": "normal",
+              "content": "Indikasi Bayuh Oton (Tindak Lanjut Pewacakan)",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "YnX4Q",
+              "name": "Indikasi Bayuh Khusus (Sapuh Leger)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "MgH3r",
+                  "name": "Indikasi Bayuh Khusus (Sapuh Leger)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Indikasi Bayuh Khusus (Sapuh Leger)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "V0QGR",
+                  "name": "Terdeteksi Kelahiran Wuku Wayang — Tradisi Sapuh Leger",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Terdeteksi Kelahiran Wuku Wayang — Tradisi Sapuh Leger",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "r5tU1",
+                  "name": "Pertimbangkan bimbingan Sulinggih atau Dalang Sapuh Leger.",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Pertimbangkan bimbingan Sulinggih atau Dalang Sapuh Leger.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nsLY7",
+              "name": "Indikasi terdeteksi",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "oHsoO",
+                  "name": "Indikasi terdeteksi",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Indikasi terdeteksi",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "B59ft",
+                  "name": "Tingkat 1 · Wuku Wayang",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tingkat 1 · Wuku Wayang",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "OP9RI",
+                  "name": "Kelahiran Tumpek Wayang (Saniscara Kliwon Wayang)",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Kelahiran Tumpek Wayang (Saniscara Kliwon Wayang)",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "T5cGH",
+              "name": "Faktor Konteks Tambahan (Opsional)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "vQDok",
+                  "name": "Faktor Konteks Tambahan (Opsional)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Faktor Konteks Tambahan (Opsional)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "cu2Ii",
+                  "name": "☐ Otonan bertemu (Oton Matemu)",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Otonan bertemu (Oton Matemu)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "dtDvE",
+                  "name": "☐ Lahir saat gerhana",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Lahir saat gerhana",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "HwLmk",
+                  "name": "☐ Kelahiran khusus keluarga / petunjuk Griya",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Kelahiran khusus keluarga / petunjuk Griya",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "LgY8t",
+                  "name": "☐ Belum pernah melaksanakan Bayuh Oton",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Belum pernah melaksanakan Bayuh Oton",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "C4wJw",
+              "name": "Referensi Penyelarasan",
+              "width": "fill_container",
+              "gap": "$space-3",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "JpOie",
+                  "name": "Sesayut",
+                  "width": "fill_container",
+                  "stroke": "$border-subtle",
+                  "strokeWidth": 1,
+                  "fill": "$bg-surface",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": "$space-2",
+                  "padding": "$space-4",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DcGzW",
+                      "name": "Sesayut",
+                      "width": "fill_container",
+                      "fill": "$text-primary",
+                      "fontFamily": "$font-display",
+                      "fontSize": "$heading-md",
+                      "fontWeight": "normal",
+                      "content": "Sesayut",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Fvqc6",
+                      "name": "Saniscara (Sabtu)",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Saniscara (Sabtu)",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "IP1O7",
+                      "name": "Sesayut Lara Melarad",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Sesayut Lara Melarad",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "kkSAi",
+                      "name": "Alternatif · Sesayut Sudamala / Pageh Urip",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Alternatif · Sesayut Sudamala / Pageh Urip",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "phZxU",
+                  "name": "Pengider-ider",
+                  "width": "fill_container",
+                  "stroke": "$border-subtle",
+                  "strokeWidth": 1,
+                  "fill": "$bg-surface",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": "$space-2",
+                  "padding": "$space-4",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "gKiWz",
+                      "name": "Pengider-ider",
+                      "width": "fill_container",
+                      "fill": "$text-primary",
+                      "fontFamily": "$font-display",
+                      "fontSize": "$heading-md",
+                      "fontWeight": "normal",
+                      "content": "Pengider-ider",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "V6trv",
+                      "name": "Siwa · Tengah · Panca Warna",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Siwa · Tengah · Panca Warna",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "AQmml",
+              "name": "Garis Besar Sarana",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "dFjhr",
+                  "name": "Garis Besar Sarana",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Garis Besar Sarana",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "A8u5rH",
+                  "name": "Banten Otonan & Pengambeyan",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Banten Otonan & Pengambeyan",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "bMUSa",
+                  "name": "Byakala & Prayascita",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Byakala & Prayascita",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "uPVxl",
+                  "name": "Tirtha Pengelukatan & Sesayut",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tirtha Pengelukatan & Sesayut",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "MocX3",
+                  "name": "Wayang Kulit & Tirtha Sapuh Leger",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Wayang Kulit & Tirtha Sapuh Leger",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "T4FNy",
+              "name": "Rekomendasi Waktu Pelaksanaan",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "senPw",
+                  "name": "Rekomendasi Waktu Pelaksanaan",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Rekomendasi Waktu Pelaksanaan",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "xVT5T",
+                  "name": "Otonan Berikutnya (Utama) · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Otonan Berikutnya (Utama) · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "YfVrN",
+                  "name": "Kajeng Kliwon · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Kajeng Kliwon · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "hZDTi",
+                  "name": "Purnama · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Purnama · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "PQMfL",
+                  "name": "Tilem · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tilem · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "NJlqL",
+              "name": "Catatan Desa Kala Patra",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "D32kcd",
+                  "name": "Catatan Desa Kala Patra",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Catatan Desa Kala Patra",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "MMeMz",
+                  "name": "Konfirmasikan sarana dan tata cara kepada Sulinggih, Griya, atau Jro Mangku.",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Konfirmasikan sarana dan tata cara kepada Sulinggih, Griya, atau Jro Mangku.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "T05KnJ",
+              "name": "Kanda Pat (Kanda Empat)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "FWsgM",
+                  "name": "Kanda Pat (Kanda Empat)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Kanda Pat (Kanda Empat)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "F3zYY",
+                  "name": "Darah · Air ketuban · Verniks · Ari-ari",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Darah · Air ketuban · Verniks · Ari-ari",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "mPZSK",
+          "x": 0,
+          "y": 12206,
+          "name": "Tahap B / Rahina / 390 / Otonan & Bayuh / Panel detail",
+          "theme": {
+            "mode": "Rahina"
+          },
+          "width": 390,
+          "fill": "$bg-canvas",
+          "layout": "vertical",
+          "gap": "$space-3",
+          "padding": "$space-4",
+          "children": [
+            {
+              "type": "text",
+              "id": "h4AsWN",
+              "name": "Indikasi Bayuh Oton (Tindak Lanjut Pewacakan)",
+              "width": "fill_container",
+              "fill": "$text-primary",
+              "fontFamily": "$font-display",
+              "fontSize": "$heading-md",
+              "fontWeight": "normal",
+              "content": "Indikasi Bayuh Oton (Tindak Lanjut Pewacakan)",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "BL5jn",
+              "name": "Indikasi Bayuh Khusus (Sapuh Leger)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "wxCSn",
+                  "name": "Indikasi Bayuh Khusus (Sapuh Leger)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Indikasi Bayuh Khusus (Sapuh Leger)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "M0tra5",
+                  "name": "Terdeteksi Kelahiran Wuku Wayang — Tradisi Sapuh Leger",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Terdeteksi Kelahiran Wuku Wayang — Tradisi Sapuh Leger",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "QUvPt",
+                  "name": "Pertimbangkan bimbingan Sulinggih atau Dalang Sapuh Leger.",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Pertimbangkan bimbingan Sulinggih atau Dalang Sapuh Leger.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "otHUs",
+              "name": "Indikasi terdeteksi",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "jJqRR",
+                  "name": "Indikasi terdeteksi",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Indikasi terdeteksi",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "Duq9x",
+                  "name": "Tingkat 1 · Wuku Wayang",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tingkat 1 · Wuku Wayang",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "XSsYj",
+                  "name": "Kelahiran Tumpek Wayang (Saniscara Kliwon Wayang)",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Kelahiran Tumpek Wayang (Saniscara Kliwon Wayang)",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yX5jf",
+              "name": "Faktor Konteks Tambahan (Opsional)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "fimDK",
+                  "name": "Faktor Konteks Tambahan (Opsional)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Faktor Konteks Tambahan (Opsional)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "QYQur",
+                  "name": "☐ Otonan bertemu (Oton Matemu)",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Otonan bertemu (Oton Matemu)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "AbaAm",
+                  "name": "☐ Lahir saat gerhana",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Lahir saat gerhana",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "Thkrj",
+                  "name": "☐ Kelahiran khusus keluarga / petunjuk Griya",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Kelahiran khusus keluarga / petunjuk Griya",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "ikKdz",
+                  "name": "☐ Belum pernah melaksanakan Bayuh Oton",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Belum pernah melaksanakan Bayuh Oton",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "F9zXL",
+              "name": "Referensi Penyelarasan",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$space-3",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "PI8pc",
+                  "name": "Sesayut",
+                  "width": "fill_container",
+                  "stroke": "$border-subtle",
+                  "strokeWidth": 1,
+                  "fill": "$bg-surface",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": "$space-2",
+                  "padding": "$space-4",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ryjlq",
+                      "name": "Sesayut",
+                      "width": "fill_container",
+                      "fill": "$text-primary",
+                      "fontFamily": "$font-display",
+                      "fontSize": "$heading-md",
+                      "fontWeight": "normal",
+                      "content": "Sesayut",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XJa6U",
+                      "name": "Saniscara (Sabtu)",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Saniscara (Sabtu)",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xQcq0",
+                      "name": "Sesayut Lara Melarad",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Sesayut Lara Melarad",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "KsIuW",
+                      "name": "Alternatif · Sesayut Sudamala / Pageh Urip",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Alternatif · Sesayut Sudamala / Pageh Urip",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o0JHdW",
+                  "name": "Pengider-ider",
+                  "width": "fill_container",
+                  "stroke": "$border-subtle",
+                  "strokeWidth": 1,
+                  "fill": "$bg-surface",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": "$space-2",
+                  "padding": "$space-4",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Q29ha",
+                      "name": "Pengider-ider",
+                      "width": "fill_container",
+                      "fill": "$text-primary",
+                      "fontFamily": "$font-display",
+                      "fontSize": "$heading-md",
+                      "fontWeight": "normal",
+                      "content": "Pengider-ider",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "uN9Xe",
+                      "name": "Siwa · Tengah · Panca Warna",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Siwa · Tengah · Panca Warna",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "EMDQM",
+              "name": "Garis Besar Sarana",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "b9nT4",
+                  "name": "Garis Besar Sarana",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Garis Besar Sarana",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "cTTdp",
+                  "name": "Banten Otonan & Pengambeyan",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Banten Otonan & Pengambeyan",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "LFx3y",
+                  "name": "Byakala & Prayascita",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Byakala & Prayascita",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "r565gS",
+                  "name": "Tirtha Pengelukatan & Sesayut",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tirtha Pengelukatan & Sesayut",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "VS4ui",
+                  "name": "Wayang Kulit & Tirtha Sapuh Leger",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Wayang Kulit & Tirtha Sapuh Leger",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FV9y8",
+              "name": "Rekomendasi Waktu Pelaksanaan",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "pBG4G",
+                  "name": "Rekomendasi Waktu Pelaksanaan",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Rekomendasi Waktu Pelaksanaan",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "cX9Lm",
+                  "name": "Otonan Berikutnya (Utama) · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Otonan Berikutnya (Utama) · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "mBEZF",
+                  "name": "Kajeng Kliwon · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Kajeng Kliwon · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "NpOom",
+                  "name": "Purnama · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Purnama · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "K7zWO6",
+                  "name": "Tilem · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tilem · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "llvR0",
+              "name": "Catatan Desa Kala Patra",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "nIw58",
+                  "name": "Catatan Desa Kala Patra",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Catatan Desa Kala Patra",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "m75aOc",
+                  "name": "Konfirmasikan sarana dan tata cara kepada Sulinggih, Griya, atau Jro Mangku.",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Konfirmasikan sarana dan tata cara kepada Sulinggih, Griya, atau Jro Mangku.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OPyz8",
+              "name": "Kanda Pat (Kanda Empat)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "VGEaW",
+                  "name": "Kanda Pat (Kanda Empat)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Kanda Pat (Kanda Empat)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "uwPj3",
+                  "name": "Darah · Air ketuban · Verniks · Ari-ari",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Darah · Air ketuban · Verniks · Ari-ari",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "D7TYi5",
+          "x": 0,
+          "y": 13616,
+          "name": "Tahap B / Wengi / 1440 / Otonan & Bayuh / Panel detail",
+          "theme": {
+            "mode": "Wengi"
+          },
+          "width": 960,
+          "fill": "$bg-canvas",
+          "layout": "vertical",
+          "gap": "$space-3",
+          "padding": "$space-4",
+          "children": [
+            {
+              "type": "text",
+              "id": "xOuT6",
+              "name": "Indikasi Bayuh Oton (Tindak Lanjut Pewacakan)",
+              "width": "fill_container",
+              "fill": "$text-primary",
+              "fontFamily": "$font-display",
+              "fontSize": "$heading-md",
+              "fontWeight": "normal",
+              "content": "Indikasi Bayuh Oton (Tindak Lanjut Pewacakan)",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "qprlf",
+              "name": "Indikasi Bayuh Khusus (Sapuh Leger)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ZkUE1",
+                  "name": "Indikasi Bayuh Khusus (Sapuh Leger)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Indikasi Bayuh Khusus (Sapuh Leger)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "FKq8M",
+                  "name": "Terdeteksi Kelahiran Wuku Wayang — Tradisi Sapuh Leger",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Terdeteksi Kelahiran Wuku Wayang — Tradisi Sapuh Leger",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "nmDUd",
+                  "name": "Pertimbangkan bimbingan Sulinggih atau Dalang Sapuh Leger.",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Pertimbangkan bimbingan Sulinggih atau Dalang Sapuh Leger.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "B4jAo",
+              "name": "Indikasi terdeteksi",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "hWQzL",
+                  "name": "Indikasi terdeteksi",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Indikasi terdeteksi",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "Z3ae2l",
+                  "name": "Tingkat 1 · Wuku Wayang",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tingkat 1 · Wuku Wayang",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "yA3Qb",
+                  "name": "Kelahiran Tumpek Wayang (Saniscara Kliwon Wayang)",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Kelahiran Tumpek Wayang (Saniscara Kliwon Wayang)",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lLmOQ",
+              "name": "Faktor Konteks Tambahan (Opsional)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "JmSVo",
+                  "name": "Faktor Konteks Tambahan (Opsional)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Faktor Konteks Tambahan (Opsional)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "TAnuS",
+                  "name": "☐ Otonan bertemu (Oton Matemu)",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Otonan bertemu (Oton Matemu)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "L4I4YM",
+                  "name": "☐ Lahir saat gerhana",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Lahir saat gerhana",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "T9BqHi",
+                  "name": "☐ Kelahiran khusus keluarga / petunjuk Griya",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Kelahiran khusus keluarga / petunjuk Griya",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "E2NPeF",
+                  "name": "☐ Belum pernah melaksanakan Bayuh Oton",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Belum pernah melaksanakan Bayuh Oton",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IvYCZ",
+              "name": "Referensi Penyelarasan",
+              "width": "fill_container",
+              "gap": "$space-3",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Uyorp",
+                  "name": "Sesayut",
+                  "width": "fill_container",
+                  "stroke": "$border-subtle",
+                  "strokeWidth": 1,
+                  "fill": "$bg-surface",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": "$space-2",
+                  "padding": "$space-4",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dJQlg",
+                      "name": "Sesayut",
+                      "width": "fill_container",
+                      "fill": "$text-primary",
+                      "fontFamily": "$font-display",
+                      "fontSize": "$heading-md",
+                      "fontWeight": "normal",
+                      "content": "Sesayut",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "p1rKr",
+                      "name": "Saniscara (Sabtu)",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Saniscara (Sabtu)",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "N2pxXs",
+                      "name": "Sesayut Lara Melarad",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Sesayut Lara Melarad",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "v1kVgm",
+                      "name": "Alternatif · Sesayut Sudamala / Pageh Urip",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Alternatif · Sesayut Sudamala / Pageh Urip",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o6COkE",
+                  "name": "Pengider-ider",
+                  "width": "fill_container",
+                  "stroke": "$border-subtle",
+                  "strokeWidth": 1,
+                  "fill": "$bg-surface",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": "$space-2",
+                  "padding": "$space-4",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "F5eIt",
+                      "name": "Pengider-ider",
+                      "width": "fill_container",
+                      "fill": "$text-primary",
+                      "fontFamily": "$font-display",
+                      "fontSize": "$heading-md",
+                      "fontWeight": "normal",
+                      "content": "Pengider-ider",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XOIs1",
+                      "name": "Siwa · Tengah · Panca Warna",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Siwa · Tengah · Panca Warna",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "AcH9o",
+              "name": "Garis Besar Sarana",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "B2Z2hT",
+                  "name": "Garis Besar Sarana",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Garis Besar Sarana",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "JT2f0",
+                  "name": "Banten Otonan & Pengambeyan",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Banten Otonan & Pengambeyan",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "IwBq2",
+                  "name": "Byakala & Prayascita",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Byakala & Prayascita",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "iwLIx",
+                  "name": "Tirtha Pengelukatan & Sesayut",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tirtha Pengelukatan & Sesayut",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "s5vs5",
+                  "name": "Wayang Kulit & Tirtha Sapuh Leger",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Wayang Kulit & Tirtha Sapuh Leger",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "qhYVD",
+              "name": "Rekomendasi Waktu Pelaksanaan",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "C1EUd",
+                  "name": "Rekomendasi Waktu Pelaksanaan",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Rekomendasi Waktu Pelaksanaan",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "yi5Bz",
+                  "name": "Otonan Berikutnya (Utama) · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Otonan Berikutnya (Utama) · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "t7puB",
+                  "name": "Kajeng Kliwon · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Kajeng Kliwon · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "LozLf",
+                  "name": "Purnama · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Purnama · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "YbUJZ",
+                  "name": "Tilem · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tilem · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "em8Jq",
+              "name": "Catatan Desa Kala Patra",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "NZZs8",
+                  "name": "Catatan Desa Kala Patra",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Catatan Desa Kala Patra",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "eFvZW",
+                  "name": "Konfirmasikan sarana dan tata cara kepada Sulinggih, Griya, atau Jro Mangku.",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Konfirmasikan sarana dan tata cara kepada Sulinggih, Griya, atau Jro Mangku.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "HHHlG",
+              "name": "Kanda Pat (Kanda Empat)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "GemNc",
+                  "name": "Kanda Pat (Kanda Empat)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Kanda Pat (Kanda Empat)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "Pz8lf",
+                  "name": "Darah · Air ketuban · Verniks · Ari-ari",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Darah · Air ketuban · Verniks · Ari-ari",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Dzxxx",
+          "x": 0,
+          "y": 14831,
+          "name": "Tahap B / Wengi / 390 / Otonan & Bayuh / Panel detail",
+          "theme": {
+            "mode": "Wengi"
+          },
+          "width": 390,
+          "fill": "$bg-canvas",
+          "layout": "vertical",
+          "gap": "$space-3",
+          "padding": "$space-4",
+          "children": [
+            {
+              "type": "text",
+              "id": "TCatq",
+              "name": "Indikasi Bayuh Oton (Tindak Lanjut Pewacakan)",
+              "width": "fill_container",
+              "fill": "$text-primary",
+              "fontFamily": "$font-display",
+              "fontSize": "$heading-md",
+              "fontWeight": "normal",
+              "content": "Indikasi Bayuh Oton (Tindak Lanjut Pewacakan)",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "KWl8O",
+              "name": "Indikasi Bayuh Khusus (Sapuh Leger)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "WxS7c",
+                  "name": "Indikasi Bayuh Khusus (Sapuh Leger)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Indikasi Bayuh Khusus (Sapuh Leger)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "NhCjM",
+                  "name": "Terdeteksi Kelahiran Wuku Wayang — Tradisi Sapuh Leger",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Terdeteksi Kelahiran Wuku Wayang — Tradisi Sapuh Leger",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "aH5as",
+                  "name": "Pertimbangkan bimbingan Sulinggih atau Dalang Sapuh Leger.",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Pertimbangkan bimbingan Sulinggih atau Dalang Sapuh Leger.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Rdh5L",
+              "name": "Indikasi terdeteksi",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ZWH1Q",
+                  "name": "Indikasi terdeteksi",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Indikasi terdeteksi",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "W9hAP",
+                  "name": "Tingkat 1 · Wuku Wayang",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tingkat 1 · Wuku Wayang",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "NWo2Q",
+                  "name": "Kelahiran Tumpek Wayang (Saniscara Kliwon Wayang)",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Kelahiran Tumpek Wayang (Saniscara Kliwon Wayang)",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "SaMpW",
+              "name": "Faktor Konteks Tambahan (Opsional)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "aBlea",
+                  "name": "Faktor Konteks Tambahan (Opsional)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Faktor Konteks Tambahan (Opsional)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "x1gb2",
+                  "name": "☐ Otonan bertemu (Oton Matemu)",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Otonan bertemu (Oton Matemu)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "u1v8N",
+                  "name": "☐ Lahir saat gerhana",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Lahir saat gerhana",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "OrT9g",
+                  "name": "☐ Kelahiran khusus keluarga / petunjuk Griya",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Kelahiran khusus keluarga / petunjuk Griya",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "A1l4p",
+                  "name": "☐ Belum pernah melaksanakan Bayuh Oton",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "☐ Belum pernah melaksanakan Bayuh Oton",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "kZRSC",
+              "name": "Referensi Penyelarasan",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$space-3",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "L1uve3",
+                  "name": "Sesayut",
+                  "width": "fill_container",
+                  "stroke": "$border-subtle",
+                  "strokeWidth": 1,
+                  "fill": "$bg-surface",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": "$space-2",
+                  "padding": "$space-4",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pIg2Q",
+                      "name": "Sesayut",
+                      "width": "fill_container",
+                      "fill": "$text-primary",
+                      "fontFamily": "$font-display",
+                      "fontSize": "$heading-md",
+                      "fontWeight": "normal",
+                      "content": "Sesayut",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "YQRFE",
+                      "name": "Saniscara (Sabtu)",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Saniscara (Sabtu)",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TVSFj",
+                      "name": "Sesayut Lara Melarad",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Sesayut Lara Melarad",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "h24dg",
+                      "name": "Alternatif · Sesayut Sudamala / Pageh Urip",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Alternatif · Sesayut Sudamala / Pageh Urip",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "JlTha",
+                  "name": "Pengider-ider",
+                  "width": "fill_container",
+                  "stroke": "$border-subtle",
+                  "strokeWidth": 1,
+                  "fill": "$bg-surface",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": "$space-2",
+                  "padding": "$space-4",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "aWsyN",
+                      "name": "Pengider-ider",
+                      "width": "fill_container",
+                      "fill": "$text-primary",
+                      "fontFamily": "$font-display",
+                      "fontSize": "$heading-md",
+                      "fontWeight": "normal",
+                      "content": "Pengider-ider",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Q1bsA",
+                      "name": "Siwa · Tengah · Panca Warna",
+                      "width": "fill_container",
+                      "fill": "$text-secondary",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$body-md",
+                      "fontWeight": "normal",
+                      "content": "Siwa · Tengah · Panca Warna",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "j8BayN",
+              "name": "Garis Besar Sarana",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Z70irL",
+                  "name": "Garis Besar Sarana",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Garis Besar Sarana",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "D9Z3C",
+                  "name": "Banten Otonan & Pengambeyan",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Banten Otonan & Pengambeyan",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "oFa2w",
+                  "name": "Byakala & Prayascita",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Byakala & Prayascita",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "t4nNx",
+                  "name": "Tirtha Pengelukatan & Sesayut",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tirtha Pengelukatan & Sesayut",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "n3wUu",
+                  "name": "Wayang Kulit & Tirtha Sapuh Leger",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Wayang Kulit & Tirtha Sapuh Leger",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yFwzm",
+              "name": "Rekomendasi Waktu Pelaksanaan",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "R7a72",
+                  "name": "Rekomendasi Waktu Pelaksanaan",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Rekomendasi Waktu Pelaksanaan",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "DSj6p",
+                  "name": "Otonan Berikutnya (Utama) · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Otonan Berikutnya (Utama) · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "K4SKC",
+                  "name": "Kajeng Kliwon · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Kajeng Kliwon · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "VEZhV",
+                  "name": "Purnama · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Purnama · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "zt1LR",
+                  "name": "Tilem · Kalender Bali",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Tilem · Kalender Bali",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tNwvv",
+              "name": "Catatan Desa Kala Patra",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-elevated",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "gbeXH",
+                  "name": "Catatan Desa Kala Patra",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Catatan Desa Kala Patra",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "qUTtR",
+                  "name": "Konfirmasikan sarana dan tata cara kepada Sulinggih, Griya, atau Jro Mangku.",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Konfirmasikan sarana dan tata cara kepada Sulinggih, Griya, atau Jro Mangku.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GvPVp",
+              "name": "Kanda Pat (Kanda Empat)",
+              "width": "fill_container",
+              "stroke": "$border-subtle",
+              "strokeWidth": 1,
+              "fill": "$bg-surface",
+              "cornerRadius": "$radius-md",
+              "layout": "vertical",
+              "gap": "$space-2",
+              "padding": "$space-4",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BjSIz",
+                  "name": "Kanda Pat (Kanda Empat)",
+                  "width": "fill_container",
+                  "fill": "$text-primary",
+                  "fontFamily": "$font-display",
+                  "fontSize": "$heading-md",
+                  "fontWeight": "normal",
+                  "content": "Kanda Pat (Kanda Empat)",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "wIHdV",
+                  "name": "Darah · Air ketuban · Verniks · Ari-ari",
+                  "width": "fill_container",
+                  "fill": "$text-secondary",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$body-md",
+                  "fontWeight": "normal",
+                  "content": "Darah · Air ketuban · Verniks · Ari-ari",
+                  "textGrowth": "fixed-width"
+                }
+              ]
             }
           ]
         }

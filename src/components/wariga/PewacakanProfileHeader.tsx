@@ -22,7 +22,7 @@ function sakaLabel(reading: PewacakanResult) {
 
 function CopyPewacakanSummary({ reading, lang, printAction }: { reading: PewacakanResult; lang: Language; printAction: ReactNode }) {
   const [status, setStatus] = useState<"copied" | "manual">();
-  const { birthDateISO, wuku, lintang, ageYears, palSriSedana, baseElements } = reading;
+  const { birthDateISO, wuku, lintang, ageYears, palSriSedana, baseElements, bayuhOton } = reading;
   const bracket = palSriSedana.brackets[palSriSedana.currentBracketIndex];
   const score = bracket.score;
   const { dewa, arah, warna } = baseElements.pengiderIder;
@@ -46,6 +46,15 @@ function CopyPewacakanSummary({ reading, lang, printAction }: { reading: Pewacak
     "",
     "Catatan Tradisi Khusus",
     ...traditionNotes(reading, "id").map(({ title, text }) => `${title} · ${text}`),
+    "",
+    "Indikasi Bayuh Oton",
+    bayuhOton.badgeLabel,
+    bayuhOton.summary,
+    ...bayuhOton.triggers.map(({ title, detail }) => `• ${title} · ${detail}`),
+    `Sesayut utama · ${bayuhOton.sesayutRef.primarySesayut}`,
+    ...bayuhOton.recommendedDates.slice(0, 2).map(({ label, isoDate }) =>
+      `${label} · ${formatDate(civilDate(isoDate), "id", longDate)} · WITA`),
+    `Desa Kala Patra · ${bayuhOton.desaKalaPatraNote}`,
   ].join("\n");
   const t = (id: string, en: string) => lang === "id" ? id : en;
 

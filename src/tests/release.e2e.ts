@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const routes = ["/", "/calendar?date=2024-02-28", "/rainan", "/dewasa-ayu", "/otonan", "/pustaka"];
 const viewports = [
+  { width: 375, height: 812 },
   { width: 390, height: 844 },
   { width: 768, height: 1024 },
   { width: 1440, height: 900 },
@@ -34,8 +35,11 @@ for (const viewport of viewports) {
       const problems = browserProblems(page);
       await page.setViewportSize(viewport);
       expect((await page.goto(route))?.status()).toBe(200);
+      const skipLink = page.getByRole("link", { name: "Lewati ke konten" });
+      await expect(skipLink).toHaveCSS("clip-path", "inset(50%)");
       await page.keyboard.press("Tab");
-      await expect(page.getByRole("link", { name: "Lewati ke konten" })).toBeFocused();
+      await expect(skipLink).toBeFocused();
+      await expect(skipLink).toHaveCSS("clip-path", "none");
       await page.keyboard.press("Enter");
       await expect(page.getByRole("main")).toBeFocused();
 
@@ -55,6 +59,16 @@ for (const viewport of viewports) {
           window.scrollTo(0, 0);
         });
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+        const nav = page.getByRole("navigation", { name: lang === "id" ? "Navigasi utama" : "Primary navigation" });
+        const links = nav.getByRole("link");
+        await expect(links).toHaveCount(viewport.width < 960 ? 5 : 6);
+        expect(await links.evaluateAll((items) => items.every((item) => {
+          const bounds = item.getBoundingClientRect();
+          const label = [...item.querySelectorAll("span")].find((span) => span.getClientRects().length);
+          const text = label?.getBoundingClientRect();
+          return bounds.left >= 0 && bounds.right <= window.innerWidth
+            && text && text.left >= bounds.left && text.right <= bounds.right;
+        }))).toBe(true);
         await page.screenshot({ path: testInfo.outputPath(`${theme}.png`), animations: "disabled" });
         expect.soft(await accessibilityProblems(page), theme).toEqual([]);
         if (route.startsWith("/calendar")) {
@@ -94,6 +108,14 @@ for (const viewport of viewports) {
         await expect(page.locator("html")).toHaveAttribute("lang", lang);
         const overview = page.getByRole("tab", { name: t("Ringkasan", "Overview") });
         await overview.click();
+        const birthInput = page.getByLabel(t("Tanggal lahir", "Birth date"));
+        await birthInput.fill(theme === "rahina" ? "2024-03-15" : "2024-02-27");
+        await page.getByRole("button", { name: t("Hitung", "Calculate"), exact: true }).click();
+        const swatch = page.locator(".pewacakan-direction-chip", {
+          hasText: theme === "rahina" ? "Putih" : "Hitam",
+        }).first().locator(".pewacakan-swatch");
+        await expect(swatch).toHaveCSS("border-top-width", "1px");
+        await expect(swatch).toHaveCSS("border-top-color", theme === "rahina" ? "rgb(87, 83, 78)" : "rgb(168, 162, 158)");
         await page.getByLabel(t("Tanggal lahir", "Birth date")).fill("2024-03-16");
         await page.getByRole("button", { name: t("Hitung", "Calculate"), exact: true }).click();
         expect.soft(await accessibilityProblems(page), `${lang} overview`).toEqual([]);
@@ -131,13 +153,29 @@ for (const viewport of viewports) {
         await page.getByLabel(t("Tanggal lahir", "Birth date")).fill("2024-02-27");
         await page.getByRole("button", { name: t("Hitung", "Calculate"), exact: true }).click();
         await expect(brackets).toHaveCount(7);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
         await expect(page.getByRole("status").filter({ hasText: "0–6" })).toContainText(t("Sedang", "Moderate"));
+        const earlierCycle = new Date(Date.UTC(2024, 1, 27 - 90 * 210)).toISOString().slice(0, 10);
+        await birthInput.fill(earlierCycle);
+        await page.getByRole("button", { name: t("Hitung", "Calculate"), exact: true }).click();
+        await expect(brackets).toHaveCount(7);
+        await expect(page.getByText(t("Siklus berulang", "Cycle repeats"), { exact: true })).toBeVisible();
 
         await page.getByLabel(t("Tanggal lahir", "Birth date")).fill("2024-06-22");
         await page.getByRole("button", { name: t("Hitung", "Calculate"), exact: true }).click();
-        await page.getByRole("tab", { name: t("Otonan & Tradisi", "Otonan & Traditions") }).click();
+        await page.getByRole("tab", { name: "Otonan & Bayuh" }).click();
         await expect(page.getByRole("heading", { name: /Wuku Wayang.*Sapuh Leger/ })).toBeVisible();
         expect.soft(await accessibilityProblems(page), `${lang} traditions`).toEqual([]);
+        const recommendation = page.getByRole("link", { name: new RegExp(t("Lihat di Kalender Bali", "View in Balinese Calendar")) }).nth(1);
+        const destination = await recommendation.getAttribute("href");
+        expect(destination).toMatch(/^\/calendar\?date=\d{4}-\d{2}-\d{2}$/);
+        await recommendation.click();
+        await expect(page).toHaveURL(destination!);
+        const selectedDay = page.locator(".wariga-day[aria-pressed=true]");
+        await expect(selectedDay).toContainText(String(Number(destination!.slice(-2))));
+        await selectedDay.click();
+        await expect(page.getByRole("dialog")).toBeVisible();
+        await page.goBack();
 
         await page.getByRole("tab", { name: /Petemon/ }).click();
         await page.getByLabel(t("Orang A", "First person"), { exact: true }).fill("2024-02-28");
@@ -258,10 +296,15 @@ test("production serves page metadata, social artwork and the favicon", async ({
   expect(favicon.headers()["content-type"]).toContain("image/svg+xml");
 });
 
-for (const theme of ["rahina", "wengi"] as const) {
-  test(`Pewacakan A4 pagination in ${theme}`, async ({ page }) => {
+for (const { theme, birth, urip, wuku } of [
+  { theme: "rahina", birth: "2024-06-22", urip: 17, wuku: "Wayang" },
+  { theme: "wengi", birth: "2024-06-22", urip: 17, wuku: "Wayang" },
+  { theme: "wengi", birth: "2024-02-27", urip: 7, wuku: "Dungulan" },
+  { theme: "wengi", birth: "2024-03-16", urip: 18, wuku: "Langkir" },
+]) {
+  test(`Pewacakan A4 pagination in ${theme}, Urip ${urip}`, async ({ page }, testInfo) => {
     const problems = browserProblems(page);
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({ width: 375, height: 812 });
     await page.clock.setFixedTime(new Date("2026-02-27T16:00:00Z"));
     await page.addInitScript((value) => {
       localStorage.setItem("wariga.theme", value);
@@ -271,10 +314,12 @@ for (const theme of ["rahina", "wengi"] as const) {
       };
     }, theme);
     await page.goto("/pewacakan");
-    await page.getByLabel("Tanggal lahir", { exact: true }).fill("2024-06-21");
+    await page.getByLabel("Tanggal lahir", { exact: true }).fill(birth);
     await page.getByRole("button", { name: "Hitung", exact: true }).click();
+    await page.getByRole("tab", { name: "Otonan & Bayuh" }).click();
+    await page.getByRole("checkbox", { name: /Otonan bertemu/ }).check();
     await page.getByRole("tab", { name: "Petemon" }).click();
-    await page.getByLabel("Orang B", { exact: true }).fill("2024-06-22");
+    await page.getByLabel("Orang B", { exact: true }).fill("2024-06-21");
     await page.getByRole("button", { name: "Hitung Petemon" }).click();
     const originalTitle = await page.title();
     const report = page.locator(".pewacakan-print-report");
@@ -285,23 +330,38 @@ for (const theme of ["rahina", "wengi"] as const) {
       await expect(dialog).toHaveCSS("background-color", theme === "rahina" ? "rgb(255, 255, 255)" : "rgb(28, 26, 24)");
       const box = await dialog.boundingBox();
       expect(box?.x).toBeGreaterThanOrEqual(0);
-      expect(box && box.x + box.width).toBeLessThanOrEqual(390);
+      expect(box && box.x + box.width).toBeLessThanOrEqual(375);
       expect(await accessibilityProblems(page)).toEqual([]);
       await dialog.getByLabel("Nama Pemilik Profil").fill("Made Élina");
       await dialog.getByRole("radio", { name: new RegExp(mode) }).check();
       await dialog.getByRole("button", { name: "Cetak / Simpan PDF" }).click();
-      await expect(page.locator("body")).toHaveAttribute("data-print-title", "Pewacakan-Made-Elina-Wayang");
+      await expect(page.locator("body")).toHaveAttribute("data-print-title", "Pewacakan-Made-Elina-" + wuku);
       await page.evaluate(() => delete document.body.dataset.printTitle);
       await expect(page).toHaveTitle(originalTitle);
       await expect(report).toBeHidden();
       await page.emulateMedia({ media: "print" });
       await expect(report).toBeVisible();
       await expect(report).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(report).toHaveCSS("color", "rgb(30, 41, 59)");
+      await expect(report.getByText(wuku === "Wayang" ? "Indikasi Bayuh Khusus (Sapuh Leger)" : "Indikasi Bayuh Oton & Pengelukatan", { exact: true })).toBeVisible();
+      const svg = report.getByRole("img", { name: "Pal Sri Sedana" });
+      await expect(svg.locator(".print-score-bar")).toHaveCount(pages === 2 ? urip : 0);
+      if (pages === 2) {
+        expect((await svg.boundingBox())?.width).toBeGreaterThan(0);
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        const ageLabels = await svg.locator(".print-score-age").evaluateAll((labels) =>
+          labels.map((label) => (label as SVGTextElement).getBBox()).map(({ x, width }) => ({ x, width })));
+        expect(ageLabels).toHaveLength(urip);
+        expect(ageLabels.every(({ x }, index) => index === 0 ||
+          ageLabels[index - 1].x + ageLabels[index - 1].width < x)).toBe(true);
+        await expect(report.getByText(/Faktor Konteks: Otonan Bertemu/)).toBeVisible();
+        if (wuku === "Wayang") await expect(report.getByText(/Kelahiran Tumpek Wayang/, { exact: false })).toBeVisible();
+      }
       await expect(report.getByRole("heading", { name: "Petemon", exact: true })).toHaveCount(pages === 2 ? 1 : 0);
       await expect(page.locator(".shell-header")).toBeHidden();
       await expect(page.getByRole("tablist")).toBeHidden();
 
-      const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+      const pdf = await page.pdf({ path: testInfo.outputPath(mode + ".pdf"), preferCSSPageSize: true, printBackground: true });
       const structure = pdf.toString("latin1");
       expect([...structure.matchAll(/\/Type\s*\/Page\b/g)]).toHaveLength(pages);
       const dimensions = [...structure.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)];

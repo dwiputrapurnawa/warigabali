@@ -152,9 +152,10 @@ body {
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
+  clip-path: inset(50%);
   transform: translateY(-150%);
 }
-.skip-link:focus { transform: none; }
+.skip-link:focus { clip-path: none; transform: none; }
 
 .section-heading { display: grid; gap: var(--space-1); }
 .section-eyebrow {
@@ -881,6 +882,13 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
   .pewacakan-brackets li { overflow-wrap: anywhere; }
 }
 
+.bayuh-context { display: grid; gap: var(--space-3, 0.75rem); min-inline-size: 0; }
+.bayuh-context legend { font-weight: 700; margin-bottom: 0.75rem; }
+.bayuh-option { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+.bayuh-option input { width: 1.125rem; height: 1.125rem; margin-top: 0.2rem; accent-color: var(--focus-ring); }
+.bayuh-option label { cursor: pointer; font-weight: 600; }
+.bayuh-date + .bayuh-date { border-top: 1px solid var(--border-subtle); padding-top: 0.75rem; }
+
 .pewacakan-print-overlay {
   position: fixed;
   inset: 0;
@@ -954,6 +962,7 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
 @page pewacakan {
   size: A4 portrait;
   margin: 12mm 14mm;
+  background: white;
 }
 
 @media print {
@@ -1049,6 +1058,10 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
     font-weight: 600;
   }
 
+  .pewacakan-print-report[data-print-layout="compact"] { font-size: 8pt; line-height: 1.2; }
+  .pewacakan-print-report[data-print-layout="compact"] > * + * { margin-top: 2mm; }
+  .pewacakan-print-report[data-print-layout="compact"] .print-card { padding: 1.5mm; }
+
   .print-report-pill[data-tone="positif"] { background: #edf4ed; }
   .print-report-pill[data-tone="waspada"] { background: #f7eeea; }
 
@@ -1058,6 +1071,7 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
   .print-report-facts dd { display: inline; }
   .print-report-facts dd::before { content: " · "; }
 
+  .print-bayuh-triggers { list-style: disc; padding-left: 3.4mm; margin-block: 0.8mm; }
   .print-lintang-lists, .print-careers { margin-block: 1.5mm; }
   .print-lintang-lists ul { list-style: disc; padding-left: 3.4mm; }
   .print-careers, .print-score-legend { display: flex; flex-wrap: wrap; gap: 1mm 2mm; }
@@ -1069,6 +1083,7 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
 
   .print-score-chart { display: block; width: 100%; height: auto; break-inside: avoid; }
   .print-score-chart text { font: 600 11px var(--font-sans); text-anchor: middle; fill: #1e293b; }
+  .print-score-chart .print-score-age { font-size: 9px; }
   .print-score-bar { fill: #cbd5e1; stroke: #64748b; }
   [data-current-age] .print-score-bar { fill: #334155; stroke: #1e293b; stroke-width: 2; }
   .print-score-chart [data-current-age] text { font-weight: 800; }

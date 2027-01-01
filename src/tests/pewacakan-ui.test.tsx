@@ -154,7 +154,7 @@ test("switches five linked panels while keeping the profile header available", (
     ["Overview", "Wayang"],
     ["Character & Symbols", "Wuku iconography · Wayang"],
     ["Fortune & Life", "Score legend"],
-    ["Otonan & Traditions", "Wuku Wayang — Sapuh Leger tradition"],
+    ["Otonan & Bayuh", "Terdeteksi Kelahiran Wuku Wayang — Tradisi Sapuh Leger"],
     ["Petemon", "Compare two profiles"],
   ]) {
     const tab = screen.getByRole("tab", { name: tabName });
@@ -176,4 +176,48 @@ test.each([["2024-02-27", 7], ["2024-03-16", 18]] as const)("renders the full Ur
   expect(screen.getByRole("heading", { name: "Score legend" })).toBeTruthy();
   expect(screen.getByText("Cycle repeats")).toBeTruthy();
   expect(screen.queryByText(/Scores unavailable|Skor belum tersedia/)).toBeNull();
+});
+
+test("updates Bayuh context live and copies the active reading", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  const originalNavigator = window.navigator;
+  const clipboard = vi.spyOn(window, "navigator", "get");
+  clipboard.mockReturnValue(Object.assign(Object.create(originalNavigator), { clipboard: { writeText } }));
+  render(<PewacakanPage />);
+  enterDate("Birth date", "2023-12-17");
+  fireEvent.click(screen.getByRole("button", { name: "Calculate" }));
+  fireEvent.click(screen.getByRole("tab", { name: "Otonan & Bayuh" }));
+  const panel = within(screen.getByRole("tabpanel", { name: "Otonan & Bayuh" }));
+  expect(panel.getAllByRole("checkbox")).toHaveLength(4);
+  expect(panel.getByText("Otonan Reguler")).toBeTruthy();
+  expect(panel.queryByText("Byakala & Prayascita")).toBeNull();
+
+  const matemu = panel.getByRole("checkbox", { name: /Otonan bertemu/ });
+  fireEvent.click(matemu);
+  expect(panel.getByText("Indikasi Bayuh Oton & Pengelukatan")).toBeTruthy();
+  expect(panel.getByText(/Faktor Konteks: Otonan Bertemu/)).toBeTruthy();
+  expect(panel.getByText("Byakala & Prayascita")).toBeTruthy();
+  expect(panel.getAllByRole("link", { name: /View in Balinese Calendar/ })[0].getAttribute("href"))
+    .toMatch(/^\/calendar\?date=\d{4}-\d{2}-\d{2}$/);
+
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Copy full summary" })));
+  expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Indikasi Bayuh Oton & Pengelukatan"));
+  expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Faktor Konteks: Otonan Bertemu"));
+  expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Desa Kala Patra"));
+  fireEvent.click(matemu);
+  expect(panel.getByText("Otonan Reguler")).toBeTruthy();
+  for (const name of [/Lahir saat gerhana/, /Kelahiran khusus keluarga/]) {
+    const checkbox = panel.getByRole("checkbox", { name });
+    fireEvent.click(checkbox);
+    expect(panel.getByText("Indikasi Bayuh Oton & Pengelukatan")).toBeTruthy();
+    expect(panel.getByText("Byakala & Prayascita")).toBeTruthy();
+    fireEvent.click(checkbox);
+    expect(panel.getByText("Otonan Reguler")).toBeTruthy();
+  }
+  fireEvent.click(matemu);
+  const adult = panel.getByRole("checkbox", { name: /Belum pernah melaksanakan Bayuh Oton/ });
+  fireEvent.click(adult);
+  expect(within(panel.getByRole("status")).getByText(/usia dewasa/)).toBeTruthy();
+  fireEvent.click(adult);
+  expect(within(panel.getByRole("status")).queryByText(/usia dewasa/)).toBeNull();
 });

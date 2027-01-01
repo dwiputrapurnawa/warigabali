@@ -1,3 +1,4 @@
+import type { BayuhOtonResult } from "./bayuh-oton";
 import type {
   IngkelEntry, PengiderIderEntry, PratitiEntry, SasihBirthEntry,
   WatekAlitKey, WatekEntry, WatekMadyaKey,
@@ -117,6 +118,7 @@ export interface KandaPatReference {
 }
 
 export interface PewacakanResult {
+  bayuhOton: BayuhOtonResult;
   birthDateISO: string;
   ageYears: number;
   saptawara: SaptawaraKey;

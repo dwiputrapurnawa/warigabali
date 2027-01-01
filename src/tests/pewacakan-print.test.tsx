@@ -110,22 +110,26 @@ test.each([["2024-02-27", 7], ["2024-03-16", 18]] as const)("prints the %s full 
   expect(report.querySelectorAll(".print-wewaran tr")).toHaveLength(10);
   expect(report.querySelectorAll(".print-score-legend li")).toHaveLength(9);
   for (const text of ["Birth", "Ikonografi Wuku", "Palalintangan", "Base Elements", "Eight Classical Pillars",
-    "Pal Sri Sedana", "Otonan & Special Traditions", "Kanda Pat"]) {
+    "Pal Sri Sedana", "Otonan & Bayuh Oton Indication", "Kanda Pat"]) {
     expect(report.textContent).toContain(text);
   }
 });
 
 test("prints Sapuh Leger and omits the second page and owner in compact mode", () => {
-  const reading = calculatePewacakan(civilDate("2024-06-21"), civilDate(today));
+  const reading = calculatePewacakan(civilDate("2024-06-22"), civilDate(today), { isOtonMatemu: true, hasNeverDoneBayuhOton: true });
   const options = { owner: "", mode: "full", includePetemon: false } as const;
   const { container, rerender } = render(<PewacakanPrintReport reading={reading} today={today} lang="id"
     options={options} petemon={null} />);
-  expect(container.textContent).toMatch(/Wuku Wayang.*Sapuh Leger/);
+  expect(reading.bayuhOton.level).toBe("SAPUH_LEGER");
+  for (const text of ["Tumpek Wayang", "Oton Matemu", "Belum pernah melaksanakan Bayuh Oton", "Sesayut Lara Melarad", "Desa Kala Patra"]) {
+    expect(container.querySelector(".print-report-page-two")?.textContent).toContain(text);
+  }
   rerender(<PewacakanPrintReport reading={reading} today={today} lang="id"
     options={{ ...options, mode: "compact" }} petemon={null} />);
   expect(container.querySelector(".print-report-page-two")).toBeNull();
   expect(container.querySelector(".print-report-owner")).toBeNull();
   expect(container.textContent).toContain("Otonan berikutnya");
+  expect(container.textContent).toContain(reading.bayuhOton.badgeLabel);
 });
 
 test("restores the birth-date filename after the fallback delay when afterprint is absent", () => {

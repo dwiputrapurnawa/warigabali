@@ -2,7 +2,11 @@ import { describe, expect, test } from "vitest";
 import { getPawukon, getSaka } from "@/lib/wariga";
 import { LINTANG_DATASET } from "@/lib/wariga/lintang-profiles.dataset";
 import { WUKU_ORDER, WUKU_PROFILES_DATASET } from "@/lib/wariga/wuku-profiles.dataset";
-import { getIngkelByWukuIndex, getPratitiForDate } from "@/lib/wariga/pewacakan-elements.dataset";
+import {
+  getIngkelByWukuIndex, getPratitiForDate, PENGIDER_IDER_PANCAWARA, INGKEL_DATASET,
+  WATEK_ALIT_DATASET, WATEK_MADYA_DATASET, SASIH_BIRTH_DATASET, PRATITI_DATASET,
+} from "@/lib/wariga/pewacakan-elements.dataset";
+import { BAYUH_CONTEXT_LABELS, BAYUH_DESA_KALA_PATRA_NOTE, SAPTAWARA_SESAYUT_DATASET } from "@/lib/wariga/bayuh-oton";
 import {
   EKAJALARESI_210_TABLE, EKAJALARESI_CATALOG, LINTANG_BY_WEWARAN, PAL_SRI_SEDANA_BRACKETS,
   PAL_SRI_SEDANA_MATRIX, PAL_SRI_SEDANA_SCORE_LEGEND,
@@ -14,6 +18,21 @@ const date = (iso: string) => new Date(`${iso}T00:00:00+08:00`);
 const reading = (birth: string, reference = birth) => calculatePewacakan(date(birth), date(reference));
 
 describe("Pewacakan birth profiles", () => {
+  test("has complete element and Bayuh reference catalogs", () => {
+    expect([
+      PENGIDER_IDER_PANCAWARA, INGKEL_DATASET, WATEK_ALIT_DATASET, WATEK_MADYA_DATASET,
+      SASIH_BIRTH_DATASET, PRATITI_DATASET, BAYUH_CONTEXT_LABELS, SAPTAWARA_SESAYUT_DATASET,
+    ].map((catalog) => Object.keys(catalog).length)).toEqual([5, 6, 4, 5, 12, 12, 4, 7]);
+    expect(BAYUH_DESA_KALA_PATRA_NOTE).toContain("Desa Kala Patra");
+  });
+
+  test.each(["2024-02-28", "2024-06-21", "2024-06-22", "2025-03-29"])(
+    "agrees at UTC noon and WITA midnight for %s, including Otonan recommendations", (iso) => {
+      const noon = new Date(iso + "T12:00:00Z");
+      const midnight = date(iso);
+      expect(calculatePewacakan(noon, noon)).toEqual(calculatePewacakan(midnight, midnight));
+    },
+  );
   test("returns all eight layers across the Pawukon and Sasih cycles", () => {
     const start = date("2023-12-17").getTime();
     const sasihKeys = new Set<string>();

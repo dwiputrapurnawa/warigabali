@@ -251,7 +251,7 @@ The temporary `balinese-date-js-lib` 0.4.3 audit used UTC noon dates. It checked
 
 Watek Madya uses remainder order Wong, Gajah, Watu, Buta, Suku. Pratiti steps backward from the base Sasih using separate Penanggal and Pangelong rules. On Nguna Ratri it uses the second tithi and accounts for a change of base Sasih after a doubled Tilem. Permanent fixtures cover 2024-01-09 (Nguna Ratri), 2024-01-10 (Tilem), 2024-01-11 (Penanggal 1), 2024-01-25 (Purnama), and 2024-01-26 (Pangelong 1).
 
-## 7. Upcoming Tahap A and Tahap B
+## 7. Tahap A–D Implementation
 
 ### Tahap A — Eight-layer engine
 
@@ -281,3 +281,11 @@ Extend the pure WITA engine in eight layers. Preserve existing result fields thr
 ### Tahap C — A4 Print / Save as PDF
 
 The birth profile header opens native print options in Rahina and Wengi. An optional name appears in the report heading and suggested PDF filename. The default Lengkap layout prints all eight layers across two A4 pages. Ringkas prints the identity, eight pillars, Wuku and Lintang, active Pal Sri Sedana score, and next Otonan on one A4 page. The full layout offers a Petemon strip when the active profile is part of an evaluated pair. The report uses a light paper palette, native browser printing, and a static vector chart.
+
+### Tahap D — Bayuh Oton
+
+`src/lib/wariga/bayuh-oton.ts` evaluates the three Bayuh tiers and optional context. The Pewacakan engine reuses Pawukon, Saka, Rainan, and Otonan to supply birth flags and recommend the next Otonan plus up to three distinct Pengelukatan dates. Before the supported Saka era, Pawukon observances still contribute while lunar flags are unavailable.
+
+Tab 4 is **Otonan & Bayuh**. Its four optional checkboxes update the current birth reading, the upakara outline, and the shared export data. The report includes the indication badge in both A4 modes. Lengkap adds triggers, primary Sesayut, the top two dates, and the Desa Kala Patra note. The clipboard summary also includes the active Bayuh reading.
+
+The pre-merge browser suite includes 375 × 812 mobile and 1440 × 900 desktop. It exercises navigation label fit, the five Pewacakan panels, Bayuh links into Kalender Bali, both Pal Sri Sedana chart extremes, and compact and full A4 pagination.

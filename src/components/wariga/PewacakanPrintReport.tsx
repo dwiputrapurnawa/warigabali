@@ -1,9 +1,8 @@
 import { PAL_SRI_SEDANA_SCORE_LEGEND } from "@/lib/wariga/pewacakan.datasets";
 import type { PetemonResult, PewacakanResult } from "@/lib/wariga/pewacakan.types";
-import { getNextOtonanDates } from "@/lib/wariga/otonan";
+import { BAYUH_CONTEXT_LABELS } from "@/lib/wariga/bayuh-oton";
 import { classicalAttributes } from "./ClassicalAttributesGrid";
-import { civilDate, daysBetween, formatDate, longDate, type Language } from "./civil-date";
-import { traditionNotes } from "./PewacakanTraditions";
+import { civilDate, formatDate, longDate, type Language } from "./civil-date";
 import type { PrintOptions } from "./PewacakanPrintOptions";
 
 function PrintChart({ reading, lang }: { reading: PewacakanResult; lang: Language }) {
@@ -22,7 +21,7 @@ function PrintChart({ reading, lang }: { reading: PewacakanResult; lang: Languag
         return <g key={index} data-current-age={isCurrentAge || undefined}>
           <path className="print-score-bar" d={`M ${x - halfWidth} 168 L ${x} ${Math.min(y, 166)} L ${x + halfWidth} 168 Z`} />
           <text x={x} y={y - 7}>{score ?? "—"}</text>
-          <text x={x} y="186">{minAge}–{maxAge}</text>
+          <text className="print-score-age" x={x} y="186">{minAge}–{maxAge}</text>
         </g>;
       })}
     </svg>
@@ -42,10 +41,11 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
   const t = (id: string, en: string) => lang === "id" ? id : en;
   const missing = t("Data tidak tersedia", "Data unavailable");
   const date = (iso: string) => <time dateTime={iso}>{formatDate(civilDate(iso), lang, longDate)}</time>;
-  const { birthDateISO, wuku, lintang, saka, baseElements, wewaran, kandaPat, palSriSedana } = reading;
+  const { birthDateISO, wuku, lintang, saka, baseElements, wewaran, kandaPat, palSriSedana, bayuhOton } = reading;
   const { pengiderIder, sasih } = baseElements;
   const phase = baseElements.lunarPhase === "PENANGGAL" ? "Penanggal" : "Pangelong";
-  const [next] = getNextOtonanDates(civilDate(birthDateISO), civilDate(today), 1);
+  const [next, pengelukatan] = bayuhOton.recommendedDates;
+  const bayuhBadge = <span className="print-report-pill" data-tone={bayuhOton.tone} lang="id">{bayuhOton.badgeLabel}</span>;
   const active = palSriSedana.brackets[palSriSedana.currentBracketIndex];
   const nextLabel = t("Otonan berikutnya", "Next Otonan");
   const footer = <footer className="print-report-footer">{t(
@@ -111,7 +111,7 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
     {options.mode === "compact" ? <>
       <div className="print-card print-report-grid print-report-two">
         <p><strong>Pal Sri Sedana</strong> · {t("Usia", "Age")} {reading.ageYears} · {active.score === null ? missing : `${active.score}/8 · ${PAL_SRI_SEDANA_SCORE_LEGEND[active.score][lang]}`}</p>
-        <p><strong>{nextLabel}</strong> · {date(next)}</p>
+        <p><strong>{nextLabel}</strong> · {date(next.isoDate)} {bayuhBadge}</p>
       </div>
       {footer}
     </> : <div className="print-report-page-two">
@@ -134,11 +134,18 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
         </table>
       </div>
       <section className="print-card">
-        <h2>{t("Otonan & Tradisi Khusus", "Otonan & Special Traditions")}</h2>
-        <p><strong>{nextLabel}</strong> · {date(next)} · {daysBetween(today, next)} {t("hari lagi", "days away")}</p>
-        <dl className="print-report-facts">
-          {traditionNotes(reading, lang).map(({ title, text }) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
-        </dl>
+        <h2>{t("Otonan & Indikasi Bayuh Oton", "Otonan & Bayuh Oton Indication")}</h2>
+        <div lang="id">
+          <p>{bayuhBadge} <strong>{bayuhOton.headline}</strong></p>
+          {bayuhOton.triggers.length > 0 && <ul className="print-bayuh-triggers">
+            {bayuhOton.triggers.map(({ id, title }) => <li key={id}>{title}</li>)}
+          </ul>}
+          {bayuhOton.contextApplied.hasNeverDoneBayuhOton && <p>{BAYUH_CONTEXT_LABELS.hasNeverDoneBayuhOton.label}</p>}
+          <p><strong>Sesayut</strong> · {bayuhOton.sesayutRef.primarySesayut}</p>
+        </div>
+        <p><strong>{nextLabel}</strong> · {date(next.isoDate)} · {next.daysFromReference} {t("hari lagi", "days away")}</p>
+        {pengelukatan && <p><strong>Pengelukatan · {pengelukatan.label}</strong> · {date(pengelukatan.isoDate)}</p>}
+        <p lang="id"><strong>Desa Kala Patra</strong> · {bayuhOton.desaKalaPatraNote}</p>
         <p><strong>{kandaPat.name}</strong> · {kandaPat.overview[lang]} {kandaPat.birthSymbols.map((symbol) => symbol[lang]).join(", ")}.</p>
         <p><a href={kandaPat.source.url}>{kandaPat.source.title}</a></p>
       </section>
