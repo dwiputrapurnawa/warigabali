@@ -141,6 +141,7 @@ body {
 .shell-nav a[aria-current] { font-weight: 700; }
 .shell-main { flex: 1; padding-block: var(--space-6) var(--space-12); }
 .shell-footer {
+  border-top: 1px solid var(--border-subtle);
   padding-block: var(--space-4);
   color: var(--text-secondary);
   font-size: var(--caption-sm);
@@ -313,6 +314,7 @@ body {
 
 @media (max-width: 959px) {
   :root { --shell-inset: var(--space-4); }
+  .shell-footer { text-align: center; text-wrap: balance; }
   html { scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .header-inner { grid-template-columns: 1fr auto; min-height: 63px; gap: var(--space-3); }
@@ -1101,6 +1103,7 @@ i[data-marker="kajeng"] { border: 1px solid var(--text-secondary); border-radius
   .print-wewaran th { text-transform: capitalize; }
   .print-wewaran tr:nth-child(odd) { background: #f8fafc; }
 
+  .print-report-footer div { font-size: 8pt; }
   .print-report-footer {
     padding-top: 1.5mm;
     border-top: 1px solid #cbd5e1;

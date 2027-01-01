@@ -1,3 +1,4 @@
+import { SITE_AUTHOR, SITE_AUTHOR_URL } from "@/lib/app";
 import { PAL_SRI_SEDANA_SCORE_LEGEND } from "@/lib/wariga/pewacakan.datasets";
 import type { PetemonResult, PewacakanResult } from "@/lib/wariga/pewacakan.types";
 import { BAYUH_CONTEXT_LABELS } from "@/lib/wariga/bayuh-oton";
@@ -51,7 +52,9 @@ export function PewacakanPrintReport({ reading, today, lang, options, petemon }:
   const footer = <footer className="print-report-footer">{t(
     "Pewacakan disajikan untuk mengenal warisan budaya Bali dan sebagai bahan refleksi pribadi. Tafsirnya tidak menggantikan nasihat medis atau menentukan jalan hidup.",
     "Pewacakan offers a way to explore Balinese cultural heritage and reflect. Its interpretations do not replace medical advice or determine life outcomes.",
-  )}</footer>;
+  )}
+    <div>© {today.slice(0, 4)} Wariga Bali · <a href={SITE_AUTHOR_URL}>{SITE_AUTHOR}</a></div>
+  </footer>;
 
   return <article className="pewacakan-print-report hidden print:block" lang={lang} data-print-layout={options.mode}>
     <header className="print-report-header">

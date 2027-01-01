@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LangToggle } from "./LangToggle";
 import { ThemeMark, ThemeToggle } from "./ThemeToggle";
+import { SITE_AUTHOR, SITE_AUTHOR_URL } from "@/lib/app";
+import { useBaliToday } from "../wariga/birth-profiles";
 import { useLanguage } from "./preferences";
 
 const links = [
@@ -57,6 +59,16 @@ function NavigationLinks({ mobile = false }: { mobile?: boolean }) {
         </Link>
       ))}
     </nav>
+  );
+}
+
+export function SiteFooter() {
+  const today = useBaliToday();
+  const language = useLanguage();
+  return (
+    <footer className="shell-width shell-footer print:hidden">
+      © {today.slice(0, 4)} Wariga Bali · {language === "id" ? "Dibuat oleh" : "Created by"} <a href={SITE_AUTHOR_URL}>{SITE_AUTHOR}</a>
+    </footer>
   );
 }
 

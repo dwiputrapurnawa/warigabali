@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
 import { connection } from "next/server";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { RainanExplorer } from "@/components/wariga/RainanExplorer";
 import { todayInBali } from "@/components/wariga/civil-date";
 
-export const metadata: Metadata = {
-  title: "Rainan",
-  description: "Telusuri Galungan, Kuningan, Nyepi, dan Rainan lainnya dalam kalender Bali.",
-};
+import { pageMetadata } from "@/lib/app";
+
+export const metadata = pageMetadata("/rainan");
 
 export default async function RainanPage() {
   await connection();

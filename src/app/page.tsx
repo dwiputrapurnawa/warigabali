@@ -3,6 +3,10 @@ import { SectionHeading } from "@/components/layout/SectionHeading";
 import { todayInBali } from "@/components/wariga/civil-date";
 import { TodayDashboard } from "@/components/wariga/TodayDashboard";
 
+import { pageMetadata } from "@/lib/app";
+
+export const metadata = pageMetadata("/");
+
 export default async function Home() {
   await connection();
 

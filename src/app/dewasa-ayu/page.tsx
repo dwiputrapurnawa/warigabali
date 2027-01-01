@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
 import { connection } from "next/server";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { DewasaFinder } from "@/components/wariga/DewasaFinder";
 import { todayInBali } from "@/components/wariga/civil-date";
 
-export const metadata: Metadata = {
-  title: "Dewasa Ayu",
-  description: "Cari hari berdasarkan kategori kegiatan dan baca pertimbangan Ayu dan Ala.",
-};
+import { pageMetadata } from "@/lib/app";
+
+export const metadata = pageMetadata("/dewasa-ayu");
 
 export default async function DewasaAyuPage() {
   await connection();

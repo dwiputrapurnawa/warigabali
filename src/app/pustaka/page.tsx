@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { PustakaGlossary } from "@/components/wariga/PustakaGlossary";
 
-export const metadata: Metadata = {
-  title: "Pustaka",
-  description: "Telusuri istilah Wewaran, Wuku, Sasih, dan Dewasa dalam pustaka Wariga.",
-};
+import { pageMetadata } from "@/lib/app";
+
+export const metadata = pageMetadata("/pustaka");
 
 export default function PustakaPage() {
   return (

@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { OtonanCard } from "@/components/wariga/OtonanCard";
 
-export const metadata: Metadata = {
-  title: "Otonan",
-  description: "Hitung Otonan, lihat profil Pawukon kelahiran, dan unduh pengingat kalender.",
-};
+import { pageMetadata } from "@/lib/app";
+
+export const metadata = pageMetadata("/otonan");
 
 export default function OtonanPage() {
   return (

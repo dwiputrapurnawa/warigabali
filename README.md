@@ -48,11 +48,11 @@ To test a production server you started yourself, set `WARIGA_E2E_EXTERNAL_SERVE
 
 ## Deployment
 
-Copy `.env.example` to `.env.local` for local configuration. For a hosted release, set `WARIGA_SITE_URL` to the public HTTPS origin during build and at runtime so social image URLs use the deployed host. No database, credentials, or external font requests are required.
+Production uses [Wariga Bali](https://wariga.dwiputra.my.id). Copy `.env.example` to `.env.local` for local configuration. Set `NEXT_PUBLIC_SITE_URL=https://wariga.dwiputra.my.id` before building. Next.js embeds the origin in canonical links, social previews, and the sitemap. Rebuild when changing domains. Existing deployments can still use `WARIGA_SITE_URL` when `NEXT_PUBLIC_SITE_URL` is unset.
 
 For Docker, supply the same public origin as the build argument. The container listens on port 3000 and runs the Next.js standalone server as a non-root user.
 
 ```sh
-docker build --build-arg WARIGA_SITE_URL=https://wariga.example -t wariga-bali .
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://wariga.dwiputra.my.id -t wariga-bali .
 docker run --rm -p 3000:3000 wariga-bali
 ```

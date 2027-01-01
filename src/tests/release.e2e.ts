@@ -282,18 +282,28 @@ test("production serves page metadata, social artwork and the favicon", async ({
   await page.goto("/calendar");
   await expect(page).toHaveTitle("Kalender Bali | Wariga Bali");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /kalender bulanan Bali/);
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Wariga Bali");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Kalender Bali | Wariga Bali");
   const socialImage = await page.locator('meta[property="og:image"]').getAttribute("content");
   expect(socialImage).toBeTruthy();
   const socialURL = new URL(socialImage!, page.url());
   const image = await request.get(socialURL.pathname + socialURL.search);
   expect(image.ok()).toBe(true);
   expect(image.headers()["content-type"]).toContain("image/png");
-  const icon = await page.locator('link[rel="icon"]').getAttribute("href");
-  expect(icon).toBeTruthy();
-  const favicon = await request.get(icon!);
-  expect(favicon.ok()).toBe(true);
-  expect(favicon.headers()["content-type"]).toContain("image/svg+xml");
+  const png = await image.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  const manifestURL = await page.locator('link[rel="manifest"]').getAttribute("href");
+  const manifest = await request.get(manifestURL!);
+  expect(manifest.ok()).toBe(true);
+  const app: { icons: { src: string }[] } = await manifest.json();
+  const icons = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll(
+    links => links.map(link => link.getAttribute("href")),
+  );
+  expect(icons).toEqual(expect.arrayContaining(["/favicon.svg", "/favicon-32.png", "/apple-touch-icon.png"]));
+  for (const path of new Set([...icons, ...app.icons.map(icon => icon.src)])) {
+    const asset = await request.get(path!);
+    expect(asset.ok()).toBe(true);
+    expect(asset.headers()["content-type"]).toContain(path?.endsWith(".svg") ? "image/svg+xml" : "image/png");
+  }
 });
 
 for (const { theme, birth, urip, wuku } of [
@@ -322,6 +332,11 @@ for (const { theme, birth, urip, wuku } of [
     await page.getByLabel("Orang B", { exact: true }).fill("2024-06-21");
     await page.getByRole("button", { name: "Hitung Petemon" }).click();
     const originalTitle = await page.title();
+    const year = await page.evaluate(() => new Intl.DateTimeFormat("en", {
+      year: "numeric", timeZone: "Asia/Makassar",
+    }).format());
+    const webFooter = page.locator(".shell-footer");
+    await expect(webFooter).toHaveText(`© ${year} Wariga Bali · Dibuat oleh Ida Bagus Dwi Putra Purnawa`);
     const report = page.locator(".pewacakan-print-report");
 
     for (const [mode, pages] of [["Lengkap", 2], ["Ringkas", 1]] as const) {
@@ -341,6 +356,10 @@ for (const { theme, birth, urip, wuku } of [
       await expect(report).toBeHidden();
       await page.emulateMedia({ media: "print" });
       await expect(report).toBeVisible();
+      await expect(webFooter).toBeHidden();
+      await expect(report.locator(".print-report-footer div")).toHaveText(
+        `© ${year} Wariga Bali · Ida Bagus Dwi Putra Purnawa`,
+      );
       await expect(report).toHaveCSS("background-color", "rgb(255, 255, 255)");
       await expect(report).toHaveCSS("color", "rgb(30, 41, 59)");
       await expect(report.getByText(wuku === "Wayang" ? "Indikasi Bayuh Khusus (Sapuh Leger)" : "Indikasi Bayuh Oton & Pengelukatan", { exact: true })).toBeVisible();
